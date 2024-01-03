@@ -1,0 +1,181 @@
+import React, {createContext, Dispatch, SetStateAction, useEffect, useMemo, useState} from 'react';
+import {Avatar, Layout, Menu, Row, Space, Spin, Tabs} from 'antd'
+import Sider from "antd/es/layout/Sider";
+import {Content, Footer} from "antd/es/layout/layout";
+import {Link, useNavigate} from "react-router-dom";
+import {getUserInfo, UserInfoType} from "./request/userRequest";
+import Icon from "./components/Icon";
+import EventBus from "./utils/EventBus";
+import {getParasValue} from "./request/parameterRequest";
+import {loadCssResource} from "./utils/domUtils";
+import useRouterCache from "./hooks/useRouterCache";
+import {isString} from "./utils/check";
+import Global from "./Global";
+import styles from './App.module.scss'
+import {MenuItemType} from "antd/es/menu/hooks/useItems";
+import {findObjectValueByKey} from "./utils/common";
+import {JsonArrayType} from "./types/commonTypes";
+
+export interface LayoutProviderType {
+    setLoading?: Dispatch<SetStateAction<boolean>>
+    user?: UserInfoType
+    setUser?: Dispatch<SetStateAction<UserInfoType>>
+}
+
+export const LayoutContext = createContext<LayoutProviderType>({})
+
+type LinkFunction = () => void
+
+export interface MenuItem {
+    label: string,
+    type?: string
+    key?: string,
+    visible?: Array<'admin' | 'user' | 'guest'>,
+    linkPath?: string,
+    path?: string,
+    link?: string | LinkFunction,
+    icon?: string | null,
+    children?: MenuItem[]
+}
+
+type MenuType = {
+    mode:'vertical'|'inline',
+    items:MenuItem[]
+}
+
+const defaultMenu: MenuType = {
+    mode:'inline',
+    items:[{
+        label: '主页',
+        key: 'index',
+        path: '/',
+        icon: null,
+    }]
+}
+
+function App() {
+    /** 菜单 */
+    const [menu, setMenu] = useState<MenuType>(defaultMenu)
+    /** 页面加载动画 */
+    const [loading, setLoading] = useState(false)
+    /** 用户信息 */
+    const [user, setUser] = useState<UserInfoType>({} as UserInfoType)
+    /** 路由跳转 */
+    const navigate = useNavigate()
+
+    /** 初始化页面 */
+    useEffect(() => {
+        // 获取用户信息
+        getUserInfo().then(res => {
+            if (res.data) {
+                setUser(res.data)
+            }
+        })
+        /** 监听路由改变事件 */
+        EventBus.$on('changeRouterPath', (to = '/') => {
+            navigate(to)
+        })
+    }, [])
+    /** 登录后查询菜单配置 */
+    useEffect(() => {
+        if (user.userId) {
+            //获取导航栏目录,获取图标资源
+            getParasValue('management_menu_config', 'management_icon_css_url').then(para => {
+                setMenu(JSON.parse(para['management_menu_config']))
+                loadCssResource(para['management_icon_css_url'])
+            }).catch(() => {
+                console.error('获取菜单信息失败！')
+            })
+        }
+    }, [user])
+
+    const menuItems = useMemo<MenuItemType[]>(()=>{
+        const formatMenu = (menu:MenuItem[]):MenuItemType[]=>{
+            return menu.map(item=>{
+                return {
+                    // ...item,
+                    key:item.key,
+                    label:item.label,
+                    icon:item.icon?<Icon className={item.icon}/>:null,
+                    children:item.children?formatMenu(item.children):null
+                } as MenuItemType
+            })
+        }
+        return formatMenu(menu.items)
+    },[menu])
+
+    const handleMenuClick = ({ key}:any)=>{
+        const menuItem = findObjectValueByKey<MenuItem>(menu.items,'key',key)
+        if(menuItem) {
+            if (menuItem.path) {
+                navigate(menuItem.path)
+            }
+        }
+    }
+
+    /** 提供给子路由的一些信息 */
+    const provider = useMemo(() => {
+        return {setLoading, user, setUser}
+    }, [setLoading, user, setUser])
+
+
+    const {routerView,
+        tabs,
+        deleteTab,
+        activeTab,
+        changeTab} = useRouterCache(menu.items)
+
+    const handleEditTab = (targetKey: string|any, action: 'add' | 'remove')=>{
+        if(action==="remove"){
+            deleteTab({path:targetKey});
+        }
+    }
+
+    const handleChangeTab = (key: string)=>{
+        changeTab({path:key})
+    }
+
+    return <Layout>
+        <Sider collapsible collapsedWidth={40} breakpoint={"sm"} style={{height: '100vh', paddingBottom: '40px'}}>
+            <Space style={{padding:'10px'}} align={"center"} wrap={true} size={10}>
+                <Avatar icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.userId)}/>
+                <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>
+            </Space>
+            <Menu theme="dark"
+                  mode={menu.mode||"inline"}
+                  items={menuItems}
+                  onClick={handleMenuClick}
+            >
+            </Menu>
+        </Sider>
+        <Layout>
+            <Spin spinning={loading} tip='页面加载中'>
+                <LayoutContext.Provider value={provider}>
+                    <div className={styles.mainContent}>
+                        <Tabs hideAdd
+                              className={styles.tab}
+                              type="editable-card"
+                              activeKey={activeTab}
+                              onEdit={handleEditTab}
+                              onChange={handleChangeTab}
+                              items={tabs.map(item => {
+                            return {
+                                label: item.name,
+                                key: item.path
+                            }
+                        })}/>
+                        <Content className={styles.content}>
+                            <div style={{backgroundColor:'#ffffff',padding:'10px'}}>
+                                {routerView}
+                            </div>
+                            <Footer className={styles.footer}>xl-management ©2023 Created by lzxll</Footer>
+                        </Content>
+
+                    </div>
+                </LayoutContext.Provider>
+            </Spin>
+        </Layout>
+    </Layout>
+}
+
+export default App;

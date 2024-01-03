@@ -1,0 +1,171 @@
+@font-face {
+  font-family: "xl-iconfont"; /* Project id 3660112 */
+  src: url('iconfont.woff2?t=1678256698864') format('woff2'),
+       url('iconfont.woff?t=1678256698864') format('woff'),
+       url('iconfont.ttf?t=1678256698864') format('truetype');
+}
+
+.xl-iconfont {
+  font-family: "xl-iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.xl-icon-account:before {
+  content: "\e61e";
+}
+
+.xl-icon-user:before {
+  content: "\e62b";
+}
+
+.xl-icon-video:before {
+  content: "\e600";
+}
+
+.xl-icon-backlog:before {
+  content: "\eb29";
+}
+
+.xl-icon-tree:before {
+  content: "\e780";
+}
+
+.xl-icon-parameter:before {
+  content: "\e6d7";
+}
+
+.xl-icon-menu-lines:before {
+  content: "\e908";
+}
+
+.xl-icon-add:before {
+  content: "\e767";
+}
+
+.xl-icon-delete:before {
+  content: "\e60f";
+}
+
+.xl-icon-dislike:before {
+  content: "\e9f5";
+}
+
+.xl-icon-setting:before {
+  content: "\e892";
+}
+
+.xl-icon-picture:before {
+  content: "\e6aa";
+}
+
+.xl-icon-heart:before {
+  content: "\e669";
+}
+
+.xl-icon-file:before {
+  content: "\e739";
+}
+
+.xl-icon-more:before {
+  content: "\ec47";
+}
+
+.xl-icon-link:before {
+  content: "\e6c8";
+}
+
+.xl-icon-calender:before {
+  content: "\e697";
+}
+
+.xl-icon-search:before {
+  content: "\e62c";
+}
+
+.xl-icon-debug:before {
+  content: "\e606";
+}
+
+.xl-icon-back:before {
+  content: "\e7e1";
+}
+
+.xl-icon-comment:before {
+  content: "\e7e0";
+}
+
+.xl-icon-full:before {
+  content: "\e8fa";
+}
+
+.xl-icon-blog:before {
+  content: "\e603";
+}
+
+.xl-icon-br:before {
+  content: "\e623";
+}
+
+.xl-icon-thumbtack:before {
+  content: "\e614";
+}
+
+.xl-icon-close:before {
+  content: "\e6e9";
+}
+
+.xl-icon-code-editor:before {
+  content: "\e6bb";
+}
+
+.xl-icon-view:before {
+  content: "\e633";
+}
+
+.xl-icon-view-off:before {
+  content: "\e634";
+}
+
+.xl-icon-triangle-fill:before {
+  content: "\e680";
+}
+
+.xl-icon-other:before {
+  content: "\e662";
+}
+
+.xl-icon-codes:before {
+  content: "\e645";
+}
+
+.xl-icon-unknown:before {
+  content: "\e605";
+}
+
+.xl-icon-bill:before {
+  content: "\e64f";
+}
+
+.xl-icon-code:before {
+  content: "\e747";
+}
+
+.xl-icon-expand:before {
+  content: "\e67d";
+}
+
+.xl-icon-test:before {
+  content: "\e610";
+}
+
+.xl-icon-runnable:before {
+  content: "\e6a9";
+}
+
+.xl-icon-menu-dot:before {
+  content: "\ec48";
+}
+

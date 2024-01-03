@@ -1,0 +1,145 @@
+import {isArray, isJsonObject, isNumber, isString} from "./check";
+import {JsonArrayType, JsonObjectType, Nullable} from "../types/commonTypes";
+import {object} from "prop-types";
+
+/** 替换数组元素
+ * @param source 原数组
+ * @param replaceItem 替换项
+ * @param key 对比元素是否一致的key
+ * */
+export const replaceArrayItem = <T>(
+    source: T[],
+    replaceItem: T | T[],
+    key: number | keyof T,
+): T[] => {
+    return [...source].map((item, index) => {
+        if (isNumber(key)) {
+            if (key === index) {
+                return replaceItem as T;
+            }
+            return item;
+        }
+        if (Array.isArray(replaceItem)) {
+            const findItem = (replaceItem as T[]).find((rpi) => rpi[key] === item[key]);
+            if (findItem) {
+                return findItem;
+            }
+        } else if (item[key] === (replaceItem as T)[key]) {
+            return replaceItem;
+        }
+        return item;
+    });
+};
+
+/** 删除数组元素
+ * @param source 原数组
+ * @param deleteItem 删除项
+ * @param key 对比元素是否一致的key
+ * */
+export const deleteArrayItem = <T>(source: T[], deleteItem: T|number, key?: keyof T) => {
+    const newArr = [...source];
+    if(!isNumber(deleteItem)) {
+        const index = newArr.findIndex((item) => {
+            if (key) {
+                return item[key] === deleteItem[key];
+            }
+            return item === deleteItem;
+        });
+        if (index > -1) {
+            newArr.splice(index, 1);
+        }
+    }else {
+        newArr.splice(deleteItem, 1);
+    }
+    return newArr;
+};
+
+/** 移动数组元素位置 */
+export const moveArrayItem = <T>(
+    source: T[],
+    fromIndex:number,
+    toIndex:number
+): T[] => {
+    // 判断索引是否越界
+    if (fromIndex < 0 || fromIndex >= source.length || toIndex < 0 || toIndex >= source.length) {
+        console.error("Invalid index");
+        return source;
+    }
+
+    const arr = [...source]
+
+    // 移除 fromIndex 处的元素，并保存到变量
+    const removedElement = arr.splice(fromIndex, 1)[0];
+
+    // 在 toIndex 处插入被移除的元素
+    arr.splice(toIndex, 0, removedElement);
+
+    return arr;
+};
+
+/** 获取json对象 */
+export const getParsedJson = (val:string):Promise<JsonObjectType|JsonArrayType>=>{
+    return new Promise((resolve, reject)=>{
+        if(val){
+            try {
+                resolve(JSON.parse(val))
+            }catch {
+                reject('非标准json格式化失败')
+            }
+        }
+        reject('无法格式化空字符串')
+    })
+}
+
+/** 获取json对象字符串 */
+export const getStringifyJson = (val:any,format=false)=>{
+    if(isString(val)){
+        return val
+    }
+    if(format){
+        return JSON.stringify(val,null,2)
+    }
+    return JSON.stringify(val||'')
+}
+
+/** 通过key查询对象中对应值 */
+export const findObjectValueByKey = <T=any>(source:Array<T>|T,key:string,value:any):Nullable<T>=>{
+    if(isArray(source)) {
+        for (const item of source) {
+            if(isJsonObject(item)||isArray(item)){
+                const val = findObjectValueByKey(item,key,value)
+                if(val){
+                    return val
+                }
+            }
+        }
+    }else if(isJsonObject(source)){
+        if(source[key]===value){
+            return source
+        }else {
+            for (const objectKey of Object.keys(source)) {
+                if(isJsonObject(source[objectKey])||isArray(source[objectKey])) {
+                    const val = findObjectValueByKey(source[objectKey], key, value)
+                    if (val) {
+                        return val as unknown as T
+                    }
+                }
+            }
+        }
+    }
+    return null
+}
+
+/** 获取url链接中的参数 */
+export function getQueryParameters(url:string=window.location.href):any {
+    const params:any = {};
+    const query = url.split('?')[1];
+    if (query) {
+        const keyValuePairs = query.split('&');
+        keyValuePairs.forEach(keyValue => {
+            const [key, value] = keyValue.split('=');
+            params[key] = decodeURIComponent(value);
+        });
+    }
+    return params;
+}

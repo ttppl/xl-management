@@ -1,0 +1,30 @@
+class Global {
+    /** 是否为ip请求 */
+    get isIpRequest(){
+        return /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)
+    }
+    /** 请求地址 */
+    get baseUrl() {
+        /** ip地址请求直接访问ip地址 */
+        if (this.isIpRequest) {
+            return 'http://47.108.50.176:5000'
+        }
+        return process.env.REACT_APP_BASE_REQUEST_URL || ''
+    }
+    /** 文件请求地址 */
+    get baseFileUrl(){
+        return `${this.baseUrl}/file/id/`
+    }
+    /** ws请求地址 */
+    get baseWsUrl(){
+        return this.baseUrl.replace(/http(s)?/,'wss')
+    }
+    getFileUrl(id:string|number){
+        if(id||id===0) {
+            return `${this.baseFileUrl}${id}`
+        }
+        return null
+    }
+}
+
+export default new Global()

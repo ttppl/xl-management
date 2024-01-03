@@ -1,0 +1,25 @@
+import React from "react";
+
+/** 非空类型 */
+export type Nullable<T> = T|null|undefined
+
+/** 基本json类型 */
+export type BaseJsonDataType = string|number|boolean
+
+/** json对象类型 */
+export interface JsonObjectType {[key:string|number]:BaseJsonDataType|JsonObjectType|JsonArrayType}
+
+/** json数组类型 */
+export type JsonArrayType =  (BaseJsonDataType|JsonObjectType|JsonArrayType)[]
+
+/** 元素选择器类型 */
+export type ElementSelectorType = HTMLElement| React.MutableRefObject<HTMLElement|null>|string
+
+/** class类型 */
+export type ClassType = Array<ClassType> | string | object |null|undefined
+
+/** formItem基本Props类型 */
+export type BaseFormItemPropsType<T=any> = {
+    value?:T,
+    onChange?:(v:T)=>void
+}

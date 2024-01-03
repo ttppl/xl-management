@@ -1,0 +1,132 @@
+import {TablePaginationConfig} from "antd/es/table";
+import {FilterValue, SorterResult, TableCurrentDataSource} from "antd/lib/table/interface";
+import {useEffect, useState} from "react";
+import {EditableTablePropsType} from "./index";
+import {TableProps} from "antd/lib/table/Table";
+import {isArray, isFunction, isString} from "../../utils/check";
+import {getParaValueObj} from "../../request/parameterRequest";
+import {replaceArrayItem} from "../../utils/common";
+import {showFailMessage} from "../../utils/message";
+import {getFilterOptions, getSelectOptions} from "./utils";
+
+/** 表格可控筛选参数类型 */
+interface TableParamsType<RecordType> {
+    pagination: TablePaginationConfig,
+    filters?: Record<string, FilterValue | null| string>,
+    sorter?: SorterResult<RecordType> | SorterResult<RecordType>[]
+    extra?: TableCurrentDataSource<RecordType>
+}
+
+function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
+    /** 数据源 */
+    const [dataSource, setDataSource] = useState<RecordType[]>([])
+    /** table数据筛选条件 */
+    const [tableParams, setTableParams] = useState<TableParamsType<RecordType>>({
+        pagination: {current: 1, total: 0, pageSize: 10},
+        filters: {},
+        sorter: [],
+    })
+    /** loading */
+    const [loading,setLoading] = useState(false)
+    /** 加载数据 */
+    const loadData = (params?: TableParamsType<RecordType>) => {
+        if(props.onGetData) {
+            setLoading(true)
+            params = params || tableParams
+            props.onGetData({
+                page: params.pagination.current || 1,
+                pageSize: params.pagination.pageSize || 10,
+                    ...tableParams.filters
+            }).then(res => {
+                setDataSource(res.data.map((data, index) => {
+                    return {...data, key: (data as any)[props.primaryKey] || index}
+                }))
+                setTableParams({...tableParams,pagination:{...tableParams.pagination,total:res.total,current:res.current,pageSize:res.pageSize}})
+            }).finally(()=>setLoading(false))
+        }else {
+            showFailMessage('数据源api未定义！')
+        }
+    }
+    /** table筛选改变 */
+    const handleTableChange: TableProps<RecordType>['onChange'] = (pagination, filters, sorter, extra) => {
+        const params = {
+            pagination,
+            filters,
+            sorter,
+            extra
+        }
+        setTableParams(params)
+        loadData(params)
+    }
+    /** 处理列数据 */
+    const [mergeColumns,setMergeColumns] = useState([...props.columns.map(col=>{
+        const column = {...col}
+        if(!isArray(column.options)){
+            column.options = []
+        }
+        if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
+            column.render = (v,r,i)=>{
+                if(isArray(column.options)){
+                    const option = column.options.find(item=>{
+                        return item.value===v
+                    })
+                    return option?.label||v
+                }
+                if(isArray(column.filters)){
+                    const option = column.filters.find(item=>{
+                        return item.value===v
+                    })
+                    return option?.text||v
+                }
+                return v
+            }
+        }
+        return column
+    })])
+
+
+    /** 查询options参数 */
+    useEffect(()=>{
+        const handleOptions = async()=>{
+            let newColumns = [...props.columns]
+            for (let i = 0; i < newColumns.length; i++) {
+                const col =newColumns[i]
+                if(isString(col.options)||isFunction(col.options)){
+                    const res = await (isString(col.options)?getParaValueObj<any[]>(col.options):col.options())
+                    newColumns = replaceArrayItem(newColumns,
+                        {...col,
+                            options:getSelectOptions(res),
+                            filters:col.filters||getFilterOptions(res),
+                            render:!col.disabledRenderOptionLabel?(v,r,i)=>{
+                                if(isArray(res)){
+                                    const option = res.find(item=>{
+                                        return item.value===v
+                                    })
+                                    return option?.label||option?.text||v
+                                }
+                                return v
+                            }:undefined
+                        },i)
+                }
+            }
+            setMergeColumns(newColumns)
+        }
+        handleOptions()
+    },[props.columns])
+    /** 初始化 */
+    useEffect(() => {
+        loadData()
+    }, [])
+
+    return {
+        mergeColumns,
+        dataSource,
+        loading,
+        setLoading,
+        tableParams,
+        setTableParams,
+        handleTableChange,
+        loadData
+    }
+}
+export default useTable

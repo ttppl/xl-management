@@ -1,0 +1,46 @@
+import {lazy, StrictMode, Suspense} from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+import reportWebVitals from './reportWebVitals';
+import {HashRouter, Route, Routes} from "react-router-dom";
+import App from "./App";
+import {Alert, Row, Spin} from "antd";
+// import 'antd/dist/antd.css'
+
+const Home = lazy(()=>import('./pages/Home'))
+const PageList = lazy(()=>import('./pages/pageConfig/PageList'))
+// const PageFloorList = lazy(()=>import('./pages/pageConfig/PageFloorList'))
+const ParameterList = lazy(()=>import('./pages/ParameterList'))
+
+/** 路由加载界面 */
+function RouterLoading(){
+    return <Row style={{height:'80vh'}} justify={"center"} align={"middle"}><Spin tip={'路由加载中'}/></Row>
+}
+
+ReactDOM.render(
+    <StrictMode>
+        <HashRouter>
+                <Routes>
+                    <Route path="/" element={<App/>}>
+                        <Route path="/" element={<Suspense fallback={<RouterLoading/>}><Home/></Suspense>}/>
+                        <Route path="/page/list" element={<Suspense fallback={<RouterLoading/>}><PageList/></Suspense>}/>
+                        <Route path="/para/list" element={<Suspense fallback={<RouterLoading/>}><ParameterList/></Suspense>}/>
+                        <Route
+                            path="*"
+                            element={
+                                <Row style={{height:'80vh'}} align={"middle"} justify={"center"}>
+                                    <Alert message={'这里什么都没有哦！'} type={"error"}/>
+                                </Row>
+                            }
+                        />
+                    </Route>
+                </Routes>
+        </HashRouter>
+    </StrictMode>,
+    document.getElementById('root')
+);
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+

@@ -1,0 +1,25 @@
+.mainContent{
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 4px 10px;
+  .content{
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+  .footer{
+    text-align: center;
+  }
+}
+
+.tab{
+  :global{
+    .ant-tabs-nav{
+      margin-bottom: 0;
+    }
+    .ant-tabs-tab{
+      padding: 4px 16px!important;
+    }
+  }
+}
