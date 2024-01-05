@@ -1,0 +1,26 @@
+{
+  "files": {
+    "main.css": "./static/css/main.3a1c2d99.css",
+    "main.js": "./static/js/main.5c3a1521.js",
+    "static/css/839.a3de164d.chunk.css": "./static/css/839.a3de164d.chunk.css",
+    "static/js/839.420a9ad9.chunk.js": "./static/js/839.420a9ad9.chunk.js",
+    "static/css/359.5caeeed4.chunk.css": "./static/css/359.5caeeed4.chunk.css",
+    "static/js/359.3a4c147f.chunk.js": "./static/js/359.3a4c147f.chunk.js",
+    "static/css/860.5caeeed4.chunk.css": "./static/css/860.5caeeed4.chunk.css",
+    "static/js/860.291b1d19.chunk.js": "./static/js/860.291b1d19.chunk.js",
+    "static/js/27.11d3a7de.chunk.js": "./static/js/27.11d3a7de.chunk.js",
+    "static/css/684.7278d6f5.chunk.css": "./static/css/684.7278d6f5.chunk.css",
+    "static/js/684.1937607a.chunk.js": "./static/js/684.1937607a.chunk.js",
+    "static/css/561.db01777e.chunk.css": "./static/css/561.db01777e.chunk.css",
+    "static/js/561.03b2793b.chunk.js": "./static/js/561.03b2793b.chunk.js",
+    "static/js/954.28e741d3.chunk.js": "./static/js/954.28e741d3.chunk.js",
+    "static/media/iconfont.ttf?t=1678256698864": "./static/media/iconfont.534b9f3c5a85b47aed7c.ttf",
+    "static/media/iconfont.woff?t=1678256698864": "./static/media/iconfont.f7550f595db7ec9cd032.woff",
+    "static/media/iconfont.woff2?t=1678256698864": "./static/media/iconfont.82da88886d9cca4dabe6.woff2",
+    "index.html": "./index.html"
+  },
+  "entrypoints": [
+    "static/css/main.3a1c2d99.css",
+    "static/js/main.5c3a1521.js"
+  ]
+}
