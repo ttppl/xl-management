@@ -7,10 +7,10 @@ export type Nullable<T> = T|null|undefined
 export type BaseJsonDataType = string|number|boolean
 
 /** json对象类型 */
-export interface JsonObjectType {[key:string|number]:BaseJsonDataType|JsonObjectType|JsonArrayType}
+export interface JsonObjectType {[key:string|number]:Nullable<BaseJsonDataType|JsonObjectType|JsonArrayType>}
 
 /** json数组类型 */
-export type JsonArrayType =  (BaseJsonDataType|JsonObjectType|JsonArrayType)[]
+export type JsonArrayType =  Nullable<BaseJsonDataType|JsonObjectType|JsonArrayType>[]
 
 /** 元素选择器类型 */
 export type ElementSelectorType = HTMLElement| React.MutableRefObject<HTMLElement|null>|string

@@ -1,62 +1,58 @@
 import {BaseJsonType} from "./utils";
-import {useMemo, useState} from "react";
-import {isJsonObject, isString} from "../../utils/check";
+import {useMemo} from "react";
+import {isArray, isJsonObject} from "../../utils/check";
+import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../../types/commonTypes";
 
 // @ts-ignore
-type BaseType = string | Record<string, BaseType>
+export type TemplateDDLType = (BaseJsonType | string | Record<string, TemplateDDLType> | [TemplateDDLType])
 
-type TemplateType = {
-    template: BaseType
-    tips?:string
-    types?:Record<string, BaseType>
+
+export type TemplateType = {
+    template: TemplateDDLType
+    tips?: string
+    types?: Record<string, TemplateDDLType>
 }
 
-type TemplateDDLType = string|Record<string, {
-    type:BaseJsonType|'array'|'object',
-    required:boolean
-    //type 为 'array'|'object' 时使用
-    subType?:TemplateType
-}>
 
-/** 获取模板解释对象 */
-const getTemplateDDL = (template:BaseType,required:boolean) => {
-    if(isJsonObject(template)){
-        const obj:TemplateDDLType = {}
-        Object.keys(template).forEach(key=>{
-            const val = template[key]
-            if(isString(val)) {
-                if (val === 'string' || val === 'number' || val === 'boolean') {
-                    obj[key.replace('?', '')] = {
-                        type: val,
-                        required: key.includes('?')
-                    }
-                }
-                if (/\[(.*)\]/g.test(val)) {
-                    return {
-                        type: 'array',
-                        required: key.includes('?')
-                    }
-                }
-            }else {
-                return type
+export const getTemplateDefaultValue = (template?: TemplateType["template"], types?: TemplateType["types"]): Nullable<BaseJsonDataType | JsonObjectType | JsonArrayType> => {
+    if (isArray(template)) {
+        return [getTemplateDefaultValue(template[0],types)]
+    }
+    if (isJsonObject(template)) {
+        const obj: JsonObjectType = {}
+        Object.keys(template).map(key => {
+            if (!key.endsWith('?')) {
+                obj[key] = getTemplateDefaultValue(template[key], types)
             }
         })
         return obj
-    }else {
-        if(/\[(.*)\]/g.test(template)){
-            return {
-                type:'array',
-
-                required
-            }
-        }
     }
+    if (template === 'string') {
+        return ''
+    }
+    if (template === 'number') {
+        return 0
+    }
+    if (template === 'boolean') {
+        return false
+    }
+    if (types?.[template]) {
+        return getTemplateDefaultValue(types[template], types)
+    }
+    return null
 }
 
-const UseTemplate = (template:TemplateType) => {
-    const templateDDL = useMemo(()=>{
-        return getTemplateDDL(template.template)
-    },[template])
+
+const useTemplate = (template?: TemplateType) => {
+
+
+    const templateDefaultValue = useMemo(() => {
+        return getTemplateDefaultValue(template?.template, template?.types)
+    }, [template])
+
+
+    return {templateDefaultValue}
+
 }
 
-export default UseTemplate
+export default useTemplate

@@ -18,7 +18,7 @@ interface IconProps{
     size?: number,
     title?:string,
     onClick?:React.MouseEventHandler<HTMLElement>,
-    rotate?:number,
+    rotate?:string,
     disabled?:boolean
 }
 
@@ -30,7 +30,7 @@ function Icon(props:PropsWithChildren<IconProps>) {
     const style = useMemo(() => {
         const stl = {display:'inline-block',...props.style}
         props.size && (stl.fontSize = `${props.size}px`)
-        props.rotate && (stl.transform = `rotate(${props.rotate}deg)`)
+        props.rotate && (stl.transform = `rotate(${props.rotate})`)
         props.onClick&&(stl.cursor='pointer')
         if(props.disabled){
             stl.cursor='not-allowed'

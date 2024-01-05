@@ -99,7 +99,7 @@ export const getStringifyJson = (val:any,format=false)=>{
     if(format){
         return JSON.stringify(val,null,2)
     }
-    return JSON.stringify(val||'')
+    return JSON.stringify(val)
 }
 
 /** 通过key查询对象中对应值 */
@@ -142,4 +142,14 @@ export function getQueryParameters(url:string=window.location.href):any {
         });
     }
     return params;
+}
+
+/** 判断数组1中是否包含数组2中的所有元素 */
+export function checkArrayIncludesAll(array1:any[],array2:any[]){
+    return array2.every(element => array1.includes(element));
+}
+
+/** 获取数组1中不否包含数组2中的所有元素 */
+export function getArray1NotContainingArray2(array1:any[], array2:any[]) {
+    return array1.filter(element => !array2.includes(element));
 }

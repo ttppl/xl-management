@@ -92,6 +92,7 @@ function ParameterList() {
                 </Row>}
         >
             <JsonEditor value={editingValue}
+                        template={editingRecord?.paraTemplate?JSON.parse(editingRecord?.paraTemplate||'{}'):undefined}
                         onChange={(value)=>setEditingValue(value)}/>
         </Drawer>
     </>

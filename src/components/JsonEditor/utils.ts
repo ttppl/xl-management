@@ -13,7 +13,7 @@ export interface JsonDDLType {
 
 
 /** 解析json对象 */
-export const describeJsonObject = (value: BaseJsonDataType | JsonObjectType | JsonArrayType): JsonDDLType => {
+export const describeJsonObject = (value: Nullable<BaseJsonDataType | JsonObjectType | JsonArrayType>): JsonDDLType => {
     if (isArray(value)) {
         return {
             type: "array",
