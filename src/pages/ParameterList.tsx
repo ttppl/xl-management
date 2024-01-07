@@ -11,15 +11,136 @@ import {showFailMessage, showSuccessMessage} from "../utils/message";
 function ParameterList() {
 
     /** table列 */
-    const [columns,setColumns] = useState<EditableTableColumnType<ParameterType>[]>([])
+    const [columns,setColumns] = useState<EditableTableColumnType<ParameterType>[]>([
+        {
+            "title": "参数名",
+            "dataIndex": "paraKey",
+            "width": "10rem",
+            "editable": true,
+            "inputRules": [
+                {
+                    "required": true,
+                    "message": "参数名称不能为空！"
+                }
+            ]
+        },
+        {
+            "title": "参数描述",
+            "dataIndex": "keyDesc",
+            "width": "10rem",
+            "editable": true
+        },
+        {
+            "title": "参数类型",
+            "dataIndex": "type",
+            "inputRules": [
+                {
+                    "required": true,
+                    "message": "参数类型不能为空！"
+                }
+            ],
+            "width": "9rem",
+            "inputType": "select",
+            "options": "para_types",
+            "editable": true
+        },
+        {
+            "title": "参数值",
+            "dataIndex": "paraValue",
+            "width": "8rem",
+            "editable": true,
+            "ellipsis": true
+        },
+        {
+            "title": "是否公开",
+            "dataIndex": "isPublic",
+            "width": "7rem",
+            "inputType": "switch",
+            "filters": [
+                {
+                    "text": "公开",
+                    "value": "Y"
+                },
+                {
+                    "text": "授权",
+                    "value": "N"
+                }
+            ],
+            "editable": true
+        },
+        {
+            "title": "修改权限",
+            "dataIndex": "modifyAuthority",
+            "width": "6rem",
+            "inputType": "select",
+            "options": [
+                {
+                    "label": "管理员",
+                    "value": "admin"
+                },
+                {
+                    "label": "用户",
+                    "value": "user"
+                },
+                {
+                    "label": "访客",
+                    "value": "guest"
+                }
+            ],
+            "filters": [
+                {
+                    "text": "管理员",
+                    "value": "admin"
+                },
+                {
+                    "text": "用户",
+                    "value": "user"
+                },
+                {
+                    "text": "访客",
+                    "value": "guest"
+                }
+            ],
+            "editable": true
+        },
+        {
+            "title": "参数模板",
+            "dataIndex": "paraTemplate",
+            "width": "6rem",
+            "inputType": "jsonEditor",
+            "inputProps": {
+                "template": {
+                    "template": {},
+                    "types": {}
+                },
+                "textEditor": true,
+                "width": "60vw",
+                "stringValue": "true"
+            },
+            "ellipsis": true,
+            "editable": true
+        },
+        {
+            "title": "添加时间",
+            "dataIndex": "addTime",
+            "width": "10rem",
+            "ellipsis": true
+        },
+        {
+            "title": "更新时间",
+            "dataIndex": "modifyTimestamp",
+            "width": "10rem",
+            "ellipsis": true
+        }
+    ])
     /** 获取列配置 */
-    useEffect(()=>{
-        getParaValueObj<EditableTableColumnType<ParameterType>[]>('parameter_list_column_config').then(res=>{
-            if(res) {
-                setColumns(res)
-            }
-        })
-    },[])
+    // useEffect(()=>{
+    //     getParaValueObj<EditableTableColumnType<ParameterType>[]>('parameter_list_column_config').then(res=>{
+    //         if(res) {
+    //             setColumns(res)
+    //         }
+    //     })
+    // },[])
     const tableRef = useRef<EditableTableRefType>(null)
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<ParameterType,'paraKey'>(baseParameterRequest)
 
@@ -73,6 +194,7 @@ function ParameterList() {
         <EditableTable<ParameterType>
             ref={tableRef}
             id={'parameter-table'}
+            primaryKey={'paraKey'}
             columns={columns}
             onGetData={onGetData}
             onAddRecord={onAddRecord}

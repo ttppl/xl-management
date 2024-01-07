@@ -44,13 +44,52 @@ type MenuType = {
 }
 
 const defaultMenu: MenuType = {
-    mode:'inline',
-    items:[{
-        label: '主页',
-        key: 'index',
-        path: '/',
-        icon: null,
-    }]
+    "mode": "inline",
+    "items": [
+        {
+            "label": "主页",
+            "key": "index",
+            "path": "/",
+            "icon": "home"
+        },
+        {
+            "label": "参数",
+            "key": "parameter",
+            "path": "/para/list",
+            "icon": "parameter"
+        },
+        {
+            "label": "页面配置",
+            "key": "pageList",
+            "icon": "file",
+            "path": "/page/list"
+        },
+        {
+            "children": [
+                {
+                    "label": "博客列表",
+                    "key": "blogList",
+                    "icon": "blog",
+                    "path": "/blog/list",
+                }
+            ],
+            "icon": "blog",
+            "key": "blog",
+            "label": "博客"
+        },
+        {
+            "label": "code Run",
+            "key": "codeRunList",
+            "icon": "file",
+            "path": "/codeRun/list"
+        },
+        {
+            "label": "部署",
+            "key": "deploy",
+            "icon": "file",
+            "path": "/deploy"
+        }
+    ]
 }
 
 function App() {
@@ -80,8 +119,8 @@ function App() {
     useEffect(() => {
         if (user.userId) {
             //获取导航栏目录,获取图标资源
-            getParasValue('management_menu_config', 'management_icon_css_url').then(para => {
-                setMenu(JSON.parse(para['management_menu_config']))
+            getParasValue('management_icon_css_url').then(para => {
+                // setMenu(JSON.parse(para['management_menu_config']))
                 loadCssResource(para['management_icon_css_url'])
             }).catch(() => {
                 console.error('获取菜单信息失败！')
@@ -165,7 +204,7 @@ function App() {
                             }
                         })}/>
                         <Content className={styles.content}>
-                            <div style={{backgroundColor:'#ffffff',padding:'10px'}}>
+                            <div  className={styles.contentMain} style={{backgroundColor:'#ffffff',padding:'10px'}}>
                                 {routerView}
                             </div>
                             <Footer className={styles.footer}>xl-management ©2023 Created by lzxll</Footer>

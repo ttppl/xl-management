@@ -1,0 +1,37 @@
+//terminal自适应问题
+
+.terminal{
+  :global{
+    .xterm-viewport{
+      width: auto!important;
+      //min-height: 20vh;
+    }
+  }
+
+}
+
+/** terminal菜单按钮 */
+.xlTerminalButtons{
+  margin:6px 0 10px 0 ;
+  >button{
+    margin-right: 20px;
+  }
+}
+/** 终端全屏显示 */
+.xlTerminalMax{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%!important;
+  z-index: 1000;
+}
+/** 关闭全屏按钮 */
+.closeIcon{
+  position: fixed;
+  top:0px;
+  right: 20px;
+  z-index: 1001;
+}
+
+

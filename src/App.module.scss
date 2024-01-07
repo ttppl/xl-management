@@ -7,6 +7,15 @@
   .content{
     flex-grow: 1;
     overflow-y: auto;
+    //display: flex;
+    //flex-direction: column;
+    //align-items: stretch;
+    //overflow-y: auto;
+    .contentMain{
+      //flex-grow: 1;
+      min-height: 80vh;
+      overflow: hidden;
+    }
   }
   .footer{
     text-align: center;

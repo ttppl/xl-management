@@ -1,13 +1,14 @@
 import {generateBaseRequest, get} from "./config";
 import {Nullable} from "../types/commonTypes";
 import {showFailMessage} from "../utils/message";
+import {ColumnBoolean} from "../types/requestTypes";
 
 export interface ParameterType {
     paraKey: string,
     keyDesc: string,
     type: string,
     paraValue: string,
-    isPublic:'Y'|'N'
+    isPublic:ColumnBoolean
     modifyAuthority:'admin'|'user'|'guest'
     paraTemplate:string
     addTime: Date,
