@@ -1,10 +1,9 @@
-import EditableTable, {EditableTableColumnType} from "../../components/EditableTable";
-import {useEffect, useState} from "react";
+import EditableTable from "../../components/EditableTable";
 import {basePageFloorRequest, PageFloorType} from "../../request/pageConfigRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import {showFailMessage} from "../../utils/message";
 import FloorElementList from "./FloorElementList";
-import {getParaValueObj} from "../../request/parameterRequest";
+import useTableConfig from "../../hooks/useTableConfig";
 
 interface PageFloorListPropsType{
     pageId:number
@@ -12,16 +11,8 @@ interface PageFloorListPropsType{
 
 function PageFloorList({pageId}:PageFloorListPropsType) {
 
-    /** table列 */
-    const [columns,setColumns] = useState<EditableTableColumnType<PageFloorType>[]>([])
-    /** 获取列配置 */
-    useEffect(()=>{
-        getParaValueObj<EditableTableColumnType<PageFloorType>[]>('page_floor_table_column_config').then(res=>{
-            if(res) {
-                setColumns(res)
-            }
-        })
-    },[])
+    const {config,checkConfigIsValid} = useTableConfig<PageFloorType>({configParaKey:'pageFloor_list_page_config'})
+
 
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<PageFloorType,'id'>({
         ...basePageFloorRequest,
@@ -37,9 +28,12 @@ function PageFloorList({pageId}:PageFloorListPropsType) {
         }
     })
 
+    if(!config||checkConfigIsValid()){
+        return checkConfigIsValid() as any
+    }
+
     return <EditableTable<PageFloorType>
-        id={'pageFloor-table'}
-        columns={columns}
+        {...config}
         onGetData={onGetData}
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}

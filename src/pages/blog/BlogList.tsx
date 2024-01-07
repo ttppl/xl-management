@@ -1,25 +1,13 @@
-import {useEffect, useRef, useState} from "react";
+import {useRef} from "react";
 import EditableTable, {EditableTablePropsType, EditableTableRefType} from "../../components/EditableTable";
-import {getParaValueObj} from "../../request/parameterRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
-import {Button, Result} from "antd";
+import {Button} from "antd";
 import {baseBlogRequest, BlogType} from "../../request/blogRequest";
-import {isNull} from "../../utils/check";
-import {Nullable} from "../../types/commonTypes";
-import {TableConfig} from "../../types/tableConfigType";
+import useTableConfig from "../../hooks/useTableConfig";
 
 function BlogList() {
 
-    /** table配置 */
-    const [config, setConfig] = useState<Nullable<TableConfig<BlogType>>>(null)
-    /** 获取配置 */
-    useEffect(() => {
-        getParaValueObj<TableConfig<BlogType>>('blog_list_page_config').then(res => {
-            if (res) {
-                setConfig(res)
-            }
-        })
-    }, [])
+    const {config,checkConfigIsValid} = useTableConfig<BlogType>({configParaKey:'blog_list_page_config'})
     const tableRef = useRef<EditableTableRefType>(null)
     const {onGetData, onAddRecord, onModifyRecord, onDeleteRecord} = useTableRequest<BlogType, 'id'>(baseBlogRequest)
 
@@ -29,23 +17,22 @@ function BlogList() {
             <Button>编辑博客</Button>
         </>
     }
-    if (!config || isNull(config.columns)) {
-        return <Result status={"error"} title={`参数配置中，请稍后`}/>
+
+    if(!config||checkConfigIsValid()){
+        return checkConfigIsValid() as any
     }
+
 
     return <>
         <EditableTable<BlogType>
             ref={tableRef}
-            id={config.id}
-            columns={config.columns}
+            {...config}
             onGetData={onGetData}
             onAddRecord={onAddRecord}
             onModifyRecord={onModifyRecord}
             onDeleteRecord={onDeleteRecord}
             defaultAddRecord={{}}
             operations={getOperations}
-            editModalWidth={config.editModalWidth}
-            operationWidth={config.operationWidth}
         />
     </>
 }

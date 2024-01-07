@@ -1,7 +1,7 @@
-import {ReactNode, useEffect, useMemo, useRef, useState} from "react";
-import {Button, Drawer, Modal, Row, Space} from "antd";
+import {ReactNode, useRef, useState} from "react";
+import {Button, Drawer, Row, Space} from "antd";
 import EditableTable, {EditableTableColumnType, EditableTableRefType} from "../components/EditableTable";
-import {baseParameterRequest, getParaValueObj, ParameterType} from "../request/parameterRequest";
+import {baseParameterRequest, ParameterType} from "../request/parameterRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import JsonEditor from "../components/JsonEditor";
 import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../types/commonTypes";
@@ -11,7 +11,7 @@ import {showFailMessage, showSuccessMessage} from "../utils/message";
 function ParameterList() {
 
     /** table列 */
-    const [columns,setColumns] = useState<EditableTableColumnType<ParameterType>[]>([
+    const [columns] = useState<EditableTableColumnType<ParameterType>[]>([
         {
             "title": "参数名",
             "dataIndex": "paraKey",
@@ -133,16 +133,14 @@ function ParameterList() {
             "ellipsis": true
         }
     ])
-    /** 获取列配置 */
-    // useEffect(()=>{
-    //     getParaValueObj<EditableTableColumnType<ParameterType>[]>('parameter_list_column_config').then(res=>{
-    //         if(res) {
-    //             setColumns(res)
-    //         }
-    //     })
-    // },[])
+
     const tableRef = useRef<EditableTableRefType>(null)
-    const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<ParameterType,'paraKey'>(baseParameterRequest)
+    const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<ParameterType,'paraKey'>({
+        ...baseParameterRequest,
+        getList:(params)=>{
+            return baseParameterRequest.getList({...params,orderBy:'addTime desc'})
+        }
+    })
 
     const [modalVisible,setModalVisible] = useState(false)
     const [editingRecord,setEditingRecord] = useState<ParameterType|null>(null)

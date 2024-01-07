@@ -1,28 +1,22 @@
-import EditableTable, {EditableTableColumnType} from "../../components/EditableTable";
-import {useEffect, useState} from "react";
+import EditableTable from "../../components/EditableTable";
 import {basePageRequest, PageType} from "../../request/pageConfigRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import PageFloorList from "./PageFloorList";
-import {getParaValueObj} from "../../request/parameterRequest";
+import useTableConfig from "../../hooks/useTableConfig";
 
 function PageList() {
 
-    /** table列 */
-    const [columns,setColumns] = useState<EditableTableColumnType<PageType>[]>([])
-    /** 获取列配置 */
-    useEffect(()=>{
-        getParaValueObj<EditableTableColumnType<PageType>[]>('page_table_column_config').then(res=>{
-            if(res) {
-                setColumns(res)
-            }
-        })
-    },[])
+    const {config,checkConfigIsValid} = useTableConfig<PageType>({configParaKey:'page_list_page_config'})
+
 
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<PageType,'id'>(basePageRequest)
 
+    if(!config||checkConfigIsValid()){
+        return checkConfigIsValid() as any
+    }
+
     return <EditableTable<PageType>
-        id={'page-table'}
-        columns={columns}
+        {...config}
         onGetData={onGetData}
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}

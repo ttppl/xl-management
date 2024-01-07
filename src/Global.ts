@@ -17,7 +17,7 @@ class Global {
     }
     /** ws请求地址 */
     get baseWsUrl(){
-        return this.baseUrl.replace(/http(s)?/,'wss')
+        return this.baseUrl.replace(/http(s)?/,this.baseUrl.includes('https')?'wss':'ws')
     }
     getFileUrl(id:string|number){
         if(id||id===0) {
