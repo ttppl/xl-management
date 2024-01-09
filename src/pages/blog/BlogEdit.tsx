@@ -1,16 +1,16 @@
-import { Editor, Viewer } from '@bytemd/react'
+// import { Editor, Viewer } from '@bytemd/react'
 import {useState} from "react";
 
 function BlogEdit(){
     const [value, setValue] = useState('')
     return <div>
-        <Editor
-            value={value}
-            plugins={[]}
-            onChange={(v) => {
-                setValue(v)
-            }}
-        />
+        {/*<Editor*/}
+        {/*    value={value}*/}
+        {/*    plugins={[]}*/}
+        {/*    onChange={(v) => {*/}
+        {/*        setValue(v)*/}
+        {/*    }}*/}
+        {/*/>*/}
     </div>
 }
 

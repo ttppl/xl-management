@@ -6,8 +6,8 @@ export function showFailMessage(msg: string | Error) {
         message.error({
             content: msg?.toString(),
             duration: 8,
-            rtl: true,
-            top: 500,
+            // rtl: true,
+            // top: 500,
             onClick: () => {
                 message.destroy()
             }
@@ -20,8 +20,8 @@ export function showSuccessMessage(msg: string) {
         message.success({
             content: msg,
             duration: 3,
-            rtl: true,
-            top: 50,
+            // rtl: true,
+            // top: 50,
             onClick: () => {
                 message.destroy()
             }

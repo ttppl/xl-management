@@ -1,20 +1,18 @@
 import React, {createContext, Dispatch, SetStateAction, useEffect, useMemo, useState} from 'react';
-import {Avatar, Layout, Menu, Row, Space, Spin, Tabs} from 'antd'
+import {Avatar, Layout, Menu, Space, Spin, Tabs} from 'antd'
 import Sider from "antd/es/layout/Sider";
 import {Content, Footer} from "antd/es/layout/layout";
-import {Link, useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {getUserInfo, UserInfoType} from "./request/userRequest";
 import Icon from "./components/Icon";
 import EventBus from "./utils/EventBus";
 import {getParasValue} from "./request/parameterRequest";
 import {loadCssResource} from "./utils/domUtils";
 import useRouterCache from "./hooks/useRouterCache";
-import {isString} from "./utils/check";
 import Global from "./Global";
 import styles from './App.module.scss'
 import {MenuItemType} from "antd/es/menu/hooks/useItems";
 import {findObjectValueByKey} from "./utils/common";
-import {JsonArrayType} from "./types/commonTypes";
 
 export interface LayoutProviderType {
     setLoading?: Dispatch<SetStateAction<boolean>>

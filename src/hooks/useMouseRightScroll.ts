@@ -49,6 +49,6 @@ function useMouseRightScroll(selector?:HTMLElement| React.MutableRefObject<HTMLE
         return ()=>{
             removeListenerRS(listener)
         }
-    },[])
+    },[selector])
 }
 export default useMouseRightScroll

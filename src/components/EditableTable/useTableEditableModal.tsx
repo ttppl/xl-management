@@ -88,7 +88,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                             const column = filteredColumns[ColumnIndex + colIndex]
                             if(column) {
                                 return <Col span={24 / editRowCount} key={colIndex}>
-                                    <Form.Item name={column.dataIndex as string} label={column.title}
+                                    <Form.Item name={column.dataIndex as string} label={column.title as string}
                                                rules={column.inputRules}>
                                         <DynamicInputElement type={column.inputType || 'input'}
                                                              inputProps={{options: column.options, ...column.inputProps}}/>

@@ -47,13 +47,17 @@ config.interceptors.response.use(
         // if ([401, 402, 403].includes(error.response.status)) {
         //     showThrottleMessage(error.message)
         // }  else
-        if(error.response.status.toString().startsWith('5')) {
-            showFailMessage(error.response?.data?.msg||'服务器错误')
+        if(error.response) {
+            if (error.response?.status.toString().startsWith('5')) {
+                showFailMessage(error.response?.data?.msg || '服务器错误')
+            }
+            if ([401, 402].includes(error.response?.status)) {
+                EventBus.$emit('changeRouterPath', '/')
+            }
+            return Promise.resolve(error.response)
+        }else {
+            return Promise.reject(error.message)
         }
-        if ([401, 402].includes(error.response?.status)) {
-            EventBus.$emit('changeRouterPath','/')
-        }
-        return Promise.resolve(error.response)
     }
 )
 
