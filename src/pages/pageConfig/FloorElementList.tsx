@@ -31,12 +31,12 @@ function FloorElementList({pageFloorId}:FloorElementListPropsType) {
     }
 
     return <EditableTable<FloorElementType>
-        {...config}
         onGetData={onGetData}
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
         onDeleteRecord={onDeleteRecord}
         defaultAddRecord={{pageFloorId}}
+        {...config}
     />
 }
 

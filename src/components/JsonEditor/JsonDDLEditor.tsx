@@ -91,7 +91,7 @@ const JsonDDLEditor = ({
                            onDelete,
                        }: JsonDDLEditorPropsType) => {
 
-    const {templateDefaultValue} = useTemplate(template ? {template: template, types} : undefined)
+    const {templateDefaultValue,getSubTemplate} = useTemplate(template ? {template: template, types} : undefined)
 
 
     const addChildren = (template?: TemplateType["template"]) => {
@@ -121,10 +121,9 @@ const JsonDDLEditor = ({
                 if(key) {
                     const realType = template[key] as any || 'unknown'
                     const realValue = getTemplateDefaultValue(realType, types)
-                    console.log(template,value,key,describeJsonObject(realValue))
                     onChange?.({
                         ...value,
-                        children: [...(value.children || []), {...describeJsonObject(realValue), key}]
+                        children: [...(value.children || []), {...describeJsonObject(realValue), key:key.endsWith('?')?key.slice(0,-1):key}]
                     })
                     return
                 }
@@ -137,6 +136,7 @@ const JsonDDLEditor = ({
         onChange?.({
             ...value,
             children: [...(value.children || []), {
+                key:'',
                 type:'unknown',
                 value: null
             }]
@@ -264,7 +264,7 @@ const JsonDDLEditor = ({
                     {/*{JSON.stringify(template)}*/}
                     <Col flex={1}>
                         <JsonDDLEditor value={item}
-                                       template={(isArray(template)?template[0]:template?.[item.key as string])}
+                                       template={getSubTemplate(item.key?.toString())}
                                        types={types}
                                        onDelete={(val)=>onChange?.({
                                            ...value,

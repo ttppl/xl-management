@@ -10,6 +10,7 @@ import {Alert, Row, Spin} from "antd";
 const Home = lazy(()=>import('./pages/Home'))
 const PageList = lazy(()=>import('./pages/pageConfig/PageList'))
 const ParameterList = lazy(()=>import('./pages/ParameterList'))
+const BlogEdit = lazy(()=>import('./pages/blog/BlogEdit'))
 const BlogList = lazy(()=>import('./pages/blog/BlogList'))
 const CodeRunList = lazy(()=>import('./pages/CodeRunList'))
 const Deploy = lazy(()=>import('./pages/deploy/index'))
@@ -27,6 +28,8 @@ ReactDOM.render(
                         <Route path="/" element={<Suspense fallback={<RouterLoading/>}><Home/></Suspense>}/>
                         <Route path="/page/list" element={<Suspense fallback={<RouterLoading/>}><PageList/></Suspense>}/>
                         <Route path="/para/list" element={<Suspense fallback={<RouterLoading/>}><ParameterList/></Suspense>}/>
+                        <Route path="/blog/edit" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>
+                        <Route path="/blog/edit/:id" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>
                         <Route path="/blog/list" element={<Suspense fallback={<RouterLoading/>}><BlogList/></Suspense>}/>
                         <Route path="/codeRun/list" element={<Suspense fallback={<RouterLoading/>}><CodeRunList/></Suspense>}/>
                         <Route path="/deploy" element={<Suspense fallback={<RouterLoading/>}><Deploy/></Suspense>}/>

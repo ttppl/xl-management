@@ -26,7 +26,7 @@ config.interceptors.request.use(
             config.params.timeStamp = (new Date()).getTime() //添加时间戳
         }
         if(Global.isIpRequest) {
-            config.headers = Object.assign(config.headers, {
+            config.headers = Object.assign(config.headers||{}, {
                 'token': getLocalStorage(LocalStorageKey.authToken) as any
             });
         }

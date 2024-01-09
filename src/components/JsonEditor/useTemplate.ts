@@ -1,6 +1,6 @@
-import {BaseJsonType} from "./utils";
+import {BaseJsonType, isJsonDataType} from "./utils";
 import {useMemo} from "react";
-import {isArray, isJsonObject} from "../../utils/check";
+import {isArray, isJsonObject, isString} from "../../utils/check";
 import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../../types/commonTypes";
 
 // @ts-ignore
@@ -50,8 +50,26 @@ const useTemplate = (template?: TemplateType) => {
         return getTemplateDefaultValue(template?.template, template?.types)
     }, [template])
 
+    const getSubTemplate = (key?:string)=>{
+        let t = null
+        if(isArray(template)){
+            t = template[0]
+        }else{
+           t =  template?.template?.[key as string]||template?.template?.[key+'?' as string]
+        }
 
-    return {templateDefaultValue}
+        if(isJsonObject(t)||isArray(t)||t==='string'||t==='boolean'||t==='number'){
+            return t
+        }
+
+        if(isString(t)){
+            return template?.types?.[t]
+        }
+
+    }
+
+
+    return {templateDefaultValue,getSubTemplate}
 
 }
 

@@ -67,7 +67,13 @@ const defaultMenu: MenuType = {
         {
             "children": [
                 {
-                    "label": "博客列表",
+                    "label": "新增",
+                    "key": "blogEdit",
+                    "icon": "blog",
+                    "path": "/blog/edit",
+                },
+                {
+                    "label": "列表",
                     "key": "blogList",
                     "icon": "blog",
                     "path": "/blog/list",

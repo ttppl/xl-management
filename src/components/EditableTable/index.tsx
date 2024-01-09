@@ -56,7 +56,7 @@ export interface EditableTablePropsType<RecordType> extends TableProps<RecordTyp
     /** 编辑时表单每行展示个数 */
     editRowCount?: number,
     /** 主键Id,默认为id */
-    primaryKey?:keyof RecordType | string
+    primaryKey?:keyof RecordType & string
     /** 编辑窗口宽度，默认50vw */
     editModalWidth?:string
     /** 表单标签宽度，默认{span:8} */
@@ -88,6 +88,7 @@ function EditableTable<RecordType extends Object = any>({
         tableParams,
         setTableParams,
         handleTableChange,
+        handleResetTableParams,
         loadData
     } = useTable<RecordType>(props)
 
@@ -187,9 +188,11 @@ function EditableTable<RecordType extends Object = any>({
             <Button onClick={()=>loadData()}>刷新</Button>
             <FormItem label={'关键字搜索'} style={{margin:0,paddingLeft:'10px'}}>
                 <Input value={tableParams.filters?.key as string}
+                       onPressEnter={handleSearch}
                        onChange={handleSearchKeyChange}/>
             </FormItem>
             <Button onClick={handleSearch} type={"primary"}>搜索</Button>
+            <Button onClick={handleResetTableParams}>重置</Button>
         </Space>
         <Table id={props.id}
                scroll={{x: '100%'}}

@@ -48,7 +48,7 @@ export async function getParasValueObj<TYPE extends Record<string, any|undefined
         try{
             result[key] = JSON.parse(res.data[key])
         }catch (e){
-            showFailMessage(`参数[${key}]对象转换失败`)
+            showFailMessage(`参数[${key as string}]对象转换失败`)
         }
     })
     return result

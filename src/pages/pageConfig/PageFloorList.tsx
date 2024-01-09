@@ -33,7 +33,6 @@ function PageFloorList({pageId}:PageFloorListPropsType) {
     }
 
     return <EditableTable<PageFloorType>
-        {...config}
         onGetData={onGetData}
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
@@ -43,6 +42,7 @@ function PageFloorList({pageId}:PageFloorListPropsType) {
                 return <FloorElementList pageFloorId={record.id}/>
             },defaultExpandedRowKeys:['0']
         }}
+        {...config}
     />
 }
 

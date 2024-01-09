@@ -150,6 +150,6 @@ export function checkArrayIncludesAll(array1:any[],array2:any[]){
 }
 
 /** 获取数组1中不否包含数组2中的所有元素 */
-export function getArray1NotContainingArray2(array1:any[], array2:any[]) {
-    return array1.filter(element => !array2.includes(element));
+export function getArray1NotContainingArray2(array1:string[], array2:string[]) {
+    return array1.filter(element => !array2.includes(element.endsWith('?')?element.slice(0,-1):element));
 }

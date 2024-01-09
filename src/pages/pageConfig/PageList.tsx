@@ -16,7 +16,6 @@ function PageList() {
     }
 
     return <EditableTable<PageType>
-        {...config}
         onGetData={onGetData}
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
@@ -26,6 +25,7 @@ function PageList() {
                 return <PageFloorList pageId={record.id}/>
             },defaultExpandedRowKeys:['0']
         }}
+        {...config}
     />
 }
 

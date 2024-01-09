@@ -110,7 +110,10 @@ function ParameterList() {
             "inputType": "jsonEditor",
             "inputProps": {
                 "template": {
-                    "template": {},
+                    "template": {
+                        "template": {},
+                        "types": {}
+                    },
                     "types": {}
                 },
                 "textEditor": true,

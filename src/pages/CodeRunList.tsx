@@ -7,6 +7,7 @@ import EditableTable, {EditableTablePropsType, EditableTableRefType} from "../co
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import {Button, Result} from "antd";
 import {isNull} from "../utils/check";
+import Global from "../Global";
 
 
 function CodeRunList() {
@@ -27,7 +28,8 @@ function CodeRunList() {
     const getOperations: EditableTablePropsType<CodeRunType>['operations'] = (node, record, index) => {
         return <>
             {node}
-            <Button>编辑内容</Button>
+
+            <Button onClick={()=>window.open(Global.baseCodeRunEditorUrl+record.id)}>编辑内容</Button>
         </>
     }
     if (!config || isNull(config.columns)) {
@@ -37,16 +39,13 @@ function CodeRunList() {
     return <>
         <EditableTable<CodeRunType>
             ref={tableRef}
-            id={config.id}
-            columns={config.columns}
             onGetData={onGetData}
             onAddRecord={onAddRecord}
             onModifyRecord={onModifyRecord}
             onDeleteRecord={onDeleteRecord}
             defaultAddRecord={{}}
             operations={getOperations}
-            editModalWidth={config.editModalWidth}
-            operationWidth={config.operationWidth}
+            {...config}
         />
     </>
 }

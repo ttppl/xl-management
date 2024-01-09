@@ -17,15 +17,17 @@ interface TableParamsType<RecordType> {
     extra?: TableCurrentDataSource<RecordType>
 }
 
+const defaultTableParams = {
+    pagination: {current: 1, total: 0, pageSize: 10},
+    filters: {},
+    sorter: [],
+}
+
 function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
     /** 数据源 */
     const [dataSource, setDataSource] = useState<RecordType[]>([])
     /** table数据筛选条件 */
-    const [tableParams, setTableParams] = useState<TableParamsType<RecordType>>({
-        pagination: {current: 1, total: 0, pageSize: 10},
-        filters: {},
-        sorter: [],
-    })
+    const [tableParams, setTableParams] = useState<TableParamsType<RecordType>>(defaultTableParams)
     /** loading */
     const [loading,setLoading] = useState(false)
     /** 加载数据 */
@@ -36,12 +38,12 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
             props.onGetData({
                 page: params.pagination.current || 1,
                 pageSize: params.pagination.pageSize || 10,
-                    ...tableParams.filters
+                    ...params.filters
             }).then(res => {
                 setDataSource(res.data.map((data, index) => {
                     return {...data, key: (data as any)[props.primaryKey] || index}
                 }))
-                setTableParams({...tableParams,pagination:{...tableParams.pagination,total:res.total,current:res.current,pageSize:res.pageSize}})
+                setTableParams({...params,pagination:{...params?.pagination,total:res.total,current:res.current,pageSize:res.pageSize}})
             }).finally(()=>setLoading(false))
         }else {
             showFailMessage('数据源api未定义！')
@@ -51,12 +53,17 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
     const handleTableChange: TableProps<RecordType>['onChange'] = (pagination, filters, sorter, extra) => {
         const params = {
             pagination,
-            filters,
+            filters:{...tableParams.filters,...filters},
             sorter,
             extra
         }
         setTableParams(params)
         loadData(params)
+    }
+    /** 重置筛选 */
+    const handleResetTableParams = ()=>{
+        setTableParams(defaultTableParams)
+        loadData(defaultTableParams)
     }
     /** 处理列数据 */
     const [mergeColumns,setMergeColumns] = useState([...props.columns.map(col=>{
@@ -126,6 +133,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         tableParams,
         setTableParams,
         handleTableChange,
+        handleResetTableParams,
         loadData
     }
 }

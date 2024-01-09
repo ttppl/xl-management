@@ -124,6 +124,7 @@ function JsonEditor({value, onChange, textEditor = true, template}: JsonEditorPr
                 <Space>
                     <Button onClick={() => onChange?.({})}>对象</Button>
                     <Button onClick={() => onChange?.([])}>数组</Button>
+                    <Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button>
                 </Space>
             </Row>
         }

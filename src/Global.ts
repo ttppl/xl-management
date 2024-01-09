@@ -9,6 +9,7 @@ class Global {
         if (this.isIpRequest) {
             return 'http://47.108.50.176:5000'
         }
+        // return 'http://localhost:5000'
         return process.env.REACT_APP_BASE_REQUEST_URL || ''
     }
     /** 文件请求地址 */
@@ -19,6 +20,13 @@ class Global {
     get baseWsUrl(){
         return this.baseUrl.replace(/http(s)?/,this.baseUrl.includes('https')?'wss':'ws')
     }
+    get baseCodeRunEditorUrl(){
+        if(window.location.hostname==='localhost'){
+            return `https://www.lzxll.com/web-editor/#/id/`
+        }
+        return window.location.origin+'/web-editor/#/id/'
+    }
+
     getFileUrl(id:string|number){
         if(id||id===0) {
             return `${this.baseFileUrl}${id}`
