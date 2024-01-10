@@ -1,6 +1,6 @@
 import {TablePaginationConfig} from "antd/es/table";
 import {FilterValue, SorterResult, TableCurrentDataSource} from "antd/lib/table/interface";
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {EditableTablePropsType} from "./index";
 import {TableProps} from "antd/lib/table/Table";
 import {isArray, isFunction, isString} from "../../utils/check";
@@ -31,7 +31,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
     /** loading */
     const [loading,setLoading] = useState(false)
     /** 加载数据 */
-    const loadData = (params?: TableParamsType<RecordType>) => {
+    const loadData = useCallback((params?: TableParamsType<RecordType>) => {
         if(props.onGetData) {
             setLoading(true)
             params = params || tableParams
@@ -41,14 +41,14 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
                     ...params.filters
             }).then(res => {
                 setDataSource(res.data.map((data, index) => {
-                    return {...data, key: (data as any)[props.primaryKey] || index}
+                    return {...data, key: (data as any)[props.primaryKey||'id'] || index}
                 }))
                 setTableParams({...params,pagination:{...params?.pagination,total:res.total,current:res.current,pageSize:res.pageSize}})
             }).finally(()=>setLoading(false))
         }else {
             showFailMessage('数据源api未定义！')
         }
-    }
+    },[props, tableParams])
     /** table筛选改变 */
     const handleTableChange: TableProps<RecordType>['onChange'] = (pagination, filters, sorter, extra) => {
         const params = {
@@ -72,7 +72,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
             column.options = []
         }
         if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
-            column.render = (v,r,i)=>{
+            column.render = (v)=>{
                 if(isArray(column.options)){
                     const option = column.options.find(item=>{
                         return item.value===v
@@ -104,7 +104,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
                         {...col,
                             options:getSelectOptions(res),
                             filters:col.filters||getFilterOptions(res),
-                            render:!col.disabledRenderOptionLabel?(v,r,i)=>{
+                            render:!col.disabledRenderOptionLabel?(v)=>{
                                 if(isArray(res)){
                                     const option = res.find(item=>{
                                         return item.value===v
@@ -123,7 +123,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
     /** 初始化 */
     useEffect(() => {
         loadData()
-    }, [])
+    }, [loadData])
 
     return {
         mergeColumns,

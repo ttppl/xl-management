@@ -1,8 +1,9 @@
-import {useMemo, useState} from "react";
+import {useCallback, useEffect, useMemo, useState} from "react";
 import {EditableTablePropsType, OnAddRecordType, OnModifyRecordType} from "./index";
 import {Button, Col, Form, Row, Space, Spin} from "antd";
 import DynamicInputElement from "./DynamicInputElement";
 import {showFailMessage} from "../../utils/message";
+import {Nullable} from "../../types/commonTypes";
 
 interface SubmitOperationType<RecordType>{
     onAddRecord?:OnAddRecordType<RecordType>
@@ -21,25 +22,37 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                                                onModifyRecord,
                                                loadData,
                                            }:SubmitOperationType<RecordType>) {
+    const primaryKey = props.primaryKey||'id'
     const [editModalVisible, setEditModalVisible] = useState(false)
-    const handleEditModalClose = () => {
+    
+    const [editingData,setEditingData] = useState<Nullable<RecordType>>(null)
+
+    /** form实例 */
+    const [form] = Form.useForm<RecordType>()
+
+    useEffect(()=>{
+        if(editingData) {
+            form.setFieldsValue(editingData)
+        }
+    },[editingData, form])
+    
+    const handleEditModalClose = useCallback(() => {
         form.resetFields()
         setEditModalVisible(false)
-    }
+    },[form])
 
     const [operationType, setOperationType] = useState<'add' | 'edit'>('add')
     /** loading */
     const [loading,setLoading] = useState(false)
 
-    /** form实例 */
-    const [form] = Form.useForm<RecordType>()
+
     /** 提交事件 */
-    const handleSubmit = ()=>{
+    const handleSubmit = useCallback(()=>{
         if(operationType==='add') {
             if (onAddRecord) {
                 form.validateFields().then(values => {
                     setLoading(true)
-                    onAddRecord(values).then(res => {
+                    onAddRecord(values).then(() => {
                         handleEditModalClose()
                         loadData()
                     }).catch(()=>{
@@ -55,11 +68,18 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
             if(onModifyRecord){
                 form.validateFields().then(values => {
                     setLoading(true)
-                    onModifyRecord(values).then(res => {
+                    // @ts-ignore
+                    if(values[primaryKey] !==editingData[primaryKey]){
+                        // @ts-ignore
+                        values[`${primaryKey}New`] = values[primaryKey]
+                        // @ts-ignore
+                        values[primaryKey] = editingData[primaryKey]
+                    }
+                    onModifyRecord(values).then(() => {
                         handleEditModalClose()
                         loadData()
                     }).catch(()=>{
-                        console.error(`修改数据【${props.primaryKey}:${(values as any)[props.primaryKey||'id']}】失败！`)
+                        console.error(`修改数据【${primaryKey}:${(values as any)[primaryKey]}】失败！`)
                     }).finally(()=>setLoading(false))
                 }).catch(e => {
                     console.error(e)
@@ -68,11 +88,11 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                 showFailMessage('修改api未定义！')
             }
         }
-    }
+    },[editingData, form, handleEditModalClose, loadData, onAddRecord, onModifyRecord, operationType, primaryKey])
     /** 重置事件 */
-    const handleReset = ()=>{
+    const handleReset = useCallback(()=>{
         form.resetFields()
-    }
+    },[form])
 
     /** 表单元素 */
     const formNode = useMemo(() => {
@@ -95,13 +115,15 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                                     </Form.Item>
                                 </Col>
                             }
+                            return null
                         })}
                     </Row>
                 }
+                return null
             })}
 
         </Form>
-    }, [columns,operationType,formLabelCol,editRowCount])
+    }, [columns, form, formLabelCol, loading, operationType, editRowCount])
 
     const footerNode = useMemo(()=>{
         return <Row justify={"end"}>
@@ -111,7 +133,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                 <Button type={"primary"} onClick={handleSubmit}>确定</Button>
             </Space>
         </Row>
-    },[handleSubmit])
+    },[handleEditModalClose, handleReset, handleSubmit])
 
     return {
         editModalVisible,
@@ -119,7 +141,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
         handleEditModalClose,
         operationType,
         setOperationType,
-        form,
+        setEditingData,
         formNode,
         footerNode
     }

@@ -1,5 +1,5 @@
 import React, {createContext, Dispatch, SetStateAction, useEffect, useMemo, useState} from 'react';
-import {Avatar, Layout, Menu, Space, Spin, Tabs} from 'antd'
+import {Avatar, Col, Layout, Menu, Row, Spin, Tabs} from 'antd'
 import Sider from "antd/es/layout/Sider";
 import {Content, Footer} from "antd/es/layout/layout";
 import {useNavigate} from "react-router-dom";
@@ -22,17 +22,13 @@ export interface LayoutProviderType {
 
 export const LayoutContext = createContext<LayoutProviderType>({})
 
-type LinkFunction = () => void
 
 export interface MenuItem {
     label: string,
-    type?: string
     key?: string,
-    visible?: Array<'admin' | 'user' | 'guest'>,
-    linkPath?: string,
     path?: string,
-    link?: string | LinkFunction,
     icon?: string | null,
+    hidden?:boolean
     children?: MenuItem[]
 }
 
@@ -65,13 +61,20 @@ const defaultMenu: MenuType = {
         {
             "children": [
                 {
-                    "label": "新增",
+                    "label": "博客新增",
                     "key": "blogEdit",
                     "icon": "blog",
                     "path": "/blog/edit",
                 },
                 {
-                    "label": "列表",
+                    "label": "博客编辑",
+                    "key": "blogEdit",
+                    "icon": "blog",
+                    hidden:true,
+                    "path": "/blog/edit/:id",
+                },
+                {
+                    "label": "博客列表",
                     "key": "blogList",
                     "icon": "blog",
                     "path": "/blog/list",
@@ -98,7 +101,7 @@ const defaultMenu: MenuType = {
 
 function App() {
     /** 菜单 */
-    const [menu, setMenu] = useState<MenuType>(defaultMenu)
+    const [menu] = useState<MenuType>(defaultMenu)
     /** 页面加载动画 */
     const [loading, setLoading] = useState(false)
     /** 用户信息 */
@@ -118,7 +121,7 @@ function App() {
         EventBus.$on('changeRouterPath', (to = '/') => {
             navigate(to)
         })
-    }, [])
+    }, [navigate])
     /** 登录后查询菜单配置 */
     useEffect(() => {
         if (user.userId) {
@@ -135,6 +138,9 @@ function App() {
     const menuItems = useMemo<MenuItemType[]>(()=>{
         const formatMenu = (menu:MenuItem[]):MenuItemType[]=>{
             return menu.map(item=>{
+                if(item.hidden){
+                    return null as any
+                }
                 return {
                     // ...item,
                     key:item.key,
@@ -142,7 +148,7 @@ function App() {
                     icon:item.icon?<Icon className={item.icon}/>:null,
                     children:item.children?formatMenu(item.children):null
                 } as MenuItemType
-            })
+            }).filter(n=>n)
         }
         return formatMenu(menu.items)
     },[menu])
@@ -180,10 +186,18 @@ function App() {
 
     return <Layout>
         <Sider collapsible collapsedWidth={40} breakpoint={"sm"} style={{height: '100vh', paddingBottom: '40px'}}>
-            <Space style={{padding:'10px'}} align={"center"} wrap={true} size={10}>
-                <Avatar icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.userId)}/>
-                <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>
-            </Space>
+            {/*<Space style={{padding:'10px'}} align={"center"} wrap={true} size={10}>*/}
+            {/*    <Avatar size={30} icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.userId)}/>*/}
+            {/*    <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>*/}
+            {/*</Space>*/}
+            <Row gutter={10}  style={{marginTop:'20px'}}>
+                <Col offset={3}>
+                    <Avatar icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.avatar)}/>
+                </Col>
+                <Col>
+                    <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>
+                </Col>
+            </Row>
             <Menu theme="dark"
                   mode={menu.mode||"inline"}
                   items={menuItems}

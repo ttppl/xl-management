@@ -3,7 +3,7 @@ import {Nullable} from "../types/commonTypes";
 import {TableConfig} from "../types/tableConfigType";
 import {getParaValueObj} from "../request/parameterRequest";
 import {isNull} from "../utils/check";
-import {Result} from "antd";
+import {Row, Spin} from "antd";
 
 interface UseTableConfigPropsType{
     configParaKey:string
@@ -19,11 +19,11 @@ function useTableConfig<RecordType>({configParaKey}:UseTableConfigPropsType){
                 setConfig(res)
             }
         })
-    }, [])
+    }, [configParaKey])
 
     const checkConfigIsValid = ()=>{
         if (!config || isNull(config.columns)) {
-            return <Result status={"error"} title={`参数配置中，请稍后`}/>
+            return <Row justify={"center"} align={"middle"} style={{height:'60vh'}}><Spin/></Row>
         }
     }
 

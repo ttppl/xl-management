@@ -1,6 +1,5 @@
 import {isArray, isJsonObject, isNumber, isString} from "./check";
 import {JsonArrayType, JsonObjectType, Nullable} from "../types/commonTypes";
-import {object} from "prop-types";
 
 /** 替换数组元素
  * @param source 原数组
@@ -103,23 +102,23 @@ export const getStringifyJson = (val:any,format=false)=>{
 }
 
 /** 通过key查询对象中对应值 */
-export const findObjectValueByKey = <T=any>(source:Array<T>|T,key:string,value:any):Nullable<T>=>{
+export const findObjectValueByKey = <T=any>(source:Array<T>|T,key:string,value:any,customFunction?:(pre:any,cur:any)=>boolean):Nullable<T>=>{
     if(isArray(source)) {
         for (const item of source) {
             if(isJsonObject(item)||isArray(item)){
-                const val = findObjectValueByKey(item,key,value)
+                const val = findObjectValueByKey(item,key,value,customFunction)
                 if(val){
                     return val
                 }
             }
         }
     }else if(isJsonObject(source)){
-        if(source[key]===value){
+        if(customFunction?customFunction(source[key] as any,value):source[key]===value){
             return source
         }else {
             for (const objectKey of Object.keys(source)) {
                 if(isJsonObject(source[objectKey])||isArray(source[objectKey])) {
-                    const val = findObjectValueByKey(source[objectKey], key, value)
+                    const val = findObjectValueByKey(source[objectKey], key, value,customFunction)
                     if (val) {
                         return val as unknown as T
                     }

@@ -1,13 +1,34 @@
-import {cloneElement, ReactElement, useEffect, useMemo, useRef, useState} from "react";
+import {cloneElement, ReactElement, useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {useLocation, useNavigate, useOutlet} from "react-router-dom";
 import {deleteArrayItem, findObjectValueByKey, replaceArrayItem} from "../utils/common";
 import {MenuItem} from "../App";
-import {JsonArrayType} from "../types/commonTypes";
+// @ts-ignore
+import pathToRegexp from 'path-to-regexp'
+
 
 type RouterCacheType = Record<string, ReactElement>
 interface TabItemType{
     name:string
     path:string
+}
+
+
+function isMatchingRoute(pattern:string, route:string):Record<string, string>|boolean {
+    if(!pattern||!route){
+        return false
+    }
+    const keys:any[] = []
+    const regex = pathToRegexp(pattern, keys);
+    const matches = regex.exec(route);
+
+    if (!matches) {
+        return false;
+    }
+    const params:Record<string, string> = {};
+    keys.forEach((key, index) => {
+        params[key.name] = matches[index + 1];
+    });
+    return params
 }
 
 
@@ -25,13 +46,13 @@ function useRouterCache(menu:MenuItem[]){
         }
     },[location.pathname,outlet])
 
-    const addTab = (tab:TabItemType)=>{
+    const addTab = useCallback((tab:TabItemType)=>{
         if(!tabs.find(item=>item.path===tab.path)){
             setTabs([...tabs,tab])
         }else {
             setTabs(replaceArrayItem(tabs,tab,"path"))
         }
-    }
+    },[tabs])
     const deleteTab = (tab:Partial<TabItemType>)=>{
         if(tab.path&&tabs.find(item=>item.path===tab.path)){
             const index = tabs.findIndex(item=>item.path===tab.path)
@@ -40,7 +61,8 @@ function useRouterCache(menu:MenuItem[]){
             delete routerCache.current[tab.path]
             if(activeTab===tab.path) {
                 const nextTab = newTabs[index] ? newTabs[index] : newTabs[index - 1]
-                setActiveTab(nextTab?.path || '')
+                // setActiveTab(nextTab?.path || '/')
+                navigate(nextTab?.path || '/')
             }
         }
     }
@@ -52,9 +74,17 @@ function useRouterCache(menu:MenuItem[]){
     }
 
     useEffect(() => {
-        addTab({name:findObjectValueByKey<MenuItem>(menu as any,'path',location.pathname)?.label as string||'未知页面',path:location.pathname})
+        const matchedRouter = findObjectValueByKey<MenuItem>(menu as any,'path',location.pathname,(p,c)=>!!isMatchingRoute(p,c))
+        if(matchedRouter) {
+            const matchedKeys = isMatchingRoute(matchedRouter.path as string, location.pathname)
+            const matchedKeysString = Object.keys(matchedKeys).map(key=>`${key}:${(matchedKeys as any)[key]}`).join(',')
+            const label =matchedRouter.label+(matchedKeysString?`(${matchedKeysString})`:'')
+            addTab({name: label, path: location.pathname})
+        }else {
+            addTab({name: '未知页面', path: location.pathname})
+        }
         setActiveTab(location.pathname)
-    }, [location.pathname,menu]);
+    }, [addTab, location.pathname, menu]);
 
     const routerView = useMemo(()=>{
         return tabs.map(tab=>{

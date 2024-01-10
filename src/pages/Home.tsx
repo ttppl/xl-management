@@ -1,10 +1,24 @@
 import {useContext} from "react";
 import {LayoutContext, LayoutProviderType} from "../App";
-import {Card, Row} from "antd";
+import {Button, Col, Row} from "antd";
 import LoginCard from "../components/LoginCard";
+import {logout} from "../request/userRequest";
+import {showFailMessage, showSuccessMessage} from "../utils/message";
 
 function Home() {
-    const {user} = useContext<LayoutProviderType>(LayoutContext)
+    const {user,setUser} = useContext<LayoutProviderType>(LayoutContext)
+
+    const handleLogOutUser = ()=>{
+        logout().then(res=>{
+            if(res.success){
+                setUser?.({} as any)
+                showSuccessMessage('已退出登录！')
+            }else {
+                showFailMessage(res.msg||'退出登录失败！')
+            }
+        })
+    }
+
     if(!user?.userId) {
         return <div>
             <Row justify={"center"} align={"middle"}>
@@ -12,7 +26,12 @@ function Home() {
             </Row>
         </div>
     }
-    return <div>{user.userName},你好！</div>
+    return <div style={{padding:'20px'}}>
+        <Row justify={"space-between"}>
+            <Col>{user.userName},你好！</Col>
+            <Col><Button onClick={handleLogOutUser}>退出登录</Button></Col>
+        </Row>
+    </div>
 }
 
 export default Home

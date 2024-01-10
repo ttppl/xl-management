@@ -28,10 +28,10 @@ class Global {
     }
 
     getFileUrl(id:string|number){
-        if(id||id===0) {
+        if((id||id===0)&&!id.toString().startsWith('http')) {
             return `${this.baseFileUrl}${id}`
         }
-        return null
+        return id
     }
 }
 

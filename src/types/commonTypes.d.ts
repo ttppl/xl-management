@@ -23,3 +23,6 @@ export type BaseFormItemPropsType<T=any> = {
     value?:T,
     onChange?:(v:T)=>void
 }
+
+export {DefaultOptionType as SelectOptionType} from "rc-select/lib/Select";
+
