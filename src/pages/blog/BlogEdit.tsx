@@ -1,6 +1,6 @@
 import React, {useEffect, useRef} from 'react';
 import {Editor as TinyMCEEditor} from 'tinymce';
-import {Button, Col, Form, Input, Row, Upload} from "antd";
+import {Button, Col, Form, Input, Row} from "antd";
 import FormItem from "antd/es/form/FormItem";
 import {baseBlogRequest, BlogType} from "../../request/blogRequest";
 import ColumnBooleanSelector from "../../components/form/ColumnBooleanSelector";
@@ -8,7 +8,8 @@ import ParaOptionSelect from "../../components/form/ParaOptionSelect";
 import {getColSpan} from "../../utils/antdUtil";
 import RichTextEditor from "../../components/form/RichTextEditor";
 import {useParams} from "react-router-dom";
-import {showFailMessage} from "../../utils/message";
+import {showFailMessage, showSuccessMessage} from "../../utils/message";
+import FileUploader from "../../components/form/FileUploader";
 
 function BlogEdit() {
     const editorRef = useRef<TinyMCEEditor>(null);
@@ -34,8 +35,25 @@ function BlogEdit() {
     }
 
     const handleSubmit = ()=>{
-        form.validateFields().then((res)=>{
-            console.log(res,editorRef.current?.getContent())
+        form.validateFields().then((blog)=>{
+            if(blog.id){
+                baseBlogRequest.modify(blog).then(res=>{
+                    if(res.success){
+                        showSuccessMessage('修改成功！')
+                    }else {
+                        showFailMessage(res.msg||'修改失败！')
+                    }
+                })
+            }else {
+                baseBlogRequest.add(blog).then(res=>{
+                    if(res.success){
+                        showSuccessMessage('添加成功！')
+                        form.setFieldValue(['id'],res.data.model.id)
+                    }else {
+                        showFailMessage(res.msg||'添加失败！')
+                    }
+                })
+            }
         })
     }
 
@@ -83,6 +101,7 @@ function BlogEdit() {
                         <ParaOptionSelect
                             mode={"multiple"}
                             placeholder={'请选择标签'}
+                            enableAdd={true}
                             optionPara={'blog_tag_options'}/>
                     </FormItem>
                 </Col>
@@ -93,7 +112,7 @@ function BlogEdit() {
                 </Col>
                 <Col {...colSpan}>
                     <FormItem labelCol={labelCol} name={'img'} label={'图片'}>
-                        <Upload listType="picture-card">上传</Upload>
+                        <FileUploader listType="picture-card" maxCount={1} data={{type: 'blogUpload'}}/>
                     </FormItem>
                 </Col>
             </Row>

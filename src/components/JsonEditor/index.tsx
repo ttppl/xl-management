@@ -1,19 +1,21 @@
 import {
-    BaseFormItemPropsType, BaseJsonDataType,
+    BaseFormItemPropsType,
+    BaseJsonDataType,
     JsonArrayType,
     JsonObjectType,
     Nullable
 } from "../../types/commonTypes";
-import {isArray, isBoolean, isJsonObject, isNotNull, isNull, isNumber, isString} from "../../utils/check";
-import {Button, Drawer, Modal, Row, Space, Tabs} from "antd";
+import {isArray, isJsonObject, isNotNull, isNull} from "../../utils/check";
+import {Button, Col, Drawer, Modal, Row, Space, Tabs} from "antd";
 import styles from './index.module.scss'
 import TextArea from "antd/es/input/TextArea";
 import {getParsedJson, getStringifyJson} from "../../utils/common";
-import {ChangeEventHandler, useEffect, useMemo, useRef, useState} from "react";
+import {ChangeEventHandler, useEffect, useRef, useState} from "react";
 import {DrawerProps} from "antd/lib/drawer";
-import {BaseJsonType, describeJsonObject, generateJsonObject, isJsonDataType, JsonDDLType} from "./utils";
-import JsonDDLEditor from "./JsonDDLEditor";
+import {describeJsonObject, generateJsonObject, isJsonDataType, JsonDDLType} from "./utils";
+// import JsonDDLEditor from "./JsonDDLEditor";
 import useTemplate, {TemplateType} from "./useTemplate";
+import JsonFormatEditor, {JsonFormatEditorRefType} from "./JsonFormatEditor";
 // // @ts-ignore
 // import JsonEditor_ from 'jsoneditor'
 // import 'jsoneditor/dist/jsoneditor.css'
@@ -29,53 +31,14 @@ function JsonEditor({value, onChange, textEditor = true, template}: JsonEditorPr
     const {templateDefaultValue} =  useTemplate(template)
 
     /** json解释对象 */
-    const [jsonDDL, setJsonDDL] = useState<Nullable<JsonDDLType>>(null)
     /** text编辑 */
     const [stringValue, setStringValue] = useState(getStringifyJson(value, true) || '')
     const [editing, setEditing] = useState(false)
     const [jsonParseError, setJsonParseError] = useState(false)
 
-    // const jsonEditorRef = useRef<HTMLDivElement>(null)
-    // const jsonEditorInstance = useRef<any>(null)
-    // useEffect(() => {
-    //     const options = {
-    //         // onChange:()=>{
-    //         //     onChange?.(jsonEditorInstance.current.get())
-    //         // }
-    //     }
-    //     jsonEditorInstance.current = new JsonEditor_(jsonEditorRef.current, options)
-    //
-    //     jsonEditorInstance.current?.set(value)
-    //
-    //     // get json
-    //     // const updatedJson = editor.get()
-    // }, []);
-
-    /** 初始化 */
-    useEffect(() => {
-        if (!editing) {
-            setStringValue(getStringifyJson(value, true) || '')
-            setJsonParseError(!(isJsonDataType(value)))
-            if (value) {
-                const ddl = describeJsonObject(value)
-                if(getStringifyJson(ddl)!==getStringifyJson(jsonDDL)) {
-                    setJsonDDL(ddl)
-                }
-            }else {
-                setJsonDDL(null)
-            }
-        }
-        // jsonEditorInstance.current?.set(value)
-    }, [value,editing]);
-
-    const generateJson = ()=>{
-        if(jsonDDL) {
-            onChange?.(generateJsonObject(jsonDDL))
-        }
-    }
-    useEffect(() => {
-        generateJson()
-    }, [jsonDDL]);
+    useEffect(()=>{
+        setStringValue(getStringifyJson(value,true))
+    },[value])
 
     const handleJsonStringChange: ChangeEventHandler<HTMLTextAreaElement> = (e) => {
         const jsonStringValue = e.target.value
@@ -116,49 +79,40 @@ function JsonEditor({value, onChange, textEditor = true, template}: JsonEditorPr
         }
     }
 
+    const jsonEditorRef = useRef<JsonFormatEditorRefType>(null)
 
 
-    const getJsonEditor = () => {
-        if (isNull(value)) {
-            return <Row justify={"center"}>
-                <Space>
-                    <Button onClick={() => onChange?.({})}>对象</Button>
-                    <Button onClick={() => onChange?.([])}>数组</Button>
-                    <Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button>
-                </Space>
-            </Row>
-        }
-        if (isJsonDataType(value) && jsonDDL) {
-            return <JsonDDLEditor value={jsonDDL} onChange={(val)=>setJsonDDL(val)} onFocus={() => setEditing(true)}
-                                  onDelete={()=> {
-                                      setJsonDDL(null)
-                                      setStringValue('')
-                                  }}
-                                  template={template?.template}
-                                  types={template?.types}
-                                  onBlur={() => {
-                                      setEditing(false)
-                                      generateJson()
-                                  }}/>
-        }
-        // return <TextArea status={"error"} autoSize value={stringValue}/>
-        return <Row align={"middle"} justify={"center"} style={{height: '100px'}}>
-            不是json对象,请使用文本编辑
-            {(templateDefaultValue||templateDefaultValue===0)&&<Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button>}
-        </Row>
-    }
-
+    // if(isNull(value)){
+    //     return <Row justify={"center"}>
+    //         <Space>
+    //             <Button onClick={() => onChange?.({})}>对象</Button>
+    //             <Button onClick={() => onChange?.([])}>数组</Button>
+    //
+    //         </Space>
+    //     </Row>
+    // }
 
     if (textEditor) {
-        return <Tabs className={styles.tab} items={[{
-        //     key: 'jsonEditor',
-        //     label: 'jsonEditor',
-        //     children:  <div ref={jsonEditorRef}/>
-        // },{
-            key: 'customJsonEditor',
-            label: '格式编辑',
-            children: getJsonEditor()
-        }, {
+        return <Tabs className={styles.tab} items={[
+            {
+                key: 'formatEditor',
+                label: '文本格式编辑',
+                children: <div>
+                    <Row gutter={10} style={{marginBottom:'10px'}}>
+                        <Col><Button onClick={()=>jsonEditorRef.current?.expandAll()}>展开所有</Button></Col>
+                        <Col><Button onClick={()=>jsonEditorRef.current?.collapseAll()}>折叠所有</Button></Col>
+                        <Col><Button onClick={()=>onChange?.(null)}>重置类型</Button></Col>
+                        {isNull(value)&&<Col><Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button></Col>}
+                    </Row>
+                    <Row>
+                        <Col flex={1}>
+                            <JsonFormatEditor ref={jsonEditorRef} value={value} onChange={onChange}
+                                              template={template?.template} types={template?.types}/>
+                        </Col>
+                    </Row>
+                </div>
+            },
+            {
             key: 'textEditor',
             label: '文本编辑',
             children: <div>
@@ -171,10 +125,11 @@ function JsonEditor({value, onChange, textEditor = true, template}: JsonEditorPr
                           autoSize rows={6}
                           value={stringValue} onChange={handleJsonStringChange}/>
             </div>
-        }]}>
+        }
+        ]}>
         </Tabs>
     }
-    return getJsonEditor()
+    return <div>出错啦</div>
 }
 
 export const FormItemJsonEditor = (props: JsonEditorPropsType & DrawerProps&{stringValue?:boolean}) => {

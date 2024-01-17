@@ -8,11 +8,14 @@ import {Alert, Row, Spin} from "antd";
 // import 'antd/dist/antd.css'
 
 const Home = lazy(()=>import('./pages/Home'))
+const DynamicEditableTableList = lazy(()=>import('./pages/DynamicEditableTableList'))
 const PageList = lazy(()=>import('./pages/pageConfig/PageList'))
 const ParameterList = lazy(()=>import('./pages/ParameterList'))
 const BlogEdit = lazy(()=>import('./pages/blog/BlogEdit'))
 const BlogList = lazy(()=>import('./pages/blog/BlogList'))
 const CodeRunList = lazy(()=>import('./pages/CodeRunList'))
+const WebEditorUtilList = lazy(()=>import('./pages/WebEditorUtilList'))
+const FileList = lazy(()=>import('./pages/FileList'))
 const Deploy = lazy(()=>import('./pages/deploy/index'))
 
 /** 路由加载界面 */
@@ -26,12 +29,15 @@ ReactDOM.render(
                 <Routes>
                     <Route path="/" element={<App/>}>
                         <Route path="/" element={<Suspense fallback={<RouterLoading/>}><Home/></Suspense>}/>
+                        <Route path="/dynamicList/:key" element={<Suspense fallback={<RouterLoading/>}><DynamicEditableTableList/></Suspense>}/>
                         <Route path="/page/list" element={<Suspense fallback={<RouterLoading/>}><PageList/></Suspense>}/>
                         <Route path="/para/list" element={<Suspense fallback={<RouterLoading/>}><ParameterList/></Suspense>}/>
                         <Route path="/blog/edit" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>
                         <Route path="/blog/edit/:id" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>
                         <Route path="/blog/list" element={<Suspense fallback={<RouterLoading/>}><BlogList/></Suspense>}/>
                         <Route path="/codeRun/list" element={<Suspense fallback={<RouterLoading/>}><CodeRunList/></Suspense>}/>
+                        <Route path="/codeRun/webEditorUtil/list" element={<Suspense fallback={<RouterLoading/>}><WebEditorUtilList/></Suspense>}/>
+                        <Route path="/file/list" element={<Suspense fallback={<RouterLoading/>}><FileList/></Suspense>}/>
                         <Route path="/deploy" element={<Suspense fallback={<RouterLoading/>}><Deploy/></Suspense>}/>
                         <Route
                             path="*"

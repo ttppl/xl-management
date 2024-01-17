@@ -4,7 +4,7 @@ import {
     post
 } from "./config";
 
-export interface UserInfoType {
+export interface UserType {
     userId:number,
     userRole:string
     userName:string,
@@ -18,16 +18,16 @@ export interface UserInfoType {
 }
 
 export function login(userName:string|number,password:string) {
-    return post<UserInfoType>(`/user/login`,{userName,password})
+    return post<UserType>(`/user/login`,{userName,password})
 }
 
 export function getUserInfo() {
-    return get<UserInfoType>(`/user/getUserInfo`,null,{cache:'none'})
+    return get<UserType>(`/user/getUserInfo`,null,{cache:'none'})
 }
 
 export function logout() {
     return post<null>(`/user/logout`)
 }
 
-export const baseUserRequest = generateBaseRequest<UserInfoType>('user','id')
+export const baseUserRequest = generateBaseRequest<UserType>('user','id')
 

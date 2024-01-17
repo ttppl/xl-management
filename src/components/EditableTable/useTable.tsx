@@ -123,7 +123,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
     /** 初始化 */
     useEffect(() => {
         loadData()
-    }, [loadData])
+    }, [])
 
     return {
         mergeColumns,

@@ -1,0 +1,72 @@
+import {BaseFormItemPropsType, Nullable} from "../../../types/commonTypes";
+import {Modal, Upload} from "antd";
+import * as React from "react";
+import {useMemo, useState} from "react";
+import {UploadFile, UploadProps} from "antd/lib/upload/interface";
+import Icon from "../../Icon";
+import FileListSelector from "./FileListSelector";
+import {
+    getFileStringByUploaderFileItem,
+    getUploaderFileItemByFileString,
+    showFilePreviewModal
+} from "../../../utils/antdUtil";
+
+
+interface FileUploaderPropsType{
+}
+
+function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
+
+    const fileList = useMemo<UploadFile[]>(()=> {
+        return value?.split(',').filter(n=>n).map(id => getUploaderFileItemByFileString(id)) || []
+    },[value])
+
+
+    const handleChange= (files:UploadFile[])=>{
+        onChange?.(files.map(file=>getFileStringByUploaderFileItem(file)).join(','))
+    }
+
+    const [modalVisible,setModalVisible] = useState(false)
+
+    return <>
+        <Upload fileList={fileList}
+                onChange={(option)=>handleChange(option.fileList)}
+                onPreview={(file)=>showFilePreviewModal(file.uid)}
+                {...rest}
+        >
+            {(maxCount&&fileList.length>=maxCount)?null:<div style={{
+                height: '100%',
+                width: '100%',
+                // cursor: 'default',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+            }} onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation()
+                setModalVisible(true)
+            }}>
+                {children || <Icon className={"add"}/>}
+            </div>}
+        </Upload>
+        <Modal open={modalVisible}
+               destroyOnClose
+               style={{
+                   top:'5vh'
+               }}
+               width={'90vw'}
+               bodyStyle={{
+                   maxHeight:'80vh',
+                   overflow:'auto'
+               }}
+               onCancel={()=>setModalVisible(false)}
+               // onOk={()=>setModalVisible(false)}
+               closable
+               footer={null}
+        >
+            <FileListSelector fileList={fileList} onChange={handleChange} maxCount={maxCount}/>
+        </Modal>
+    </>
+}
+
+export default FileUploader

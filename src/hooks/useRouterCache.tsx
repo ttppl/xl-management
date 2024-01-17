@@ -46,13 +46,13 @@ function useRouterCache(menu:MenuItem[]){
         }
     },[location.pathname,outlet])
 
-    const addTab = useCallback((tab:TabItemType)=>{
+    const addTab = (tab:TabItemType)=>{
         if(!tabs.find(item=>item.path===tab.path)){
             setTabs([...tabs,tab])
         }else {
             setTabs(replaceArrayItem(tabs,tab,"path"))
         }
-    },[tabs])
+    }
     const deleteTab = (tab:Partial<TabItemType>)=>{
         if(tab.path&&tabs.find(item=>item.path===tab.path)){
             const index = tabs.findIndex(item=>item.path===tab.path)
@@ -84,7 +84,7 @@ function useRouterCache(menu:MenuItem[]){
             addTab({name: '未知页面', path: location.pathname})
         }
         setActiveTab(location.pathname)
-    }, [addTab, location.pathname, menu]);
+    }, [location.pathname, menu]);
 
     const routerView = useMemo(()=>{
         return tabs.map(tab=>{

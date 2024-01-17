@@ -71,10 +71,11 @@ export interface EditableTablePropsType<RecordType> extends TableProps<RecordTyp
     /** 表单标签宽度，默认{span:8} */
     formLabelCol?: ColProps
     defaultAddRecord?: Partial<RecordType>
-    operations?: (node: ReactNode, record: RecordType, index: number) => ReactNode
+    operations?: (nodes: ReactNode[], record: RecordType, index: number) => ReactNode
     operationWidth?: number
     /** 用于右键滚动，不传则不使用 */
     id?: string
+    header?:(nodes:ReactNode[])=>ReactNode
 }
 
 export interface EditableTableRefType {
@@ -85,6 +86,7 @@ function EditableTable<RecordType extends Object = any>({
                                                             children,
                                                             editModalWidth = '50vw',
                                                             expandable,
+                                                            header,
                                                             ...props
                                                         }: PropsWithChildren<EditableTablePropsType<RecordType>>,
                                                         ref: Ref<EditableTableRefType>) {
@@ -169,20 +171,19 @@ function EditableTable<RecordType extends Object = any>({
             fixed: 'right',
             width: props.operationWidth || 167,
             render: (value, record, index) => {
-                let defaultOperations: ReactNode = <>
-                    <Button onClick={() => handleEdit(record)}>编辑</Button>
+                let defaultOperations: ReactNode[] = [<Button key={'edit'} onClick={() => handleEdit(record)}>编辑</Button>,
                     <Popconfirm
+                        key={'delete'}
                         title="删除后数据不可恢复！"
                         onConfirm={() => handleDelete(record)}
                         okText="确定"
                         cancelText="取消"
                     >
                         <Button>删除</Button>
-                    </Popconfirm>
-                </>
+                    </Popconfirm>]
 
                 if (props.operations) {
-                    defaultOperations = props.operations(defaultOperations, record, index)
+                    defaultOperations = props.operations(defaultOperations, record, index) as any
                 }
                 return <Space size={[8, 8]} wrap>{defaultOperations}</Space>
             }
@@ -191,28 +192,30 @@ function EditableTable<RecordType extends Object = any>({
 
     useMouseRightScroll(`#${props.id} .ant-table-content`)
 
+    const headerNode = [<Col key={'add'}>
+        <Button onClick={handleAddRecord}>新增</Button></Col>,
+        <Col key='refresh'>
+            <Button onClick={() => loadData()}>刷新</Button>
+        </Col>,
+        <Col key='search'>
+            <FormItem label={'关键字搜索'} style={{margin: 0, paddingLeft: '10px'}}>
+                <Input value={tableParams.filters?.key as string}
+                       onPressEnter={handleSearch}
+                       onChange={handleSearchKeyChange}/>
+            </FormItem>
+        </Col>,
+        <Col key='searchButton'>
+            <Button onClick={handleSearch} type={"primary"}>搜索</Button>
+        </Col>,
+        <Col key='reset'>
+            <Button onClick={handleResetTableParams}>重置</Button>
+        </Col>]
+
     return <div style={{width: '100%'}}>
         <Row style={{marginBottom: '10px'}} gutter={[10,10]}>
-            <Col>
-                <Button onClick={handleAddRecord}>新增</Button></Col>
-            <Col>
-                <Button onClick={() => loadData()}>刷新</Button>
-            </Col>
-            <Col>
-                <FormItem label={'关键字搜索'} style={{margin: 0, paddingLeft: '10px'}}>
-                    <Input value={tableParams.filters?.key as string}
-                           onPressEnter={handleSearch}
-                           onChange={handleSearchKeyChange}/>
-                </FormItem>
-            </Col>
-            <Col>
-                <Button onClick={handleSearch} type={"primary"}>搜索</Button>
-            </Col>
-            <Col>
-                <Button onClick={handleResetTableParams}>重置</Button>
-            </Col>
+            {header?header(headerNode):headerNode}
         </Row>
-        <Table id={props.id}
+        <Table {...props} id={props.id}
                scroll={{x: '100%'}}
                dataSource={dataSource}
                loading={loading}
@@ -234,7 +237,7 @@ function EditableTable<RecordType extends Object = any>({
     </div>
 }
 
-
-export default forwardRef(EditableTable) as <RecordType extends object = any>(
+const EditableTableWithRef = forwardRef(EditableTable) as <RecordType extends object = any>(
     props: React.PropsWithChildren<EditableTablePropsType<RecordType>> & { ref?: Ref<EditableTableRefType> },
 ) => React.ReactElement;
+export default  EditableTableWithRef

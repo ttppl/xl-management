@@ -4,6 +4,7 @@ import Global from "../Global";
 import {getLocalStorage, LocalStorageKey, removeLocalStorage, setLocalStorage} from "../utils/storage";
 import {useContext} from "react";
 import {LayoutContext, LayoutProviderType} from "../App";
+import {showFailMessage} from "../utils/message";
 
 interface LoginCardFormData{
     remember:boolean
@@ -25,6 +26,8 @@ function LoginCard() {
         if(res.success){
             context?.setUser?.(res.data)
             setLocalStorage(LocalStorageKey.authToken,res.data.token)
+        }else {
+            showFailMessage(res.msg||'登录失败！')
         }
         context?.setLoading?.(false)
 

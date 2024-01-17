@@ -31,7 +31,7 @@ class Global {
         if((id||id===0)&&!id.toString().startsWith('http')) {
             return `${this.baseFileUrl}${id}`
         }
-        return id
+        return id as string
     }
 }
 

@@ -3,7 +3,7 @@ import {Avatar, Col, Layout, Menu, Row, Spin, Tabs} from 'antd'
 import Sider from "antd/es/layout/Sider";
 import {Content, Footer} from "antd/es/layout/layout";
 import {useNavigate} from "react-router-dom";
-import {getUserInfo, UserInfoType} from "./request/userRequest";
+import {getUserInfo, UserType} from "./request/userRequest";
 import Icon from "./components/Icon";
 import EventBus from "./utils/EventBus";
 import {getParasValue} from "./request/parameterRequest";
@@ -16,8 +16,8 @@ import {findObjectValueByKey} from "./utils/common";
 
 export interface LayoutProviderType {
     setLoading?: Dispatch<SetStateAction<boolean>>
-    user?: UserInfoType
-    setUser?: Dispatch<SetStateAction<UserInfoType>>
+    user?: UserType
+    setUser?: Dispatch<SetStateAction<UserType>>
 }
 
 export const LayoutContext = createContext<LayoutProviderType>({})
@@ -47,18 +47,15 @@ const defaultMenu: MenuType = {
             "icon": "home"
         },
         {
-            "label": "参数",
-            "key": "parameter",
-            "path": "/para/list",
-            "icon": "parameter"
-        },
-        {
             "label": "页面配置",
             "key": "pageList",
             "icon": "file",
             "path": "/page/list"
         },
         {
+            "icon": "blog",
+            "key": "blog",
+            "label": "博客",
             "children": [
                 {
                     "label": "博客新增",
@@ -79,16 +76,55 @@ const defaultMenu: MenuType = {
                     "icon": "blog",
                     "path": "/blog/list",
                 }
-            ],
-            "icon": "blog",
-            "key": "blog",
-            "label": "博客"
+            ]
         },
         {
             "label": "code Run",
-            "key": "codeRunList",
+            "key": "codeRun",
             "icon": "file",
-            "path": "/codeRun/list"
+            children:[
+                {
+                    "label": "code Run列表",
+                    "key": "codeRunList",
+                    "icon": "file",
+                    "path": "/codeRun/list"
+                },
+                {
+                    "label": "编辑器工具",
+                    "key": "webEditorUtilList",
+                    "icon": "file",
+                    "path": "/codeRun/webEditorUtil/list"
+                }
+            ]
+        },
+        {
+            "label": "文件列表",
+            "key": "fileList",
+            "icon": "file",
+            "path": "/file/list"
+        },
+        {
+            "label": "其他",
+            "key": "other",
+            "icon": "file",
+            children:[
+                {
+                    "label": "账户列表",
+                    "key": "accountList",
+                    "icon": "file",
+                    "path": "/dynamicList/account_list_page_config"
+                },{
+                    "label": "用户列表",
+                    "key": "userList",
+                    "icon": "file",
+                    "path": "/dynamicList/user_list_page_config"
+                }
+            ]
+        },  {
+            "label": "参数",
+            "key": "parameter",
+            "path": "/para/list",
+            "icon": "parameter"
         },
         {
             "label": "部署",
@@ -101,11 +137,11 @@ const defaultMenu: MenuType = {
 
 function App() {
     /** 菜单 */
-    const [menu] = useState<MenuType>(defaultMenu)
+    const [menu,setMenu] = useState<MenuType>(defaultMenu)
     /** 页面加载动画 */
     const [loading, setLoading] = useState(false)
     /** 用户信息 */
-    const [user, setUser] = useState<UserInfoType>({} as UserInfoType)
+    const [user, setUser] = useState<UserType>({} as UserType)
     /** 路由跳转 */
     const navigate = useNavigate()
 
@@ -126,9 +162,12 @@ function App() {
     useEffect(() => {
         if (user.userId) {
             //获取导航栏目录,获取图标资源
-            getParasValue('management_icon_css_url').then(para => {
-                // setMenu(JSON.parse(para['management_menu_config']))
+            getParasValue('management_icon_css_url','management_menu_config').then(para => {
                 loadCssResource(para['management_icon_css_url'])
+                const menuConfig = JSON.parse(para['management_menu_config'])
+                if(menuConfig){
+                    setMenu(menuConfig)
+                }
             }).catch(() => {
                 console.error('获取菜单信息失败！')
             })
