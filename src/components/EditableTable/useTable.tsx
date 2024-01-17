@@ -65,37 +65,43 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         setTableParams(defaultTableParams)
         loadData(defaultTableParams)
     }
-    /** 处理列数据 */
-    const [mergeColumns,setMergeColumns] = useState([...props.columns.map(col=>{
-        const column = {...col}
-        if(!isArray(column.options)){
-            column.options = []
-        }
-        if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
-            column.render = (v)=>{
-                if(isArray(column.options)){
-                    const option = column.options.find(item=>{
-                        return item.value===v
-                    })
-                    return option?.label||v
-                }
-                if(isArray(column.filters)){
-                    const option = column.filters.find(item=>{
-                        return item.value===v
-                    })
-                    return option?.text||v
-                }
-                return v
+
+    const getMergeColumns = useCallback(()=>{
+        return [...(props.columns).map(col=>{
+            const column = {...col}
+            column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue)||null
+            if(!isArray(column.options)){
+                column.options = []
             }
-        }
-        return column
-    })])
+            if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
+                column.render = (v)=>{
+                    if(isArray(column.options)){
+                        const option = column.options.find(item=>{
+                            return item.value===v
+                        })
+                        return option?.label||v
+                    }
+                    if(isArray(column.filters)){
+                        const option = column.filters.find(item=>{
+                            return item.value===v
+                        })
+                        return option?.text||v
+                    }
+                    return v
+                }
+            }
+            return column
+        })]
+    },[props.columns,tableParams])
+
+    /** 处理列数据 */
+    const [mergeColumns,setMergeColumns] = useState(getMergeColumns())
 
 
     /** 查询options参数 */
     useEffect(()=>{
         const handleOptions = async()=>{
-            let newColumns = [...props.columns]
+            let newColumns = getMergeColumns()
             for (let i = 0; i < newColumns.length; i++) {
                 const col =newColumns[i]
                 if(isString(col.options)||isFunction(col.options)){
@@ -120,6 +126,16 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         }
         handleOptions()
     },[props.columns])
+
+    /** 可控筛选 */
+    useEffect(() => {
+        setMergeColumns([...mergeColumns.map(column=>{
+            column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue)||null
+            return column
+        })])
+    }, [tableParams]);
+
+
     /** 初始化 */
     useEffect(() => {
         loadData()

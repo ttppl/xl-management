@@ -35,4 +35,4 @@ export interface WebEditorUtilType {
     modifyTimestamp:Date
 }
 
-export const baseWebEditorUtilRequest= generateBaseRequest<WebEditorUtilType, 'id'>('webEditorUtil')
+export const baseWebEditorUtilRequest= generateBaseRequest<WebEditorUtilType, 'id'>({name:'webEditorUtil'})

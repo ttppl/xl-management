@@ -75,7 +75,7 @@ const KeyEditor = ({value = '', onChange, options}: BaseFormItemPropsType<string
                    // size={"small"}
                    onSearch={e => setLocalValue(e)}
                    onClick={e => e.stopPropagation()}
-                   style={{width: 'auto'}}
+                   style={{width: 'auto',minWidth:'100px'}}
                    options={[{
                        label: localValue,
                        value: localValue

@@ -29,5 +29,5 @@ export function logout() {
     return post<null>(`/user/logout`)
 }
 
-export const baseUserRequest = generateBaseRequest<UserType>('user','id')
+export const baseUserRequest = generateBaseRequest<UserType>({name:'user', key:'id'})
 

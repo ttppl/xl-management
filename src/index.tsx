@@ -11,6 +11,7 @@ const Home = lazy(()=>import('./pages/Home'))
 const DynamicEditableTableList = lazy(()=>import('./pages/DynamicEditableTableList'))
 const PageList = lazy(()=>import('./pages/pageConfig/PageList'))
 const ParameterList = lazy(()=>import('./pages/ParameterList'))
+const PageConfigList = lazy(()=>import('./pages/PageConfigList'))
 const BlogEdit = lazy(()=>import('./pages/blog/BlogEdit'))
 const BlogList = lazy(()=>import('./pages/blog/BlogList'))
 const CodeRunList = lazy(()=>import('./pages/CodeRunList'))
@@ -32,6 +33,7 @@ ReactDOM.render(
                         <Route path="/dynamicList/:key" element={<Suspense fallback={<RouterLoading/>}><DynamicEditableTableList/></Suspense>}/>
                         <Route path="/page/list" element={<Suspense fallback={<RouterLoading/>}><PageList/></Suspense>}/>
                         <Route path="/para/list" element={<Suspense fallback={<RouterLoading/>}><ParameterList/></Suspense>}/>
+                        <Route path="/pageConfig/list" element={<Suspense fallback={<RouterLoading/>}><PageConfigList/></Suspense>}/>
                         <Route path="/blog/edit" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>
                         <Route path="/blog/edit/:id" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>
                         <Route path="/blog/list" element={<Suspense fallback={<RouterLoading/>}><BlogList/></Suspense>}/>

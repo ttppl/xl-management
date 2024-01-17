@@ -71,4 +71,5 @@ export interface BaseRequestType<RecordType,key extends keyof T> {
     modify: (params: BaseModifyParamType<RecordType, key>) => Promise<BaseResultType<BaseModifyResultDataType<RecordType>>>
     deletes: (id: string|number) => Promise<BaseResultType<BaseDeleteResultDataType>>
     getById:(params: string|number) => Promise<BaseResultType<RecordType>>
+    getByUniqueKey:(params: string|number) => Promise<BaseResultType<RecordType>>
 }

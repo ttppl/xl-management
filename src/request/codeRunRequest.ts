@@ -23,4 +23,4 @@ export interface CodeRunType {
     modifyTimestamp:Date
 }
 
-export const baseCodeRunRequest= generateBaseRequest<CodeRunType, 'id'>('codeRun')
+export const baseCodeRunRequest= generateBaseRequest<CodeRunType, 'id'>({name:'codeRun'})

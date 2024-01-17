@@ -97,8 +97,14 @@ export function post<T>(url: string, params?: any): Promise<BaseResultType<T>> {
     })
 }
 
+interface GenerateBaseRequestParamsType<T>{
+    name:string
+    key?:string
+    uniqueKey?:(keyof T & string)
+}
+
 /** 生成基本请求方法 */
-export const generateBaseRequest = <T=any,key extends keyof T=any>(name:string,key='id'):BaseRequestType<T,key>=> {
+export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=any>({name, key = 'id',uniqueKey}:GenerateBaseRequestParamsType<T>):BaseRequestType<T,key>=> {
     /** 添加 */
     function add(params: Partial<T>) {
         return post<BaseAddResultDataType<T>>(`/${name}/add${capitalize(name)}`, params)
@@ -120,12 +126,20 @@ export const generateBaseRequest = <T=any,key extends keyof T=any>(name:string,k
         return get<T[]>(`/${name}/get${capitalize(name)}List`, options)
     }
 
+    function getByUniqueKey(ukey: string|number) {
+        if(!uniqueKey){
+            return Promise.reject('uniqueKey未定义')
+        }
+        return get<T>(`/${name}/get${capitalize(name)}/${uniqueKey}/${ukey}`)
+    }
+
     return {
         add,
         modify,
         deletes,
         getById,
-        getList
+        getList,
+        getByUniqueKey
     }
 }
 

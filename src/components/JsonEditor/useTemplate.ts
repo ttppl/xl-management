@@ -9,16 +9,17 @@ export type TemplateDDLType = (BaseJsonType | string | Record<string, TemplateDD
 
 export type TemplateType = {
     template: TemplateDDLType
-    tips?: string
     types?: Record<string, TemplateDDLType>
 }
 
 
 export const getTemplateDefaultValue = (template?: TemplateType["template"], types?: TemplateType["types"]): Nullable<BaseJsonDataType | JsonObjectType | JsonArrayType> => {
+
     if (isArray(template)) {
         return [getTemplateDefaultValue(template[0],types)]
     }
     if (isJsonObject(template)) {
+
         const obj: JsonObjectType = {}
         Object.keys(template).map(key => {
             if (!key.endsWith('?')) {
@@ -66,12 +67,11 @@ const useTemplate = (template?: TemplateType) => {
     }
 
     const getDefaultValue = (key:string)=>{
-        console.log(key,template)
         if(isArray(template?.template)){
-            return getTemplateDefaultValue(template?.template[0])
+            return getTemplateDefaultValue(template?.template[0],template?.types)
         }
         if(isJsonObject(template?.template)){
-            return getTemplateDefaultValue(template?.template[key])||getTemplateDefaultValue(template?.template[key+'?'])
+            return getTemplateDefaultValue(template?.template[key],template?.types)||getTemplateDefaultValue(template?.template[key+'?'],template?.types)
         }
         return null
     }

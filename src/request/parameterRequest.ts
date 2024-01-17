@@ -15,7 +15,7 @@ export interface ParameterType {
     modifyTimestamp: Date
 }
 
-export const baseParameterRequest = generateBaseRequest<ParameterType,'paraKey'>('para','key')
+export const baseParameterRequest = generateBaseRequest<ParameterType,'paraKey'>({name:'para', key:'key'})
 
 /** 获取参数值 */
 export async function getParasValue<TYPE=Record<string, any>>(...keys: string[]):Promise<TYPE> {

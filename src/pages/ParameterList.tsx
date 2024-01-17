@@ -118,7 +118,6 @@ function ParameterList() {
                 },
                 "textEditor": true,
                 "width": "60vw",
-                "stringValue": "true"
             },
             "ellipsis": true,
             "editable": true

@@ -15,4 +15,4 @@ export interface AccountType {
     modifyTimestamp:Date
 }
 
-export const baseAccountRequest= generateBaseRequest<AccountType, 'id'>('account')
+export const baseAccountRequest= generateBaseRequest<AccountType, 'id'>({name:'account'})

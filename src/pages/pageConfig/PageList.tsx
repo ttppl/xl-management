@@ -1,5 +1,5 @@
 import EditableTable from "../../components/EditableTable";
-import {basePageRequest, PageType} from "../../request/pageConfigRequest";
+import {basePageRequest, PageType} from "../../request/pageRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import PageFloorList from "./PageFloorList";
 import useTableConfig from "../../hooks/useTableConfig";

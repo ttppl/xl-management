@@ -21,7 +21,7 @@ export interface FileType {
     modifyTimestamp:Date
 }
 
-export const baseFileRequest= generateBaseRequest<FileType, 'id'>('file')
+export const baseFileRequest= generateBaseRequest<FileType, 'id'>({name:'file'})
 
 const axiosInstance = axios.create({
     // 公共接口

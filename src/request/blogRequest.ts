@@ -22,4 +22,4 @@ export interface BlogType {
     modifyTimestamp: Date
 }
 
-export const baseBlogRequest= generateBaseRequest<BlogType, 'id'>('blog')
+export const baseBlogRequest= generateBaseRequest<BlogType, 'id'>({name:'blog'})

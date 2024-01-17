@@ -1,5 +1,5 @@
 import EditableTable from "../../components/EditableTable";
-import {basePageFloorRequest, PageFloorType} from "../../request/pageConfigRequest";
+import {basePageFloorRequest, PageFloorType} from "../../request/pageRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import {showFailMessage} from "../../utils/message";
 import FloorElementList from "./FloorElementList";

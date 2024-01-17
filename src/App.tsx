@@ -47,7 +47,7 @@ const defaultMenu: MenuType = {
             "icon": "home"
         },
         {
-            "label": "页面配置",
+            "label": "页面管理",
             "key": "pageList",
             "icon": "file",
             "path": "/page/list"
@@ -122,8 +122,14 @@ const defaultMenu: MenuType = {
             ]
         },  {
             "label": "参数",
-            "key": "parameter",
+            "key": "parameterList",
             "path": "/para/list",
+            "icon": "parameter"
+        },
+        {
+            "label": "页面配置",
+            "key": "pageConfigList",
+            "path": "/pageConfig/list",
             "icon": "parameter"
         },
         {

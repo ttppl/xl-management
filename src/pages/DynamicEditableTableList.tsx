@@ -10,7 +10,7 @@ function DynamicEditableTableList(){
     /** table配置 */
     const {config} = useTableConfig<any>({configParaKey:params.key||''})
 
-    const methods = useTableRequest(generateBaseRequest((params.key||'').split('_')[0]))
+    const methods = useTableRequest(generateBaseRequest({name:(params.key||'').split('_')[0]}))
 
 
     if(!config){

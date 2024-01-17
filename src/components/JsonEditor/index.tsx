@@ -102,7 +102,7 @@ function JsonEditor({value, onChange, textEditor = true, template}: JsonEditorPr
                         <Col><Button onClick={()=>jsonEditorRef.current?.expandAll()}>展开所有</Button></Col>
                         <Col><Button onClick={()=>jsonEditorRef.current?.collapseAll()}>折叠所有</Button></Col>
                         <Col><Button onClick={()=>onChange?.(null)}>重置类型</Button></Col>
-                        {isNull(value)&&<Col><Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button></Col>}
+                        {isNull(value)&&template&&<Col><Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button></Col>}
                     </Row>
                     <Row>
                         <Col flex={1}>
@@ -132,12 +132,12 @@ function JsonEditor({value, onChange, textEditor = true, template}: JsonEditorPr
     return <div>出错啦</div>
 }
 
-export const FormItemJsonEditor = (props: JsonEditorPropsType & DrawerProps&{stringValue?:boolean}) => {
+export const FormItemJsonEditor = (props: JsonEditorPropsType & DrawerProps) => {
     const [drawerVisible, setDrawerVisible] = useState(false)
     const [jsonValue,setJsonValue] = useState<Nullable<JsonObjectType | JsonArrayType | BaseJsonDataType>>(null)
     const handleCloseDrawer = () => setDrawerVisible(false)
     useEffect(()=>{
-        if(props.stringValue&&isNotNull(props.value)){
+        if(isNotNull(props.value)){
             getParsedJson(props.value as string).then(res=>{
                 setJsonValue(res)
             }).catch(()=>{
