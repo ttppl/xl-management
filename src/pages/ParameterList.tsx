@@ -77,11 +77,11 @@ function ParameterList() {
             "inputType": "switch",
             "filters": [
                 {
-                    "text": "可用",
+                    "text": "禁用",
                     "value": "Y"
                 },
                 {
-                    "text": "禁用",
+                    "text": "可用",
                     "value": "N"
                 }
             ],
