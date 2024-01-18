@@ -14,4 +14,4 @@ export interface PageConfigType {
     modifyTimestamp:Date
 }
 
-export const basePageConfigRequest= generateBaseRequest<PageConfigType, 'id'>({name:'pageConfig'})
+export const basePageConfigRequest= generateBaseRequest<PageConfigType, 'id'>({name:'pageConfig',uniqueKey:'name'})

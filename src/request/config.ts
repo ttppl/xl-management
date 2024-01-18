@@ -97,7 +97,7 @@ export function post<T>(url: string, params?: any): Promise<BaseResultType<T>> {
     })
 }
 
-interface GenerateBaseRequestParamsType<T>{
+export interface GenerateBaseRequestParamsType<T>{
     name:string
     key?:string
     uniqueKey?:(keyof T & string)

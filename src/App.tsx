@@ -28,13 +28,13 @@ export interface MenuItem {
     key?: string,
     path?: string,
     icon?: string | null,
-    hidden?:boolean
+    hidden?: boolean
     children?: MenuItem[]
 }
 
 type MenuType = {
-    mode:'vertical'|'inline',
-    items:MenuItem[]
+    mode: 'vertical' | 'inline',
+    items: MenuItem[]
 }
 
 const defaultMenu: MenuType = {
@@ -67,7 +67,7 @@ const defaultMenu: MenuType = {
                     "label": "博客编辑",
                     "key": "blogEdit",
                     "icon": "blog",
-                    hidden:true,
+                    hidden: true,
                     "path": "/blog/edit/:id",
                 },
                 {
@@ -82,7 +82,7 @@ const defaultMenu: MenuType = {
             "label": "code Run",
             "key": "codeRun",
             "icon": "file",
-            children:[
+            children: [
                 {
                     "label": "code Run列表",
                     "key": "codeRunList",
@@ -107,20 +107,26 @@ const defaultMenu: MenuType = {
             "label": "其他",
             "key": "other",
             "icon": "file",
-            children:[
+            children: [
+                {
+                    "label": "json模板列表",
+                    "key": "templateList",
+                    "icon": "file",
+                    "path": "/dynamicList/template_page_config"
+                },
                 {
                     "label": "账户列表",
                     "key": "accountList",
                     "icon": "file",
                     "path": "/dynamicList/account_list_page_config"
-                },{
+                }, {
                     "label": "用户列表",
                     "key": "userList",
                     "icon": "file",
                     "path": "/dynamicList/user_list_page_config"
                 }
             ]
-        },  {
+        }, {
             "label": "参数",
             "key": "parameterList",
             "path": "/para/list",
@@ -143,7 +149,7 @@ const defaultMenu: MenuType = {
 
 function App() {
     /** 菜单 */
-    const [menu,setMenu] = useState<MenuType>(defaultMenu)
+    const [menu, setMenu] = useState<MenuType>(defaultMenu)
     /** 页面加载动画 */
     const [loading, setLoading] = useState(false)
     /** 用户信息 */
@@ -168,10 +174,10 @@ function App() {
     useEffect(() => {
         if (user.userId) {
             //获取导航栏目录,获取图标资源
-            getParasValue('management_icon_css_url','management_menu_config').then(para => {
+            getParasValue('management_icon_css_url', 'management_menu_config').then(para => {
                 loadCssResource(para['management_icon_css_url'])
                 const menuConfig = JSON.parse(para['management_menu_config'])
-                if(menuConfig){
+                if (menuConfig) {
                     setMenu(menuConfig)
                 }
             }).catch(() => {
@@ -180,27 +186,27 @@ function App() {
         }
     }, [user])
 
-    const menuItems = useMemo<MenuItemType[]>(()=>{
-        const formatMenu = (menu:MenuItem[]):MenuItemType[]=>{
-            return menu.map(item=>{
-                if(item.hidden){
+    const menuItems = useMemo<MenuItemType[]>(() => {
+        const formatMenu = (menu: MenuItem[]): MenuItemType[] => {
+            return menu.map(item => {
+                if (item.hidden) {
                     return null as any
                 }
                 return {
                     // ...item,
-                    key:item.key,
-                    label:item.label,
-                    icon:item.icon?<Icon className={item.icon}/>:null,
-                    children:item.children?formatMenu(item.children):null
+                    key: item.key,
+                    label: item.label,
+                    icon: item.icon ? <Icon className={item.icon}/> : null,
+                    children: item.children ? formatMenu(item.children) : null
                 } as MenuItemType
-            }).filter(n=>n)
+            }).filter(n => n)
         }
         return formatMenu(menu.items)
-    },[menu])
+    }, [menu])
 
-    const handleMenuClick = ({ key}:any)=>{
-        const menuItem = findObjectValueByKey<MenuItem>(menu.items,'key',key)
-        if(menuItem) {
+    const handleMenuClick = ({key}: any) => {
+        const menuItem = findObjectValueByKey<MenuItem>(menu.items, 'key', key)
+        if (menuItem) {
             if (menuItem.path) {
                 navigate(menuItem.path)
             }
@@ -213,20 +219,23 @@ function App() {
     }, [setLoading, user, setUser])
 
 
-    const {routerView,
+    const {
+        routerView,
         tabs,
         deleteTab,
+        refreshTab,
         activeTab,
-        changeTab} = useRouterCache(menu.items)
+        changeTab
+    } = useRouterCache(menu.items)
 
-    const handleEditTab = (targetKey: string|any, action: 'add' | 'remove')=>{
-        if(action==="remove"){
-            deleteTab({path:targetKey});
+    const handleEditTab = (targetKey: string | any, action: 'add' | 'remove') => {
+        if (action === "remove") {
+            deleteTab({path: targetKey});
         }
     }
 
-    const handleChangeTab = (key: string)=>{
-        changeTab({path:key})
+    const handleChangeTab = (key: string) => {
+        changeTab({path: key})
     }
 
     return <Layout>
@@ -235,16 +244,16 @@ function App() {
             {/*    <Avatar size={30} icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.userId)}/>*/}
             {/*    <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>*/}
             {/*</Space>*/}
-            <Row gutter={10}  style={{marginTop:'20px'}}>
+            <Row gutter={10} style={{marginTop: '20px'}}>
                 <Col offset={3}>
                     <Avatar icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.avatar)}/>
                 </Col>
                 <Col>
-                    <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>
+                    <span style={{color: '#ffffff', fontSize: '18px'}}>{user.userName || '未登录'}</span>
                 </Col>
             </Row>
             <Menu theme="dark"
-                  mode={menu.mode||"inline"}
+                  mode={menu.mode || "inline"}
                   items={menuItems}
                   onClick={handleMenuClick}
             >
@@ -261,13 +270,15 @@ function App() {
                               onEdit={handleEditTab}
                               onChange={handleChangeTab}
                               items={tabs.map(item => {
-                            return {
-                                label: item.name,
-                                key: item.path
-                            }
-                        })}/>
+                                  return {
+                                      label: <div style={{lineHeight:'2'}}>
+                                          <Icon className={'refresh'} title={'刷新'} size={14} onClick={()=>refreshTab(({path: item.path}))} style={{marginRight:'6px'}}/>
+                                          {item.name}</div>,
+                                      key: item.path
+                                  }
+                              })}/>
                         <Content className={styles.content}>
-                            <div  className={styles.contentMain} style={{backgroundColor:'#ffffff',padding:'10px'}}>
+                            <div className={styles.contentMain} style={{backgroundColor: '#ffffff', padding: '10px'}}>
                                 {routerView}
                             </div>
                             <Footer className={styles.footer}>xl-management ©2023 Created by lzxll</Footer>

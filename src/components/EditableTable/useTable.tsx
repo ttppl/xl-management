@@ -103,7 +103,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         const handleOptions = async()=>{
             let newColumns = getMergeColumns()
             for (let i = 0; i < newColumns.length; i++) {
-                const col =newColumns[i]
+                const col =props.columns[i]
                 if(isString(col.options)||isFunction(col.options)){
                     const res = await (isString(col.options)?getParaValueObj<any[]>(col.options):col.options())
                     newColumns = replaceArrayItem(newColumns,

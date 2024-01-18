@@ -1,4 +1,4 @@
-import {BaseJsonType, isJsonDataType} from "./utils";
+import {BaseJsonType} from "./utils";
 import {useMemo} from "react";
 import {isArray, isJsonObject, isString} from "../../utils/check";
 import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../../types/commonTypes";
@@ -9,14 +9,16 @@ export type TemplateDDLType = (BaseJsonType | string | Record<string, TemplateDD
 
 export type TemplateType = {
     template: TemplateDDLType
+    templateDesc?: TemplateDDLType
     types?: Record<string, TemplateDDLType>
+    typesDesc?: Record<string, TemplateDDLType>
 }
 
 
 export const getTemplateDefaultValue = (template?: TemplateType["template"], types?: TemplateType["types"]): Nullable<BaseJsonDataType | JsonObjectType | JsonArrayType> => {
 
     if (isArray(template)) {
-        return [getTemplateDefaultValue(template[0],types)]
+        return [getTemplateDefaultValue(template[0], types)]
     }
     if (isJsonObject(template)) {
 
@@ -51,109 +53,52 @@ const useTemplate = (template?: TemplateType) => {
         return getTemplateDefaultValue(template?.template, template?.types)
     }, [template])
 
-    const getSubTemplate = (key?:string)=>{
-        let t = null
-        if(isArray(template?.template)){
-            t = template?.template[0]
-        }else{
-           t =  template?.template?.[key as string]||template?.template?.[key+'?' as string]
+    const getSubTemplate = (key?: string):TemplateType|undefined => {
+        let t: TemplateType | null = null
+        if (isArray(template?.template)) {
+            t = {
+                template: template?.template[0],
+                templateDesc: template?.templateDesc?.[0],
+                types: template?.types,
+                typesDesc: template?.typesDesc
+            }
+        } else {
+            const subT = template?.template?.[key as string] || template?.template?.[key + '?' as string]
+            t = {
+                template: subT,
+                templateDesc: (isArray(subT)||isJsonObject(subT))?
+                    (template?.templateDesc?.[`$${key}`] || template?.templateDesc?.[`$${key}?`]):
+                    (template?.templateDesc?.[key as string] || template?.templateDesc?.[key + '?' as string]),
+                types: template?.types,
+                typesDesc: template?.typesDesc
+            }
         }
-        if(isJsonObject(t)||isArray(t)||t==='string'||t==='boolean'||t==='number'){
+        if (isJsonObject(t?.template) || isArray(t?.template) || t?.template === 'string' || t.template === 'boolean' || t.template === 'number') {
             return t
         }
-        if(isString(t)){
-            return template?.types?.[t]
+        if (isString(t.template)) {
+            return {
+                template: template?.types?.[t.template],
+                templateDesc: template?.typesDesc?.[t.template],
+                types: template?.types,
+                typesDesc: template?.typesDesc
+            }
         }
     }
 
-    const getDefaultValue = (key:string)=>{
-        if(isArray(template?.template)){
-            return getTemplateDefaultValue(template?.template[0],template?.types)
+    const getDefaultValue = (key: string) => {
+        if (isArray(template?.template)) {
+            return getTemplateDefaultValue(template?.template[0], template?.types)
         }
-        if(isJsonObject(template?.template)){
-            return getTemplateDefaultValue(template?.template[key],template?.types)||getTemplateDefaultValue(template?.template[key+'?'],template?.types)
+        if (isJsonObject(template?.template)) {
+            return getTemplateDefaultValue(template?.template[key], template?.types) || getTemplateDefaultValue(template?.template[key + '?'], template?.types)
         }
         return null
     }
 
 
-    return {templateDefaultValue,getSubTemplate,getDefaultValue}
+    return {templateDefaultValue, getSubTemplate, getDefaultValue}
 
 }
 
 export default useTemplate
-
-// import {BaseJsonType, isJsonDataType} from "./utils";
-// import {useMemo} from "react";
-// import {isArray, isJsonObject, isString} from "../../utils/check";
-// import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../../types/commonTypes";
-//
-// // @ts-ignore
-// // export type TemplateDDLType = (BaseJsonType | string | Record<string, TemplateDDLType> | [TemplateDDLType])
-//
-// export type TemplateDDLType = (string|TemplateDDLType|Record<string, TemplateDDLType>)[]
-//
-// export type TemplateType = {
-//     template: TemplateDDLType
-//     tips?: string
-//     types?: Record<string, TemplateDDLType>
-// }
-//
-//
-// export const getTemplateDefaultValue = (template?: TemplateType["template"], types?: TemplateType["types"]): Nullable<BaseJsonDataType | JsonObjectType | JsonArrayType> => {
-//     if(!template){
-//         return null
-//     }
-//     const defaultTemp = template[0]
-//     if (isArray(defaultTemp)) {
-//         return [getTemplateDefaultValue(defaultTemp,types)]
-//     }
-//     if (isJsonObject(defaultTemp)) {
-//         const obj: JsonObjectType = {}
-//         Object.keys(defaultTemp).map(key => {
-//             if (!key.endsWith('?')) {
-//                 obj[key] = getTemplateDefaultValue(defaultTemp[key], types)
-//             }
-//         })
-//         return obj
-//     }
-//     if (defaultTemp === 'string') {
-//         return ''
-//     }
-//     if (defaultTemp === 'number') {
-//         return 0
-//     }
-//     if (defaultTemp === 'boolean') {
-//         return false
-//     }
-//     if (types?.[defaultTemp]) {
-//         return getTemplateDefaultValue(types[defaultTemp], types)
-//     }
-//     return null
-// }
-//
-//
-// const useTemplate = (template?: TemplateType) => {
-//
-//     const templateDefaultValue = useMemo(() => {
-//         return getTemplateDefaultValue(template?.template, template?.types)
-//     }, [template])
-//
-//     const getSubTemplate = (value:any,key:string|number)=>{
-//         if(isArray(value)){
-//             const tmps = template?.template.filter(n=>isArray(n)) as any[]
-//             return tmps[0]
-//         }else {
-//             const tmps = template?.template.filter(n=>isJsonObject(n)) as any
-//             return [tmps]
-//         }
-//
-//     }
-//
-//
-//
-//     return {templateDefaultValue,getSubTemplate}
-//
-// }
-//
-// export default useTemplate

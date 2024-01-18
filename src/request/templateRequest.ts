@@ -14,4 +14,4 @@ export interface TemplateType {
     modifyTimestamp:Date
 }
 
-export const baseTemplateRequest= generateBaseRequest<TemplateType, 'id'>({name:'template'})
+export const baseTemplateRequest= generateBaseRequest<TemplateType, 'id'>({name:'template',uniqueKey:'name'})

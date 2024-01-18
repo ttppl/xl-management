@@ -4,6 +4,7 @@ import {Button, Col, Form, Row, Space, Spin} from "antd";
 import DynamicInputElement from "./DynamicInputElement";
 import {showFailMessage} from "../../utils/message";
 import {Nullable} from "../../types/commonTypes";
+import {isArray, isJsonObject, isString} from "../../utils/check";
 
 interface SubmitOperationType<RecordType>{
     onAddRecord?:OnAddRecordType<RecordType>
@@ -31,10 +32,10 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
     const [form] = Form.useForm<RecordType>()
 
     useEffect(()=>{
-        if(editingData) {
+        if(editModalVisible&&editingData) {
             form.setFieldsValue(editingData)
         }
-    },[editingData, form])
+    },[editModalVisible,editingData, form])
     
     const handleEditModalClose = useCallback(() => {
         form.resetFields()
@@ -99,29 +100,62 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
         const filteredColumns = columns.filter(column=> {
             return operationType === 'add'||(operationType === 'edit' && column.editable)
         })
+
+        const getFormItems = ()=>{
+            if(props.formConfig){
+                if(isArray(props.formConfig)) {
+                    return props.formConfig.map((row, index) => {
+                        return <Row gutter={10} key={index}>
+                            {row.map((item, colIndex) => {
+                                if (isString(item)) {
+                                    const column = columns.find(col => col.dataIndex === item)
+                                    if (!column) {
+                                        return null
+                                    }
+                                    return <Col span={24 / row.length} key={colIndex}>
+                                        <Form.Item name={column.dataIndex as string} label={column.title as string}
+                                                   rules={column.inputRules}>
+                                            <DynamicInputElement type={column.inputType || 'input'}
+                                                                 inputProps={{options: column.options, ...column.inputProps}}/>
+                                        </Form.Item>
+                                    </Col>
+                                }
+                                return <Col span={24 / row.length} key={colIndex}>{item}</Col>
+                            })}
+                        </Row>
+                    })
+                }
+            }
+
+            return filteredColumns.map((column, ColumnIndex) => {
+                    if (ColumnIndex % editRowCount === 0) {
+                        return <Row gutter={10} key={column.key||column.title?.toString()||ColumnIndex}>
+                            {Array.from({length: editRowCount}).map((item, colIndex) => {
+                                const column = filteredColumns[ColumnIndex + colIndex]
+                                if(isJsonObject(props.formConfig)&&props.formConfig[column.dataIndex as any]){
+                                    return <Col span={24 / editRowCount} key={colIndex}>
+                                        {props.formConfig[column.dataIndex as any]}
+                                    </Col>
+                                }
+                                if(column) {
+                                    return <Col span={24 / editRowCount} key={colIndex}>
+                                        <Form.Item name={column.dataIndex as string} label={column.title as string}
+                                                   rules={column.inputRules}>
+                                            <DynamicInputElement type={column.inputType || 'input'}
+                                                                 inputProps={{options: column.options, ...column.inputProps}}/>
+                                        </Form.Item>
+                                    </Col>
+                                }
+                                return null
+                            })}
+                        </Row>
+                    }
+                    return null
+                })
+        }
         return <Form form={form} labelCol={formLabelCol} labelWrap={true}>
             <Spin spinning={loading} />
-            {filteredColumns.map((column, ColumnIndex) => {
-                if (ColumnIndex % editRowCount === 0) {
-                    return <Row gutter={10} key={column.key||column.title?.toString()||ColumnIndex}>
-                        {Array.from({length: editRowCount}).map((item, colIndex) => {
-                            const column = filteredColumns[ColumnIndex + colIndex]
-                            if(column) {
-                                return <Col span={24 / editRowCount} key={colIndex}>
-                                    <Form.Item name={column.dataIndex as string} label={column.title as string}
-                                               rules={column.inputRules}>
-                                        <DynamicInputElement type={column.inputType || 'input'}
-                                                             inputProps={{options: column.options, ...column.inputProps}}/>
-                                    </Form.Item>
-                                </Col>
-                            }
-                            return null
-                        })}
-                    </Row>
-                }
-                return null
-            })}
-
+            {getFormItems()}
         </Form>
     }, [columns, form, formLabelCol, loading, operationType, editRowCount])
 

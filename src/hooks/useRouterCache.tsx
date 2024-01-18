@@ -41,7 +41,7 @@ function useRouterCache(menu:MenuItem[]){
     const [activeTab,setActiveTab] = useState('')
     /** 路由切换保存页面缓存 */
     useEffect(()=>{
-        if(location.pathname&&outlet&&!routerCache.current[location.pathname]){
+        if(location.pathname&&location.pathname!=='/blank'&&outlet&&!routerCache.current[location.pathname]){
             routerCache.current[location.pathname] = <div>{outlet}</div>
         }
     },[location.pathname,outlet])
@@ -62,7 +62,7 @@ function useRouterCache(menu:MenuItem[]){
             if(activeTab===tab.path) {
                 const nextTab = newTabs[index] ? newTabs[index] : newTabs[index - 1]
                 // setActiveTab(nextTab?.path || '/')
-                navigate(nextTab?.path || '/')
+                navigate(nextTab?.path || '/blank')
             }
         }
     }
@@ -73,6 +73,12 @@ function useRouterCache(menu:MenuItem[]){
         }
     }
 
+    const refreshTab = (tab:Partial<TabItemType>)=>{
+        navigate('blank')
+        delete routerCache.current[tab.path||'']
+        setTimeout(()=>{navigate(tab.path||'/')})
+    }
+
     useEffect(() => {
         const matchedRouter = findObjectValueByKey<MenuItem>(menu as any,'path',location.pathname,(p,c)=>!!isMatchingRoute(p,c))
         if(matchedRouter) {
@@ -81,19 +87,23 @@ function useRouterCache(menu:MenuItem[]){
             const label =matchedRouter.label+(matchedKeysString?`(${matchedKeysString})`:'')
             addTab({name: label, path: location.pathname})
         }else {
-            addTab({name: '未知页面', path: location.pathname})
+            if(location.pathname!=='/blank') {
+                addTab({name: '未知页面', path: location.pathname})
+            }
         }
         setActiveTab(location.pathname)
     }, [location.pathname, menu]);
 
     const routerView = useMemo(()=>{
         return tabs.map(tab=>{
-            return cloneElement(routerCache.current[tab.path],{
-                key:tab.path,
-                style:{
-                    display:tab.path===activeTab?'block':'none'
-                }
-            })
+            if(routerCache.current[tab.path]) {
+                return cloneElement(routerCache.current[tab.path], {
+                    key: tab.path,
+                    style: {
+                        display: tab.path === activeTab ? 'block' : 'none'
+                    }
+                })
+            }
         })
     },[tabs,activeTab])
 
@@ -102,6 +112,7 @@ function useRouterCache(menu:MenuItem[]){
         tabs,
         activeTab,
         deleteTab,
+        refreshTab,
         changeTab
     }
 }

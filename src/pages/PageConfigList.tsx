@@ -55,24 +55,7 @@ function PageConfigList() {
             inputType: 'jsonEditor',
             inputProps: {
                 width: '70vw',
-                template: {
-                    template: [{
-                        title: 'string',
-                        width: 'string',
-                        dataIndex: 'string',
-                        'editable?': 'boolean',
-                        'inputType?': 'string',
-                        'inputRules?': {'message?': 'string'},
-                        'inputProps?': {},
-                        'ellipsis?': 'boolean',
-                        'options?': ['OptionType'],
-                        'disabledRenderOptionLabel?': 'boolean',
-
-                    }],
-                    types: {
-                        OptionType: {label: 'string', value: 'string', 'children?': 'OptionType'}
-                    }
-                }
+                template: 'EditableTableColumnType'
             },
             "ellipsis": true
         },
@@ -84,10 +67,7 @@ function PageConfigList() {
             inputType: 'jsonEditor',
             inputProps: {
                 width: '70vw',
-                template: {
-                    template: [['string']],
-                    types: {}
-                }
+                template: 'EditableTableFormConfigType'
             },
             "ellipsis": true
         },
@@ -99,33 +79,7 @@ function PageConfigList() {
             inputType: 'jsonEditor',
             inputProps: {
                 width: '70vw',
-                template: {
-                    template: {
-                        'editRowCount?': 'number',
-                        'primaryKey?': 'string',
-                        'editModalWidth?': 'string',
-                        'formLabelCol?': 'ColProps',
-                        'defaultAddRecord?': {},
-                        'operationWidth?': 'number',
-                        'id?': 'string',
-                    },
-                    types: {
-                        ColProps: {
-                            'flex?': 'string',
-                            'span?': 'string',
-                            'order?': 'string',
-                            'offset?': 'string',
-                            'push?': 'string',
-                            'pull?': 'string',
-                            'xs?': 'string',
-                            'sm?': 'string',
-                            'md?': 'string',
-                            'lg?': 'string',
-                            'xl?': 'string',
-                            'xxl?': 'string'
-                        }
-                    }
-                }
+                template: 'EditableTableConfigType'
             },
             "ellipsis": true
         },
@@ -139,8 +93,9 @@ function PageConfigList() {
                 width: '70vw',
                 template: {
                     template: {
-                        'requestName': 'string',
-                        'primaryKey': 'string',
+                        'name': 'string',
+                        'key?': 'string',
+                        "uniqueKey?":"string"
                     },
                     types: {
                     }
@@ -187,6 +142,23 @@ function PageConfigList() {
         onModifyRecord={onModifyRecord}
         onDeleteRecord={onDeleteRecord}
         defaultAddRecord={{}}
+        formConfig={[
+            [
+                "name",
+                "description"
+            ],
+            [
+                "type",''
+            ],
+            [
+                "columns",
+                "tableConfig"
+            ],
+            [
+                "formConfig",
+                "requestConfig"
+            ]
+        ]}
         operations={getOperations}
         editModalWidth={'70vw'}
         // operationWidth={280}

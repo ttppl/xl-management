@@ -109,13 +109,7 @@ function ParameterList() {
             "width": "6rem",
             "inputType": "jsonEditor",
             "inputProps": {
-                "template": {
-                    "template": {
-                        "template": {},
-                        "types": {}
-                    },
-                    "types": {}
-                },
+                "template": 'TemplateType',
                 "textEditor": true,
                 "width": "60vw",
             },
@@ -165,7 +159,7 @@ function ParameterList() {
         setModalVisible(false)
     }
 
-    const handleSaveParaValue = ()=>{
+    const handleSaveParaValue = (closeModal?:boolean)=>{
         /** json值可能未更新，所以用setTimeout延迟执行 */
         setTimeout(()=>{
             baseParameterRequest.modify({
@@ -175,7 +169,9 @@ function ParameterList() {
                 if(res.success){
                     showSuccessMessage('保存成功！')
                     tableRef.current?.refreshData()
-                    handleCloseModal()
+                    if(closeModal) {
+                        handleCloseModal()
+                    }
                 }else {
                     showFailMessage(res.msg||'保存失败！')
                 }
@@ -209,7 +205,8 @@ function ParameterList() {
                 footer={<Row justify={"end"}>
                     <Space>
                         <Button onClick={handleCloseModal}>取消</Button>
-                        <Button type={"primary"} onClick={handleSaveParaValue}>确定</Button>
+                        <Button onClick={()=>handleSaveParaValue()}>保存</Button>
+                        <Button type={"primary"} onClick={()=>handleSaveParaValue(true)}>确定</Button>
                     </Space>
                 </Row>}
         >

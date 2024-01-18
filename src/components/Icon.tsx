@@ -9,7 +9,7 @@ Icon.defaultProps = {
 
 type IconTypes = 'account'|'user'|'video'|'backlog'|'tree'|'parameter'|'menu-lines'|'add'|'delete'|'dislike'|'setting'|'picture'|'heart'|'file'|'more'|'link'|
     'calender'|'search'|'debug'|'back'|'comment'|'full'|'blog'|'br'|'thumbtack'|'close'|'code-editor'|'view'|'view-off'|'triangle-fill'|'other'|'codes'|'unknown'|
-    'bill'|'code'|'expand'|'test'|'runnable'|'menu-dot'|'home'
+    'bill'|'code'|'expand'|'test'|'runnable'|'menu-dot'|'home'|'refresh'
 
 interface IconProps{
     className: string|IconTypes,

@@ -76,7 +76,7 @@ export const moveArrayItem = <T>(
     return arr;
 };
 
-/** 获取json对象 */
+/** 异步获取json对象 */
 export const getParsedJson = (val:string):Promise<JsonObjectType|JsonArrayType>=>{
     return new Promise((resolve, reject)=>{
         if(val){
@@ -88,6 +88,18 @@ export const getParsedJson = (val:string):Promise<JsonObjectType|JsonArrayType>=
         }
         reject('无法格式化空字符串')
     })
+}
+
+/** 同步获取json对象 */
+export const getParsedJsonAsync = (val:string):JsonObjectType|JsonArrayType|null=>{
+    if(val){
+        try {
+            return JSON.parse(val) as any
+        }catch {
+            return null
+        }
+    }
+    return null
 }
 
 /** 获取json对象字符串 */
