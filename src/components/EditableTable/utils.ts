@@ -2,7 +2,7 @@ import {isArray} from "../../utils/check";
 import {EditableTableOptionsType} from "./index";
 import {ColumnFilterItem} from "antd/es/table/interface";
 
-interface OptionsType{
+export interface OptionsType{
     label:string
     value?:string
     children?:OptionsType[]
@@ -28,7 +28,7 @@ export const getFilterOptions = (options:OptionsType):ColumnFilterItem[]=>{
         if(item.children){
             return {
                 text: item.label,
-                value: item.label,
+                value: item.value,
                 children:item.children.map(getSelectOptions)
             }
         }

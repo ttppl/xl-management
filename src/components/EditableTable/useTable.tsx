@@ -7,7 +7,8 @@ import {isArray, isFunction, isString} from "../../utils/check";
 import {getParaValueObj} from "../../request/parameterRequest";
 import {replaceArrayItem} from "../../utils/common";
 import {showFailMessage} from "../../utils/message";
-import {getFilterOptions, getSelectOptions} from "./utils";
+import {getFilterOptions, getSelectOptions, OptionsType} from "./utils";
+import {SelectOptionType} from "../../types/commonTypes";
 
 /** 表格可控筛选参数类型 */
 interface TableParamsType<RecordType> {
@@ -70,12 +71,14 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         return [...(props.columns).map(col=>{
             const column = {...col}
             column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue)||null
+            if(isArray(column.options)&&!isArray(column.filters)){
+                column.filters = getFilterOptions(column.options as unknown as OptionsType)
+            }
             if(!isArray(column.options)){
                 column.options = []
             }
             if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
                 column.render = (v)=>{
-
                     if(isArray(column.options)&&column.options.length>0){
                         const option = column.options.find(item=>{
                             return item.value===v
