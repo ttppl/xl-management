@@ -132,12 +132,12 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                         return <Row gutter={10} key={column.key||column.title?.toString()||ColumnIndex}>
                             {Array.from({length: editRowCount}).map((item, colIndex) => {
                                 const column = filteredColumns[ColumnIndex + colIndex]
-                                if(isJsonObject(props.formConfig)&&props.formConfig[column.dataIndex as any]){
-                                    return <Col span={24 / editRowCount} key={colIndex}>
-                                        {props.formConfig[column.dataIndex as any]}
-                                    </Col>
-                                }
                                 if(column) {
+                                    if(isJsonObject(props.formConfig)&&props.formConfig[column.dataIndex as any]){
+                                        return <Col span={24 / editRowCount} key={colIndex}>
+                                            {props.formConfig[column.dataIndex as any]}
+                                        </Col>
+                                    }
                                     return <Col span={24 / editRowCount} key={colIndex}>
                                         <Form.Item name={column.dataIndex as string} label={column.title as string}
                                                    rules={column.inputRules}>
@@ -157,7 +157,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
             <Spin spinning={loading} />
             {getFormItems()}
         </Form>
-    }, [columns, form, formLabelCol, loading, operationType, editRowCount])
+    }, [columns, form, formLabelCol, loading, operationType, props.formConfig, editRowCount])
 
     const footerNode = useMemo(()=>{
         return <Row justify={"end"}>

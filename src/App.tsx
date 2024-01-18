@@ -239,7 +239,7 @@ function App() {
     }
 
     return <Layout>
-        <Sider collapsible collapsedWidth={40} breakpoint={"sm"} style={{height: '100vh', paddingBottom: '40px'}}>
+        <Sider collapsible collapsedWidth={40} breakpoint={"sm"} style={{height: '100vh',overflow:'auto', paddingBottom: '40px'}}>
             {/*<Space style={{padding:'10px'}} align={"center"} wrap={true} size={10}>*/}
             {/*    <Avatar size={30} icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.userId)}/>*/}
             {/*    <span style={{color:'#ffffff',fontSize:'18px'}}>{user.userName||'未登录'}</span>*/}

@@ -123,6 +123,11 @@ function JsonFormatEditor({
         } else {
             onChange?.({...value, 'newItem': null})
         }
+        /** 展开新加项 */
+        setTimeout(()=>{
+            collapseRefs.current?.[isArray(value)?value.length:'newItem']?.expandAll()
+        })
+
     }
     const handleValueTypeChange = (val: string) => {
         let defaultValue = null

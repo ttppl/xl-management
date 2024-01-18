@@ -1,5 +1,5 @@
-import {ReactNode, useRef, useState} from "react";
-import {Button, Drawer, Row, Space} from "antd";
+import {ReactNode, useMemo, useRef, useState} from "react";
+import {Button, Drawer, Row, Select, Space} from "antd";
 import EditableTable, {EditableTableColumnType, EditableTableRefType} from "../components/EditableTable";
 import {baseParameterRequest, ParameterType} from "../request/parameterRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
@@ -7,6 +7,8 @@ import JsonEditor from "../components/JsonEditor";
 import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../types/commonTypes";
 import {getParsedJson, getStringifyJson} from "../utils/common";
 import {showFailMessage, showSuccessMessage} from "../utils/message";
+import FormItem from "antd/es/form/FormItem";
+import TemplateSelector from "../components/JsonEditor/TemplateSelector";
 
 function ParameterList() {
 
@@ -69,6 +71,23 @@ function ParameterList() {
             "editable": true
         },
         {
+            "title": "是否禁用",
+            "dataIndex": "disabled",
+            "width": "7rem",
+            "inputType": "switch",
+            "filters": [
+                {
+                    "text": "可用",
+                    "value": "Y"
+                },
+                {
+                    "text": "禁用",
+                    "value": "N"
+                }
+            ],
+            "editable": true
+        },
+        {
             "title": "修改权限",
             "dataIndex": "modifyAuthority",
             "width": "6rem",
@@ -107,12 +126,6 @@ function ParameterList() {
             "title": "参数模板",
             "dataIndex": "paraTemplate",
             "width": "6rem",
-            "inputType": "jsonEditor",
-            "inputProps": {
-                "template": 'TemplateType',
-                "textEditor": true,
-                "width": "60vw",
-            },
             "ellipsis": true,
             "editable": true
         },
@@ -186,6 +199,14 @@ function ParameterList() {
         </>
     }
 
+    const form = useMemo(()=>{
+        return {
+            paraTemplate:<FormItem label={'参数模板'} name={'paraTemplate'}>
+                <TemplateSelector/>
+            </FormItem>
+        }
+    },[])
+
     return <>
         <EditableTable<ParameterType>
             ref={tableRef}
@@ -199,6 +220,7 @@ function ParameterList() {
             defaultAddRecord={{}}
             operations={getOperations}
             editModalWidth={'70vw'}
+            formConfig={form}
             operationWidth={280}
         />
         <Drawer title={'参数值编辑'} open={modalVisible} width={'70vw'} onClose={handleCloseModal}
@@ -211,7 +233,7 @@ function ParameterList() {
                 </Row>}
         >
             <JsonEditor value={editingValue}
-                        template={editingRecord?.paraTemplate?JSON.parse(editingRecord?.paraTemplate||'{}'):undefined}
+                        template={editingRecord?.paraTemplate}
                         onChange={(value)=>setEditingValue(value)}/>
         </Drawer>
     </>

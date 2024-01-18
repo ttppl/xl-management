@@ -9,6 +9,7 @@ export interface ParameterType {
     type: string,
     paraValue: string,
     isPublic:ColumnBoolean
+    disabled:ColumnBoolean
     modifyAuthority:'admin'|'user'|'guest'
     paraTemplate:string
     addTime: Date,

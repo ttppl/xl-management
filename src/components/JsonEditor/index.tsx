@@ -15,6 +15,7 @@ import {DrawerProps} from "antd/lib/drawer";
 import useTemplate, {TemplateType} from "./useTemplate";
 import JsonFormatEditor, {JsonFormatEditorRefType} from "./JsonFormatEditor";
 import {baseTemplateRequest} from "../../request/templateRequest";
+import TemplateSelector from "./TemplateSelector";
 
 
 interface JsonEditorPropsType extends BaseFormItemPropsType<Nullable<JsonObjectType | JsonArrayType | BaseJsonDataType>> {
@@ -42,26 +43,6 @@ function JsonEditor({value, onChange, textEditor = true, template:templateOrigin
             })
         }
     }
-
-    const [templateList,setTemplateList] = useState<SelectOptionType[]>([])
-
-    const getTemplateList = (key:string)=>{
-        baseTemplateRequest.getList({key,page:1,pageSize:10}).then(res=>{
-            if(res.success){
-                setTemplateList(res.data.map(item=>{
-                    return {
-                        label:item.description,
-                        value:item.name
-                    }
-                }))
-            }
-        })
-    }
-
-    useEffect(()=>{
-        getTemplateList('')
-    },[])
-
 
     useEffect(()=>{
         if(isString((templateOrigin))){
@@ -150,12 +131,7 @@ function JsonEditor({value, onChange, textEditor = true, template:templateOrigin
                         <Col><Button onClick={()=>setShowBorder(!showBorder)}>{showBorder?'隐藏边框':'显示边框'}</Button></Col>
                         <Col><Button onClick={()=>onChange?.(null)}>重置类型</Button></Col>
                         {isNull(value)&&template&&<Col><Button style={{marginLeft:"10px"}} onClick={handleInitData}>根据模板初始化</Button></Col>}
-                        {isNull(templateOrigin)&&<Col><Select placeholder={'选择模板'} options={templateList} showSearch
-                                                              allowClear
-                                                              filterOption={false}
-                                                              dropdownMatchSelectWidth={false}
-                                                              onChange={(e)=>getTemplate(e)}
-                                                              onSearch={(e)=>getTemplateList(e)}
+                        {isNull(templateOrigin)&&<Col><TemplateSelector onChange={(e)=>getTemplate(e)}
                         /></Col>}
                     </Row>
                     <Row>
