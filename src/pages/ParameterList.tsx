@@ -106,20 +106,6 @@ function ParameterList() {
                     "value": "guest"
                 }
             ],
-            "filters": [
-                {
-                    "text": "管理员",
-                    "value": "admin"
-                },
-                {
-                    "text": "用户",
-                    "value": "user"
-                },
-                {
-                    "text": "访客",
-                    "value": "guest"
-                }
-            ],
             "editable": true
         },
         {

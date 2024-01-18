@@ -75,7 +75,8 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
             }
             if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
                 column.render = (v)=>{
-                    if(isArray(column.options)){
+
+                    if(isArray(column.options)&&column.options.length>0){
                         const option = column.options.find(item=>{
                             return item.value===v
                         })
