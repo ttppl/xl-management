@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "./static/css/main.6e2ec107.css",
-    "main.js": "./static/js/main.2972b4b1.js",
+    "main.js": "./static/js/main.d2c8a53d.js",
     "static/css/899.86423076.chunk.css": "./static/css/899.86423076.chunk.css",
     "static/js/899.159edf94.chunk.js": "./static/js/899.159edf94.chunk.js",
     "static/css/404.2d84caae.chunk.css": "./static/css/404.2d84caae.chunk.css",
@@ -32,7 +32,7 @@
     "static/css/632.26e27f5b.chunk.css": "./static/css/632.26e27f5b.chunk.css",
     "static/js/632.1e17d87f.chunk.js": "./static/js/632.1e17d87f.chunk.js",
     "static/js/343.78d1113f.chunk.js": "./static/js/343.78d1113f.chunk.js",
-    "static/js/19.e93f138d.chunk.js": "./static/js/19.e93f138d.chunk.js",
+    "static/js/19.b7a3a24a.chunk.js": "./static/js/19.b7a3a24a.chunk.js",
     "static/media/iconfont.ttf?t=1678256698864": "./static/media/iconfont.534b9f3c5a85b47aed7c.ttf",
     "static/media/iconfont.woff?t=1678256698864": "./static/media/iconfont.f7550f595db7ec9cd032.woff",
     "static/media/iconfont.woff2?t=1678256698864": "./static/media/iconfont.82da88886d9cca4dabe6.woff2",
@@ -40,6 +40,6 @@
   },
   "entrypoints": [
     "static/css/main.6e2ec107.css",
-    "static/js/main.2972b4b1.js"
+    "static/js/main.d2c8a53d.js"
   ]
 }
