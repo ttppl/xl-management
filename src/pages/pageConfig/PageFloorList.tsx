@@ -1,34 +1,37 @@
 import EditableTable from "../../components/EditableTable";
-import {basePageFloorRequest, PageFloorType} from "../../request/pageRequest";
+import {basePageFloorRequest, PageFloorType, PageType} from "../../request/pageRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import {showFailMessage} from "../../utils/message";
 import FloorElementList from "./FloorElementList";
 import useTableConfig from "../../hooks/useTableConfig";
+import FormItem from "antd/es/form/FormItem";
+import CssPropertyEditor from "../../components/form/CssPropertyEditor";
+import {Select} from "antd";
 
-interface PageFloorListPropsType{
-    pageId:number
+interface PageFloorListPropsType {
+    page: PageType
 }
 
-function PageFloorList({pageId}:PageFloorListPropsType) {
+function PageFloorList({page}: PageFloorListPropsType) {
 
-    const {config,checkConfigIsValid} = useTableConfig<PageFloorType>({configParaKey:'pageFloor_list_page_config'})
+    const {config, checkConfigIsValid} = useTableConfig<PageFloorType>({configParaKey: 'pageFloor_list_page_config'})
 
 
-    const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<PageFloorType,'id'>({
+    const {onGetData, onAddRecord, onModifyRecord, onDeleteRecord} = useTableRequest<PageFloorType, 'id'>({
         ...basePageFloorRequest,
-        getList:(params)=>{
-            if(!pageId) {
+        getList: (params) => {
+            if (!page.id) {
                 showFailMessage("未指定页面")
                 return Promise.reject()
             }
-                return basePageFloorRequest.getList({
-                    ...params,
-                    pageId,
-                })
+            return basePageFloorRequest.getList({
+                ...params,
+                pageId:page.id,
+            })
         }
     })
 
-    if(!config||checkConfigIsValid()){
+    if (!config || checkConfigIsValid()) {
         return checkConfigIsValid() as any
     }
 
@@ -37,12 +40,22 @@ function PageFloorList({pageId}:PageFloorListPropsType) {
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
         onDeleteRecord={onDeleteRecord}
-        defaultAddRecord={{pageId}}
-        expandable={{expandedRowRender:(record)=>{
-                return <FloorElementList pageFloorId={record.id}/>
-            },defaultExpandedRowKeys:['0']
+        defaultAddRecord={{pageId:page.id}}
+        expandable={{
+            expandedRowRender: (record) => {
+                return <FloorElementList pageFloor={record}/>
+            }, defaultExpandedRowKeys: ['0']
         }}
         {...config}
+        formNodeConfig={{
+            floorStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.floorType !== curValues.floorType}>
+                {(form) => {
+                    return <FormItem name={'floorStyle'} label={'楼层样式'}>
+                        <CssPropertyEditor type={form.getFieldValue('floorType')}/>
+                    </FormItem>
+                }}
+            </FormItem>
+        }}
     />
 }
 

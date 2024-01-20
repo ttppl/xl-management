@@ -1,6 +1,10 @@
 import {ReactNode, useMemo, useRef, useState} from "react";
 import {Button, Drawer, Row, Select, Space} from "antd";
-import EditableTable, {EditableTableColumnType, EditableTableRefType} from "../components/EditableTable";
+import EditableTable, {
+    EditableTableColumnType,
+    EditableTablePropsType,
+    EditableTableRefType
+} from "../components/EditableTable";
 import {baseParameterRequest, ParameterType} from "../request/parameterRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import JsonEditor from "../components/JsonEditor";
@@ -185,7 +189,7 @@ function ParameterList() {
         </>
     }
 
-    const form = useMemo(()=>{
+    const form = useMemo<EditableTablePropsType<ParameterType>['formNodeConfig']>(()=>{
         return {
             paraTemplate:<FormItem label={'参数模板'} name={'paraTemplate'}>
                 <TemplateSelector/>
@@ -206,7 +210,7 @@ function ParameterList() {
             defaultAddRecord={{}}
             operations={getOperations}
             editModalWidth={'70vw'}
-            formConfig={form}
+            formNodeConfig={form}
             operationWidth={280}
         />
         <Drawer title={'参数值编辑'} open={modalVisible} width={'70vw'} onClose={handleCloseModal}

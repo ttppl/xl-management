@@ -21,6 +21,7 @@ import useMouseRightScroll from "../../hooks/useMouseRightScroll";
 import {BaseModifyParamType} from "../../types/requestTypes";
 import FormItem from "antd/es/form/FormItem";
 import {isArray, isMobile} from "../../utils/check";
+import {OptionsType, SelectOptionType} from "../../types/commonTypes";
 
 /** options配置类型 */
 export interface EditableTableOptionsType {
@@ -42,7 +43,7 @@ export type EditableTableColumnType<RecordType> = ColumnType<RecordType> & {
     /** 是否超出隐藏 */
     ellipsis?: boolean
     /** 备选项 */
-    options?: string | EditableTableOptionsType[]
+    options?: string | OptionsType[]
     /** 是否禁用根据备选项渲染 */
     disabledRenderOptionLabel?: boolean
     /** 禁用 */
@@ -73,7 +74,8 @@ export interface EditableTablePropsType<RecordType> extends TableProps<RecordTyp
     editModalWidth?: string
     /** 表单标签宽度，默认{span:8} */
     formLabelCol?: ColProps
-    formConfig?: Array<Array<string | ReactNode>>|Record<string, ReactNode>
+    formConfig?: Array<Array<keyof RecordType & string|''>>
+    formNodeConfig?:Partial<Record<keyof RecordType & string, ReactNode>>
     defaultAddRecord?: Partial<RecordType>
     operations?: (nodes: ReactNode[], record: RecordType, index: number) => ReactNode
     operationWidth?: number
@@ -88,7 +90,7 @@ export interface EditableTableRefType {
 
 function EditableTable<RecordType extends Object = any>({
                                                             children,
-                                                            editModalWidth = '50vw',
+                                                            editModalWidth = '70vw',
                                                             expandable,
                                                             header,
                                                             ...props

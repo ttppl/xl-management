@@ -24,6 +24,7 @@ export interface PageFloorType {
     floorStyle: string
     disabled: ColumnBoolean
     pageId:number
+    tags:string
     elements?: FloorElementType[]
     userId: number
     additionalInfo: string
@@ -42,6 +43,7 @@ export interface FloorElementType {
     elementStyle: string
     disabled: ColumnBoolean
     pageFloorId:number
+    tag:string
     image: string
     subName: string
     userId: number

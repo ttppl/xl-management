@@ -10,6 +10,7 @@ import {Alert, Row, Spin} from "antd";
 const Home = lazy(()=>import('./pages/Home'))
 const DynamicEditableTableList = lazy(()=>import('./pages/DynamicEditableTableList'))
 const PageList = lazy(()=>import('./pages/pageConfig/PageList'))
+const CssPropertyList = lazy(()=>import('./pages/CssPropertyList'))
 const ParameterList = lazy(()=>import('./pages/ParameterList'))
 const PageConfigList = lazy(()=>import('./pages/PageConfigList'))
 const BlogEdit = lazy(()=>import('./pages/blog/BlogEdit'))
@@ -32,6 +33,7 @@ ReactDOM.render(
                         <Route path="/" element={<Suspense fallback={<RouterLoading/>}><Home/></Suspense>}/>
                         <Route path="/dynamicList/:key" element={<Suspense fallback={<RouterLoading/>}><DynamicEditableTableList/></Suspense>}/>
                         <Route path="/page/list" element={<Suspense fallback={<RouterLoading/>}><PageList/></Suspense>}/>
+                        <Route path="/cssProperty/list" element={<Suspense fallback={<RouterLoading/>}><CssPropertyList/></Suspense>}/>
                         <Route path="/para/list" element={<Suspense fallback={<RouterLoading/>}><ParameterList/></Suspense>}/>
                         <Route path="/pageConfig/list" element={<Suspense fallback={<RouterLoading/>}><PageConfigList/></Suspense>}/>
                         <Route path="/blog/edit" element={<Suspense fallback={<RouterLoading/>}><BlogEdit/></Suspense>}/>

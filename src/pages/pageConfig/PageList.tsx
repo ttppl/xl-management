@@ -3,6 +3,8 @@ import {basePageRequest, PageType} from "../../request/pageRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import PageFloorList from "./PageFloorList";
 import useTableConfig from "../../hooks/useTableConfig";
+import FormItem from "antd/es/form/FormItem";
+import CssPropertyEditor from "../../components/form/CssPropertyEditor";
 
 function PageList() {
 
@@ -22,10 +24,19 @@ function PageList() {
         onDeleteRecord={onDeleteRecord}
         defaultAddRecord={{disabled:'N'}}
         expandable={{expandedRowRender:(record)=>{
-                return <PageFloorList pageId={record.id}/>
+                return <PageFloorList page={record}/>
             },defaultExpandedRowKeys:['0']
         }}
         {...config}
+        formNodeConfig={{
+            pageStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.pageType !== curValues.pageType}>
+                {(form) => {
+                    return <FormItem name={'pageStyle'} label={'页面样式'}>
+                        <CssPropertyEditor type={form.getFieldValue('pageType')}/>
+                    </FormItem>
+                }}
+            </FormItem>
+        }}
     />
 }
 

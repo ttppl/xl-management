@@ -49,7 +49,7 @@ function MentionInput({
             onChange?.(e.key)
         }
     }} open={open} arrow>
-        <div style={{position: 'relative', width: 'auto', ...style}}>
+        <div style={{position: 'relative', width: 'auto',height:'31px', ...style}} title={menus[selected]?.label?.toString()}>
             <span style={{
                 visibility: "hidden",
                 padding: '0 12px',

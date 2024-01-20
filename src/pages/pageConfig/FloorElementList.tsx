@@ -1,27 +1,30 @@
 import EditableTable from "../../components/EditableTable";
-import {baseFloorElementRequest, FloorElementType} from "../../request/pageRequest";
+import {baseFloorElementRequest, FloorElementType, PageFloorType} from "../../request/pageRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import {showFailMessage} from "../../utils/message";
 import useTableConfig from "../../hooks/useTableConfig";
+import FormItem from "antd/es/form/FormItem";
+import CssPropertyEditor from "../../components/form/CssPropertyEditor";
+import {Select} from "antd";
 
 interface FloorElementListPropsType{
-    pageFloorId:number
+    pageFloor:PageFloorType
 }
 
-function FloorElementList({pageFloorId}:FloorElementListPropsType) {
+function FloorElementList({pageFloor}:FloorElementListPropsType) {
 
     const {config,checkConfigIsValid} = useTableConfig<FloorElementType>({configParaKey:'floorElement_list_page_config'})
 
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<FloorElementType,'id'>({
         ...baseFloorElementRequest,
         getList:(params)=>{
-            if(!pageFloorId) {
+            if(!pageFloor.id) {
                 showFailMessage("未指定楼层")
                 return Promise.reject()
             }
                 return baseFloorElementRequest.getList({
                     ...params,
-                    pageFloorId,
+                    pageFloorId:pageFloor.id,
                 })
         }
     })
@@ -35,8 +38,25 @@ function FloorElementList({pageFloorId}:FloorElementListPropsType) {
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
         onDeleteRecord={onDeleteRecord}
-        defaultAddRecord={{pageFloorId}}
+        defaultAddRecord={{pageFloorId:pageFloor.id}}
         {...config}
+        formNodeConfig={{
+            elementStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.elementType !== curValues.elementType}>
+                {(form) => {
+                    return <FormItem name={'elementStyle'} label={'元素样式'}>
+                        <CssPropertyEditor type={form.getFieldValue('elementType')}/>
+                    </FormItem>
+                }}
+            </FormItem>,
+            tag:<FormItem name={'tag'} label={'标签'}>
+                <Select options={pageFloor.tags?.split(',').filter(n=>n).map(item=>{
+                    return {
+                        label:item,
+                        value:item
+                    }
+                })||[]}/>
+            </FormItem>
+        }}
     />
 }
 

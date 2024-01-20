@@ -8,6 +8,8 @@ import MentionInput from "./MentionInput";
 import useRequest from "../../hooks/useRequest";
 import {baseCssPropertyRequest, CssPropertyType} from "../../request/cssPropertyRequest";
 import FileUploader from "./FileUploader";
+import { SketchPicker } from 'react-color';
+import ColorPicker from "./ColorPicker";
 
 interface StyleType {
     name: string,
@@ -16,7 +18,11 @@ interface StyleType {
     disabled?: ColumnBoolean
 }
 
-function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
+interface CssPropertyEditorPropsType extends BaseFormItemPropsType{
+    type?:string
+}
+
+function CssPropertyEditor({value, onChange,type}: CssPropertyEditorPropsType) {
 
     const objValue = useMemo<StyleType[]>(() => {
         if (value) {
@@ -43,7 +49,7 @@ function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
 
     const {data:cssProperties} = useRequest<[BaseGetListParamType<CssPropertyType>],CssPropertyType[]>(baseCssPropertyRequest.getList,{
         defaultParams:[{
-            type:['common'],
+            type:['common',type].filter(n=>n),
             page:1,
             pageSize:30
         }]
@@ -55,7 +61,7 @@ function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
                 <Col>
                     <MentionInput value={item.name}
                                   placeholder={'请输入样式名'}
-                                  style={{width:'180px'}}
+                                  style={{width:'120px'}}
                                   optionLabelProp={'value'}
                                   options={cssProperties?.map(item=>{
                                       return {
@@ -68,9 +74,13 @@ function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
                 <Col>
                     <MentionInput value={item.value}
                                   placeholder={'请输入样式值'}
-                                  style={{width:'180px'}}
+                                  style={{width:'120px'}}
                                   optionLabelProp={'value'}
                                   options={getParsedJsonAsync(cssProperties?.find(cp=>cp.name===item.name)?.valueOptions,[])}
+                                  onChange={(e) => handleChange(index, 'value', e)}/>
+                </Col>
+                <Col>
+                    <ColorPicker value={item.value}
                                   onChange={(e) => handleChange(index, 'value', e)}/>
                 </Col>
                 <Col>

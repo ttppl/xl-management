@@ -5,6 +5,9 @@ import useTableRequest from "../components/EditableTable/useTableRequest";
 import {DynamicInputType} from "../components/EditableTable/DynamicInputElement";
 import {Rule} from "rc-field-form/lib/interface";
 import {ColProps, ColSize} from "antd/lib/grid/col";
+import FormItem from "antd/es/form/FormItem";
+import {Select} from "antd";
+import Input from "antd/es/input/Input";
 
 function PageConfigList() {
 

@@ -25,7 +25,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                                            }:SubmitOperationType<RecordType>) {
     const primaryKey = props.primaryKey||'id'
     const [editModalVisible, setEditModalVisible] = useState(false)
-    
+
     const [editingData,setEditingData] = useState<Nullable<RecordType>>(null)
 
     /** form实例 */
@@ -36,7 +36,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
             form.setFieldsValue(editingData)
         }
     },[editModalVisible,editingData, form])
-    
+
     const handleEditModalClose = useCallback(() => {
         form.resetFields()
         setEditModalVisible(false)
@@ -97,10 +97,6 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
 
     /** 表单元素 */
     const formNode = useMemo(() => {
-        const filteredColumns = columns.filter(column=> {
-            return operationType === 'add'||(operationType === 'edit' && column.editable)
-        })
-
         const getFormItems = ()=>{
             if(props.formConfig){
                 if(isArray(props.formConfig)) {
@@ -111,6 +107,11 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                                     const column = columns.find(col => col.dataIndex === item)
                                     if (!column) {
                                         return null
+                                    }
+                                    if(isJsonObject(props.formNodeConfig)&&props.formNodeConfig[column.dataIndex as any]){
+                                        return <Col span={24 / editRowCount} key={colIndex}>
+                                            {props.formNodeConfig[column.dataIndex as any]}
+                                        </Col>
                                     }
                                     return <Col span={24 / row.length} key={colIndex}>
                                         <Form.Item name={column.dataIndex as string} label={column.title as string}
@@ -126,16 +127,18 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                     })
                 }
             }
-
+            const filteredColumns = columns.filter(column=> {
+                return operationType === 'add'||(operationType === 'edit' && column.editable)
+            })
             return filteredColumns.map((column, ColumnIndex) => {
                     if (ColumnIndex % editRowCount === 0) {
                         return <Row gutter={10} key={column.key||column.title?.toString()||ColumnIndex}>
                             {Array.from({length: editRowCount}).map((item, colIndex) => {
                                 const column = filteredColumns[ColumnIndex + colIndex]
                                 if(column) {
-                                    if(isJsonObject(props.formConfig)&&props.formConfig[column.dataIndex as any]){
+                                    if(isJsonObject(props.formNodeConfig)&&props.formNodeConfig[column.dataIndex as any]){
                                         return <Col span={24 / editRowCount} key={colIndex}>
-                                            {props.formConfig[column.dataIndex as any]}
+                                            {props.formNodeConfig[column.dataIndex as any]}
                                         </Col>
                                     }
                                     return <Col span={24 / editRowCount} key={colIndex}>

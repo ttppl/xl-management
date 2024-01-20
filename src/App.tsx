@@ -59,7 +59,7 @@ const defaultMenu: MenuType = {
                 "label": "样式管理",
                 "key": "cssPropertyList",
                 "icon": "file",
-                "path": "/dynamicList/cssProperties_list_page_config"
+                "path": "/cssProperty/list"
             }]
         },
         {

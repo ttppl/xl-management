@@ -7,13 +7,12 @@ import {isArray, isFunction, isString} from "../../utils/check";
 import {getParaValueObj} from "../../request/parameterRequest";
 import {getStringifyJson, replaceArrayItem} from "../../utils/common";
 import {showFailMessage} from "../../utils/message";
-import {getFilterOptions, getSelectOptions, OptionsType} from "./utils";
-import {SelectOptionType} from "../../types/commonTypes";
+import {getFilterOptions, getFilterText, getOptionLabel} from "./utils";
 
 /** 表格可控筛选参数类型 */
 interface TableParamsType<RecordType> {
     pagination: TablePaginationConfig,
-    filters?: Record<string, FilterValue | null| string>,
+    filters?: Record<string, FilterValue | null | string>,
     sorter?: SorterResult<RecordType> | SorterResult<RecordType>[]
     extra?: TableCurrentDataSource<RecordType>
 }
@@ -24,37 +23,40 @@ const defaultTableParams = {
     sorter: [],
 }
 
-function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
+function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
     /** 数据源 */
     const [dataSource, setDataSource] = useState<RecordType[]>([])
     /** table数据筛选条件 */
     const [tableParams, setTableParams] = useState<TableParamsType<RecordType>>(defaultTableParams)
     /** loading */
-    const [loading,setLoading] = useState(false)
+    const [loading, setLoading] = useState(false)
     /** 加载数据 */
     const loadData = useCallback((params?: TableParamsType<RecordType>) => {
-        if(props.onGetData) {
+        if (props.onGetData) {
             setLoading(true)
             params = params || tableParams
             props.onGetData({
                 page: params.pagination.current || 1,
                 pageSize: params.pagination.pageSize || 10,
-                    ...params.filters
+                ...params.filters
             }).then(res => {
                 setDataSource(res.data.map((data, index) => {
-                    return {...data, key: (data as any)[props.primaryKey||'id'] || index}
+                    return {...data, key: (data as any)[props.primaryKey || 'id'] || index}
                 }))
-                setTableParams({...params,pagination:{...params?.pagination,total:res.total,current:res.current,pageSize:res.pageSize}})
-            }).finally(()=>setLoading(false))
-        }else {
+                setTableParams({
+                    ...params,
+                    pagination: {...params?.pagination, total: res.total, current: res.current, pageSize: res.pageSize}
+                })
+            }).finally(() => setLoading(false))
+        } else {
             showFailMessage('数据源api未定义！')
         }
-    },[props, tableParams])
+    }, [props, tableParams])
     /** table筛选改变 */
     const handleTableChange: TableProps<RecordType>['onChange'] = (pagination, filters, sorter, extra) => {
         const params = {
             pagination,
-            filters:{...tableParams.filters,...filters},
+            filters: {...tableParams.filters, ...filters},
             sorter,
             extra
         }
@@ -62,81 +64,76 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         loadData(params)
     }
     /** 重置筛选 */
-    const handleResetTableParams = ()=>{
+    const handleResetTableParams = () => {
         setTableParams(defaultTableParams)
         loadData(defaultTableParams)
     }
 
-    const getMergeColumns = useCallback(()=>{
-        return [...(props.columns).filter(n=>!n.disabled).map(col=>{
+    const getMergeColumns = useCallback(() => {
+        return [...(props.columns).filter(n => !n.disabled).map(col => {
             const column = {...col}
-            column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue)||null
-            if(isArray(column.options)&&!isArray(column.filters)){
-                column.filters = getFilterOptions(column.options as unknown as OptionsType)
+            column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue) || null
+            if (isArray(column.options) && !isArray(column.filters)) {
+                column.filters = getFilterOptions(column.options)
             }
-            if(!isArray(column.options)){
+            if (!isArray(column.options)) {
                 column.options = []
             }
-            if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
-                column.render = (v)=>{
+            if (!column.disabledRenderOptionLabel && (isArray(column.options) || isArray(column.filters))) {
+                column.render = (v) => {
                     /** 手动转成字符串避免脚本注入 */
-                    v = getStringifyJson(v||'')
-                    if(isArray(column.options)&&column.options.length>0){
-                        const option = column.options.find(item=>{
-                            return item.value===v
-                        })
-                        return option?.label||v
+                    v = getStringifyJson(v || '')
+                    if (isArray(column.options) && column.options.length > 0) {
+                        return getOptionLabel(column.options, v)
                     }
-                    if(isArray(column.filters)){
-                        const option = column.filters.find(item=>{
-                            return item.value===v
-                        })
-                        return option?.text||v
+                    if (isArray(column.filters)) {
+                        return getFilterText(column.filters, v)
                     }
                     return v
                 }
             }
             return column
         })]
-    },[props.columns,tableParams])
+    }, [props.columns, tableParams])
 
     /** 处理列数据 */
-    const [mergeColumns,setMergeColumns] = useState(getMergeColumns())
+    const [mergeColumns, setMergeColumns] = useState(getMergeColumns())
 
 
     /** 查询options参数 */
-    useEffect(()=>{
-        const handleOptions = async()=>{
+    useEffect(() => {
+        const handleOptions = async () => {
             let newColumns = getMergeColumns()
             for (let i = 0; i < newColumns.length; i++) {
-                const col =props.columns[i]
-                if(isString(col.options)||isFunction(col.options)){
-                    const res = await (isString(col.options)?getParaValueObj<any[]>(col.options):col.options())
+                const col = props.columns[i]
+                if (isString(col.options) || isFunction(col.options)) {
+                    const res = await (isString(col.options) ? getParaValueObj<any[]>(col.options) : col.options())
                     newColumns = replaceArrayItem(newColumns,
-                        {...col,
-                            options:getSelectOptions(res),
-                            filters:col.filters||getFilterOptions(res),
-                            render:!col.disabledRenderOptionLabel?(v)=>{
-                                if(isArray(res)){
-                                    const option = res.find(item=>{
-                                        return item.value===v
+                        {
+                            ...col,
+                            options: res,
+                            filters: col.filters || getFilterOptions(res),
+                            render: !col.disabledRenderOptionLabel ? (v) => {
+                                if (isArray(res)) {
+                                    const option = res.find(item => {
+                                        return item.value === v
                                     })
-                                    return option?.label||option?.text||v
+                                    return option?.label || option?.text || v
                                 }
                                 return v
-                            }:undefined
-                        },i)
+                            } : undefined
+                        }, i)
                 }
             }
             setMergeColumns(newColumns)
         }
         handleOptions()
-    },[props.columns])
+    }, [props.columns])
 
     /** 可控筛选 */
     useEffect(() => {
-        setMergeColumns([...mergeColumns.map(column=>{
-            column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue)||null
+        setMergeColumns([...mergeColumns.map(column => {
+            column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue) || null
             return column
         })])
     }, [tableParams]);
@@ -159,4 +156,5 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
         loadData
     }
 }
+
 export default useTable

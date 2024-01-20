@@ -182,7 +182,7 @@ export const FormItemJsonEditor = (props: JsonEditorPropsType & DrawerProps) => 
     }
     return <div>
         <Button onClick={() => setDrawerVisible(true)}>点击编辑</Button>
-        <Drawer {...props} title={'JSON编辑'} open={drawerVisible} onClose={handleCloseDrawer}
+        <Drawer {...props} width={props.width||'70vw'} title={'JSON编辑'} open={drawerVisible} onClose={handleCloseDrawer}
                 footer={<Row justify={"end"}>
                     <Space>
                         <Button type={"primary"} onClick={handleCloseDrawer}>确定</Button>

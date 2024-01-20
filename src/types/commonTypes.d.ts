@@ -26,3 +26,8 @@ export type BaseFormItemPropsType<T=any> = {
 
 export {DefaultOptionType as SelectOptionType} from "rc-select/lib/Select";
 
+export interface OptionsType{
+    label:string
+    value?:string
+    options?:OptionsType[]
+}
