@@ -11,7 +11,6 @@ import styles from './index.module.scss'
 import Icon from "../Icon";
 import {cloneDeep} from "lodash";
 import MentionInput from "../form/MentionInput";
-import {log} from "util";
 
 interface JsonFormatEditorPropsType extends BaseFormItemPropsType {
     template?: TemplateType

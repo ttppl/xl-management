@@ -1,16 +1,18 @@
 import {BaseFormItemPropsType} from "../../types/commonTypes";
-import {useMemo, useState} from "react";
+import {useMemo} from "react";
 import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../utils/common";
-import {Button, Col, Input, Row, Switch} from "antd";
-import {BaseGetListParamType, BaseResultType, ColumnBoolean} from "../../types/requestTypes";
+import {Button, Col, Row, Switch} from "antd";
+import {BaseGetListParamType, ColumnBoolean} from "../../types/requestTypes";
 import Icon from "../Icon";
 import MentionInput from "./MentionInput";
 import useRequest from "../../hooks/useRequest";
 import {baseCssPropertyRequest, CssPropertyType} from "../../request/cssPropertyRequest";
+import FileUploader from "./FileUploader";
 
 interface StyleType {
     name: string,
     value: string,
+    img:string
     disabled?: ColumnBoolean
 }
 
@@ -49,7 +51,7 @@ function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
 
     return <div>
         {objValue.map((item, index) => {
-            return <Row key={index} gutter={[10, 10]} style={{marginBottom: '10px'}} wrap={false}>
+            return <Row key={index} gutter={[10, 10]} style={{marginBottom: '10px'}} align={"middle"} wrap={false}>
                 <Col>
                     <MentionInput value={item.name}
                                   placeholder={'请输入样式名'}
@@ -70,6 +72,12 @@ function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
                                   optionLabelProp={'value'}
                                   options={getParsedJsonAsync(cssProperties?.find(cp=>cp.name===item.name)?.valueOptions,[])}
                                   onChange={(e) => handleChange(index, 'value', e)}/>
+                </Col>
+                <Col>
+                    <FileUploader value={item.img}
+                                  // listType={"picture-card"}
+                                  maxCount={1}
+                                  onChange={(e) => handleChange(index, 'img', e as string)}/>
                 </Col>
                 <Col>
                     <Switch checked={item.disabled === 'Y'}

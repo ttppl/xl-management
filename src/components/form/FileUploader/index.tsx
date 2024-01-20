@@ -37,7 +37,7 @@ function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormI
             {(maxCount&&fileList.length>=maxCount)?null:<div style={{
                 height: '100%',
                 width: '100%',
-                // cursor: 'default',
+                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -46,7 +46,7 @@ function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormI
                 e.stopPropagation()
                 setModalVisible(true)
             }}>
-                {children || <Icon className={"add"}/>}
+                {children || <Icon title={'添加图片'} className={"add"}/>}
             </div>}
         </Upload>
         <Modal open={modalVisible}
