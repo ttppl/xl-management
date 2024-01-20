@@ -5,9 +5,10 @@ import {getParaValueObj} from "../../request/parameterRequest";
 import TextArea from "antd/es/input/TextArea";
 import jsonEditor, {FormItemJsonEditor} from "../JsonEditor";
 import FileUploader from "../form/FileUploader";
+import CssPropertyEditor from "../form/CssPropertyEditor";
 
 /** 动态输入框组件类型 */
-export type DynamicInputType = 'input' | 'textarea' | 'select' | 'inputNumber' | 'switch' | 'date'|'jsonEditor'|'file'
+export type DynamicInputType = 'input' | 'textarea' | 'select' | 'inputNumber' | 'switch' | 'date'|'jsonEditor'|'file'|'styleEditor'
 
 interface DynamicInputElementPropsType {
     type: DynamicInputType,
@@ -25,7 +26,8 @@ const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> 
     switch: Switch,
     date: DatePicker,
     jsonEditor:FormItemJsonEditor,
-    file:FileUploader
+    file:FileUploader,
+    styleEditor:CssPropertyEditor
 }
 
 function DynamicInputElement({

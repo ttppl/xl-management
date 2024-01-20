@@ -91,15 +91,15 @@ export const getParsedJson = (val:string):Promise<JsonObjectType|JsonArrayType>=
 }
 
 /** 同步获取json对象 */
-export const getParsedJsonAsync = (val:string):JsonObjectType|JsonArrayType|null=>{
+export const getParsedJsonAsync = <T=JsonObjectType|JsonArrayType|null>(val:Nullable<string>,defaultValue?:T):T=>{
     if(val){
         try {
             return JSON.parse(val) as any
         }catch {
-            return null
+            return defaultValue||null as unknown as T
         }
     }
-    return null
+    return defaultValue||null as unknown as T
 }
 
 /** 获取json对象字符串 */
@@ -163,4 +163,37 @@ export function checkArrayIncludesAll(array1:any[],array2:any[]){
 /** 获取数组1中不否包含数组2中的所有元素 */
 export function getArray1NotContainingArray2(array1:string[], array2:string[]) {
     return array1.filter(element => !array2.includes(element.endsWith('?')?element.slice(0,-1):element));
+}
+
+
+function calculateMatch(input:string, str:string) {
+    let strLowerCase = str.toLowerCase();
+    let matchCount = 0;
+
+    for (const char of input) {
+        const index = strLowerCase.indexOf(char);
+        if (index !== -1) {
+            matchCount++;
+            // 避免重复匹配同一个字符
+            strLowerCase = strLowerCase.slice(0, index) + strLowerCase.slice(index + 1);
+        }
+    }
+    return matchCount;
+}
+
+export function sortByMatch<T=any>(arr:T[],input:string,key:keyof T) {
+    const inputLowerCase = input.toLowerCase();
+    const sortedArray = arr.sort((a, b) => {
+        const matchA = calculateMatch(inputLowerCase, a[key] as unknown as string);
+        const matchB = calculateMatch(inputLowerCase, b[key] as unknown as string);
+
+        // 首先按匹配度降序排序，然后按字符串长度升序排序
+        if (matchB !== matchA) {
+            return matchB - matchA;
+        } else {
+            return (a[key] as unknown as string).length - (b[key] as unknown as string).length;
+        }
+    });
+
+    return sortedArray;
 }

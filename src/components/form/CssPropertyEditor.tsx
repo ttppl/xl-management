@@ -1,0 +1,93 @@
+import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {useMemo, useState} from "react";
+import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../utils/common";
+import {Button, Col, Input, Row, Switch} from "antd";
+import {BaseGetListParamType, BaseResultType, ColumnBoolean} from "../../types/requestTypes";
+import Icon from "../Icon";
+import MentionInput from "./MentionInput";
+import useRequest from "../../hooks/useRequest";
+import {baseCssPropertyRequest, CssPropertyType} from "../../request/cssPropertyRequest";
+
+interface StyleType {
+    name: string,
+    value: string,
+    disabled?: ColumnBoolean
+}
+
+function CssPropertyEditor({value, onChange}: BaseFormItemPropsType) {
+
+    const objValue = useMemo<StyleType[]>(() => {
+        if (value) {
+            return getParsedJsonAsync(value, []) as unknown as StyleType[]
+        }
+        return []
+    }, [value])
+
+    const handleChange = (index: number, type: keyof StyleType, value: string | ColumnBoolean) => {
+        const oldValue: StyleType = {...objValue[index]}
+        if (oldValue) {
+            oldValue[type] = value as any
+            onChange?.(getStringifyJson(replaceArrayItem(objValue, oldValue, index)))
+        }
+    }
+
+    const handleAdd = () => {
+        onChange?.(getStringifyJson([...objValue, {}]))
+    }
+
+    const handleDelete = (index: number) => {
+        onChange?.(getStringifyJson(deleteArrayItem(objValue, index)))
+    }
+
+    const {data:cssProperties} = useRequest<[BaseGetListParamType<CssPropertyType>],CssPropertyType[]>(baseCssPropertyRequest.getList,{
+        defaultParams:[{
+            type:['common'],
+            page:1,
+            pageSize:30
+        }]
+    })
+
+    return <div>
+        {objValue.map((item, index) => {
+            return <Row key={index} gutter={[10, 10]} style={{marginBottom: '10px'}} wrap={false}>
+                <Col>
+                    <MentionInput value={item.name}
+                                  placeholder={'请输入样式名'}
+                                  style={{width:'180px'}}
+                                  optionLabelProp={'value'}
+                                  options={cssProperties?.map(item=>{
+                                      return {
+                                          label:`${item.name}-${item.description}`,
+                                          value:item.name
+                                      }
+                                  })}
+                                  onChange={(e) => handleChange(index, 'name', e)}/>
+                </Col>
+                <Col>
+                    <MentionInput value={item.value}
+                                  placeholder={'请输入样式值'}
+                                  style={{width:'180px'}}
+                                  optionLabelProp={'value'}
+                                  options={getParsedJsonAsync(cssProperties?.find(cp=>cp.name===item.name)?.valueOptions,[])}
+                                  onChange={(e) => handleChange(index, 'value', e)}/>
+                </Col>
+                <Col>
+                    <Switch checked={item.disabled === 'Y'}
+                            checkedChildren={'禁用'}
+                            unCheckedChildren={'可用'}
+                            onChange={(e) => handleChange(index, 'disabled', e ? 'Y' : 'N')}/>
+                </Col>
+                <Col>
+                    <Icon className={"delete"} title={'删除'} size={16} onClick={() => handleDelete(index)}/>
+                </Col>
+            </Row>
+        })}
+        <Row>
+            <Col>
+                <Button onClick={handleAdd}>添加</Button>
+            </Col>
+        </Row>
+    </div>
+}
+
+export default CssPropertyEditor

@@ -7,10 +7,11 @@ import {forwardRef, Ref, useEffect, useImperativeHandle, useMemo, useRef, useSta
 import {isArray, isBoolean, isJsonObject, isNotNull, isNull, isNumber, isString} from "../../utils/check";
 import CollapsePanel from "antd/es/collapse/CollapsePanel";
 import {deleteArrayItem, getParsedJson, getStringifyJson, moveArrayItem, replaceArrayItem} from "../../utils/common";
-import TextArea from "antd/es/input/TextArea";
 import styles from './index.module.scss'
 import Icon from "../Icon";
 import {cloneDeep} from "lodash";
+import MentionInput from "../form/MentionInput";
+import {log} from "util";
 
 interface JsonFormatEditorPropsType extends BaseFormItemPropsType {
     template?: TemplateType
@@ -75,33 +76,24 @@ const KeyEditor = ({value = '', onChange, options, showBorder = true}: BaseFormI
         onChange?.(val || localValue)
     }
 
-    const selectOptions = useMemo(() => {
-        return [{
-            label: [localValue, options?.find(n => n.value === localValue)?.label].filter(n => n).join('-'),
-            value: localValue
-        }, ...(options || []).filter(n => n.value !== localValue).map((item: any) => {
+    return <MentionInput
+        // size={"small"}
+        value={localValue}
+        onChange={setLocalValue}
+        // showArrow={showBorder}
+        onBlur={(e)=>handleUpdateValue(e as any)}
+        bordered={showBorder}
+        // filterOption={false}
+        onClick={e => e.stopPropagation()}
+        style={{maxWidth:'100px'}}
+        options={options?.map((item: any) => {
             return {
                 label: item.label ? `${item.value}-${item.label}` : item.value,
                 value: item.value,
-                disabled: item.disabled
+                disabled: localValue===item.value?false:item.disabled
             }
-        }).filter(n => !n.disabled)]
-    }, [options, localValue])
-
-    return <Select showSearch value={localValue}
-        // size={"small"}
-                   showArrow={showBorder}
-                   bordered={showBorder}
-                   dropdownMatchSelectWidth={false}
-                   onSearch={e => setLocalValue(e)}
-                   onClick={e => e.stopPropagation()}
-                   style={{width: 'auto'}}
-                   options={selectOptions}
-                   optionLabelProp={'value'}
-                   status={(value.toString() !== localValue.toString()) ? 'error' : ''}
-        // onChange={e => setLocalValue(e)}
-                   onBlur={() => handleUpdateValue()}
-                   onSelect={(e) => handleUpdateValue(e)}
+        }).filter(n => !n.disabled)}
+        optionLabelProp={'value'}
     />
 }
 
@@ -235,7 +227,7 @@ function JsonFormatEditor({
             Object.keys(template?.template || {}).map(n => n.endsWith('?') ? n.slice(0, -1) : n).map(n => ({
                 label: template?.templateDesc?.[n] || template?.templateDesc?.[n + '?'],
                 value: n,
-                disabled: Object.keys(value).includes(n)
+                disabled: Object.keys(value||{}).includes(n)
             }))
     }
 

@@ -5,7 +5,7 @@ import {EditableTablePropsType} from "./index";
 import {TableProps} from "antd/lib/table/Table";
 import {isArray, isFunction, isString} from "../../utils/check";
 import {getParaValueObj} from "../../request/parameterRequest";
-import {replaceArrayItem} from "../../utils/common";
+import {getStringifyJson, replaceArrayItem} from "../../utils/common";
 import {showFailMessage} from "../../utils/message";
 import {getFilterOptions, getSelectOptions, OptionsType} from "./utils";
 import {SelectOptionType} from "../../types/commonTypes";
@@ -68,7 +68,7 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
     }
 
     const getMergeColumns = useCallback(()=>{
-        return [...(props.columns).map(col=>{
+        return [...(props.columns).filter(n=>!n.disabled).map(col=>{
             const column = {...col}
             column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue)||null
             if(isArray(column.options)&&!isArray(column.filters)){
@@ -79,6 +79,8 @@ function useTable<RecordType>(props:EditableTablePropsType<RecordType>){
             }
             if(!column.disabledRenderOptionLabel&&(isArray(column.options)||isArray(column.filters))){
                 column.render = (v)=>{
+                    /** 手动转成字符串避免脚本注入 */
+                    v = getStringifyJson(v||'')
                     if(isArray(column.options)&&column.options.length>0){
                         const option = column.options.find(item=>{
                             return item.value===v

@@ -45,6 +45,8 @@ export type EditableTableColumnType<RecordType> = ColumnType<RecordType> & {
     options?: string | EditableTableOptionsType[]
     /** 是否禁用根据备选项渲染 */
     disabledRenderOptionLabel?: boolean
+    /** 禁用 */
+    disabled?:boolean
 }
 
 export type OnGetDataType<RecordType> = (page: {

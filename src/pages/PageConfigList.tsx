@@ -91,15 +91,7 @@ function PageConfigList() {
             inputType: 'jsonEditor',
             inputProps: {
                 width: '70vw',
-                template: {
-                    template: {
-                        'name': 'string',
-                        'key?': 'string',
-                        "uniqueKey?":"string"
-                    },
-                    types: {
-                    }
-                }
+                template: 'EditableTableRequestType'
             },
             "ellipsis": true
         },

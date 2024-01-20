@@ -47,10 +47,26 @@ const defaultMenu: MenuType = {
             "icon": "home"
         },
         {
-            "label": "页面管理",
-            "key": "pageList",
-            "icon": "file",
-            "path": "/page/list"
+            label:'页面管理',
+            key:'pageManagement',
+            icon:'file',
+            children:[{
+                "label": "页面管理",
+                "key": "pageList",
+                "icon": "file",
+                "path": "/page/list"
+            },{
+                "label": "样式管理",
+                "key": "cssPropertyList",
+                "icon": "file",
+                "path": "/dynamicList/cssProperties_list_page_config"
+            }]
+        },
+        {
+            "label": "页面配置",
+            "key": "pageConfigList",
+            "path": "/pageConfig/list",
+            "icon": "parameter"
         },
         {
             "icon": "blog",
@@ -79,29 +95,28 @@ const defaultMenu: MenuType = {
             ]
         },
         {
-            "label": "code Run",
+            "label": "html",
             "key": "codeRun",
             "icon": "file",
             children: [
                 {
-                    "label": "code Run列表",
+                    "label": "网页列表",
                     "key": "codeRunList",
                     "icon": "file",
                     "path": "/codeRun/list"
                 },
                 {
-                    "label": "编辑器工具",
+                    "label": "网页编辑器工具",
                     "key": "webEditorUtilList",
                     "icon": "file",
                     "path": "/codeRun/webEditorUtil/list"
                 }
             ]
-        },
-        {
-            "label": "文件列表",
-            "key": "fileList",
-            "icon": "file",
-            "path": "/file/list"
+        }, {
+            "label": "参数",
+            "key": "parameterList",
+            "path": "/para/list",
+            "icon": "parameter"
         },
         {
             "label": "其他",
@@ -115,6 +130,12 @@ const defaultMenu: MenuType = {
                     "path": "/dynamicList/template_page_config"
                 },
                 {
+                    "label": "文件列表",
+                    "key": "fileList",
+                    "icon": "file",
+                    "path": "/file/list"
+                },
+                {
                     "label": "账户列表",
                     "key": "accountList",
                     "icon": "file",
@@ -124,25 +145,13 @@ const defaultMenu: MenuType = {
                     "key": "userList",
                     "icon": "file",
                     "path": "/dynamicList/user_list_page_config"
+                },{
+                    "label": "部署",
+                    "key": "deploy",
+                    "icon": "file",
+                    "path": "/deploy"
                 }
             ]
-        }, {
-            "label": "参数",
-            "key": "parameterList",
-            "path": "/para/list",
-            "icon": "parameter"
-        },
-        {
-            "label": "页面配置",
-            "key": "pageConfigList",
-            "path": "/pageConfig/list",
-            "icon": "parameter"
-        },
-        {
-            "label": "部署",
-            "key": "deploy",
-            "icon": "file",
-            "path": "/deploy"
         }
     ]
 }
