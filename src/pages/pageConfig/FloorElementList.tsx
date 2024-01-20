@@ -43,7 +43,7 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
         formNodeConfig={{
             elementStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.elementType !== curValues.elementType}>
                 {(form) => {
-                    return <FormItem name={'elementStyle'} label={'元素样式'}>
+                    return <FormItem name={'elementStyle'} label={'元素样式'} labelCol={config?.formLabelCol}>
                         <CssPropertyEditor type={form.getFieldValue('elementType')}/>
                     </FormItem>
                 }}

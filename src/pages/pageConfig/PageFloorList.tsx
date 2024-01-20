@@ -50,7 +50,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
         formNodeConfig={{
             floorStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.floorType !== curValues.floorType}>
                 {(form) => {
-                    return <FormItem name={'floorStyle'} label={'楼层样式'}>
+                    return <FormItem name={'floorStyle'} label={'楼层样式'} labelCol={config?.formLabelCol}>
                         <CssPropertyEditor type={form.getFieldValue('floorType')}/>
                     </FormItem>
                 }}
