@@ -6,7 +6,6 @@ import FloorElementList from "./FloorElementList";
 import useTableConfig from "../../hooks/useTableConfig";
 import FormItem from "antd/es/form/FormItem";
 import CssPropertyEditor from "../../components/form/CssPropertyEditor";
-import {Select} from "antd";
 
 interface PageFloorListPropsType {
     page: PageType
