@@ -8,6 +8,7 @@ import {getParaValueObj} from "../../request/parameterRequest";
 import {getStringifyJson, replaceArrayItem} from "../../utils/common";
 import {showFailMessage} from "../../utils/message";
 import {getFilterOptions, getFilterText, getOptionLabel} from "./utils";
+import {getSelectOptionsByName} from "../../request/selectOptionRequest";
 
 /** 表格可控筛选参数类型 */
 interface TableParamsType<RecordType> {
@@ -107,7 +108,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
             for (let i = 0; i < newColumns.length; i++) {
                 const col = props.columns[i]
                 if (isString(col.options) || isFunction(col.options)) {
-                    const res = await (isString(col.options) ? getParaValueObj<any[]>(col.options) : col.options())
+                    const res = await (isString(col.options) ? getSelectOptionsByName(col.options) : col.options())
                     newColumns = replaceArrayItem(newColumns,
                         {
                             ...col,

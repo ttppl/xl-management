@@ -130,6 +130,12 @@ const defaultMenu: MenuType = {
                     "path": "/dynamicList/template_page_config"
                 },
                 {
+                    "label": "备选数据列表",
+                    "key": "selectOptionList",
+                    "icon": "file",
+                    "path": "/dynamicList/selectOption_list_page_config"
+                },
+                {
                     "label": "文件列表",
                     "key": "fileList",
                     "icon": "file",
@@ -262,6 +268,7 @@ function App() {
                 </Col>
             </Row>
             <Menu theme="dark"
+                  style={{paddingBottom:'40px'}}
                   mode={menu.mode || "inline"}
                   items={menuItems}
                   onClick={handleMenuClick}

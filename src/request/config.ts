@@ -128,7 +128,7 @@ export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=an
 
     function getByUniqueKey(ukey: string|number) {
         if(!uniqueKey){
-            return Promise.reject('uniqueKey未定义')
+            return Promise.reject(`${name}-uniqueKey未定义`)
         }
         return get<T>(`/${name}/get${capitalize(name)}/${uniqueKey}/${ukey}`)
     }
