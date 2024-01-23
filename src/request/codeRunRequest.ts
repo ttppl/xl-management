@@ -2,7 +2,7 @@ import {generateBaseRequest} from "./config";
 
 /** 页面类型 */
 export interface CodeRunType {
-    id: string,
+    id: number,
     userId: string,
     title: string,
     type:string,

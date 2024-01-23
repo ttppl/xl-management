@@ -26,6 +26,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
             return basePageFloorRequest.getList({
                 ...params,
                 pageId:page.id,
+                orderBy:'floorOrder asc,addTime desc'
             })
         }
     })
@@ -39,7 +40,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
         onDeleteRecord={onDeleteRecord}
-        defaultAddRecord={{pageId:page.id}}
+        defaultAddRecord={{pageId:page.id,floorOrder:1}}
         expandable={{
             expandedRowRender: (record) => {
                 return <FloorElementList pageFloor={record}/>

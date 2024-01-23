@@ -29,7 +29,11 @@ function Icon(props:PropsWithChildren<IconProps>) {
     }, [props.className])
     const style = useMemo(() => {
         const stl = {display:'inline-block',...props.style}
-        props.size && (stl.fontSize = `${props.size}px`)
+        if(props.size){
+            stl.fontSize = `${props.size}px`
+            stl.lineHeight = '1'
+            // stl.verticalAlign = 'middle'
+        }
         props.rotate && (stl.transform = `rotate(${props.rotate})`)
         props.onClick&&(stl.cursor='pointer')
         if(props.disabled){

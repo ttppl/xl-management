@@ -5,7 +5,11 @@ import {showFailMessage} from "../../utils/message";
 import useTableConfig from "../../hooks/useTableConfig";
 import FormItem from "antd/es/form/FormItem";
 import CssPropertyEditor from "../../components/form/CssPropertyEditor";
-import {Select} from "antd";
+import {Form, Select} from "antd";
+import Input from "antd/es/input/Input";
+import {BlogSelector} from "../blog/BlogList";
+import {isNull} from "../../utils/check";
+import {CodeRunSelector} from "../CodeRunList";
 
 interface FloorElementListPropsType{
     pageFloor:PageFloorType
@@ -25,9 +29,12 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
                 return baseFloorElementRequest.getList({
                     ...params,
                     pageFloorId:pageFloor.id,
+                    orderBy:'elementOrder asc,addTime desc'
                 })
         }
     })
+
+    const [form] = Form.useForm<FloorElementType>()
 
     if(!config||checkConfigIsValid()){
         return checkConfigIsValid() as any
@@ -38,7 +45,7 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
         onAddRecord={onAddRecord}
         onModifyRecord={onModifyRecord}
         onDeleteRecord={onDeleteRecord}
-        defaultAddRecord={{pageFloorId:pageFloor.id}}
+        defaultAddRecord={{pageFloorId:pageFloor.id,elementOrder:1}}
         {...config}
         formNodeConfig={{
             elementStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.elementType !== curValues.elementType}>
@@ -48,14 +55,48 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
                     </FormItem>
                 }}
             </FormItem>,
-            tag:<FormItem name={'tag'} label={'标签'}>
+            tag:<FormItem name={'tag'} label={'标签'} labelCol={config?.formLabelCol}>
                 <Select options={pageFloor.tags?.split(',').filter(n=>n).map(item=>{
                     return {
                         label:item,
                         value:item
                     }
                 })||[]}/>
+            </FormItem>,
+            elementValue:<FormItem shouldUpdate={(pre,cur)=>pre.elementValueType!==cur.elementValueType}>
+                {(form)=>{
+                    if(isNull(form.getFieldValue('elementValueType'))){
+                        return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
+                                         rules={config?.columns.find(item=>item.dataIndex==='elementValue')?.inputRules}>
+                            <span style={{color:'gray'}}>请先选择元素值类型</span>
+                        </FormItem>
+                    }
+                    if(form.getFieldValue('elementValueType')==='blog'){
+                        return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
+                                         rules={config?.columns.find(item=>item.dataIndex==='elementValue')?.inputRules}>
+                            <BlogSelector/>
+                        </FormItem>
+                    }
+                    if(form.getFieldValue('elementValueType')==='web'){
+                        return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
+                                         rules={config?.columns.find(item=>item.dataIndex==='elementValue')?.inputRules}>
+                            <CodeRunSelector/>
+                        </FormItem>
+                    }
+                    return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
+                                     rules={config?.columns.find(item=>item.dataIndex==='elementValue')?.inputRules}>
+                        <Input/>
+                    </FormItem>
+                }}
             </FormItem>
+        }}
+        form={form}
+        callbacks={{
+            onValuesChange:(v)=>{
+                if(v.elementValueType){
+                    form.setFieldValue('elementValue',null)
+                }
+            }
         }}
     />
 }

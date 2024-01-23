@@ -60,9 +60,10 @@ function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormI
                    overflow:'auto'
                }}
                onCancel={()=>setModalVisible(false)}
-               // onOk={()=>setModalVisible(false)}
+               onOk={()=>setModalVisible(false)}
+               cancelText={'取消'}
+               okText={'确认'}
                closable
-               footer={null}
         >
             <FileListSelector fileList={fileList} onChange={handleChange} maxCount={maxCount}/>
         </Modal>

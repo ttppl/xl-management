@@ -16,12 +16,13 @@ import useTableEditableModal from "./useTableEditableModal";
 import {ColProps} from "antd/lib/grid/col";
 import {DynamicInputType} from "./DynamicInputElement";
 import {showFailMessage} from "../../utils/message";
-import {Rule} from "rc-field-form/lib/interface";
+import {Callbacks, Rule} from "rc-field-form/lib/interface";
 import useMouseRightScroll from "../../hooks/useMouseRightScroll";
 import {BaseModifyParamType} from "../../types/requestTypes";
 import FormItem from "antd/es/form/FormItem";
-import {isArray, isMobile} from "../../utils/check";
-import {OptionsType, SelectOptionType} from "../../types/commonTypes";
+import {isMobile} from "../../utils/check";
+import {OptionsType} from "../../types/commonTypes";
+import {FormInstance} from "antd/lib/form/hooks/useForm";
 
 /** options配置类型 */
 export interface EditableTableOptionsType {
@@ -73,9 +74,11 @@ export interface EditableTablePropsType<RecordType> extends TableProps<RecordTyp
     /** 编辑窗口宽度，默认50vw */
     editModalWidth?: string
     /** 表单标签宽度，默认{span:8} */
+    form?:FormInstance<RecordType>
     formLabelCol?: ColProps
     formConfig?: Array<Array<keyof RecordType & string|''>>
     formNodeConfig?:Partial<Record<keyof RecordType & string, ReactNode>>
+    callbacks?:Callbacks<RecordType>
     defaultAddRecord?: Partial<RecordType>
     operations?: (nodes: ReactNode[], record: RecordType, index: number) => ReactNode
     operationWidth?: number

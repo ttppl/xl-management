@@ -29,7 +29,8 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
     const [editingData,setEditingData] = useState<Nullable<RecordType>>(null)
 
     /** form实例 */
-    const [form] = Form.useForm<RecordType>()
+    const [localForm] = Form.useForm<RecordType>()
+    const form = props.form||localForm
 
     useEffect(()=>{
         if(editModalVisible&&editingData) {
@@ -156,7 +157,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                     return null
                 })
         }
-        return <Form form={form} labelCol={formLabelCol} labelWrap={true}>
+        return <Form form={form} labelCol={formLabelCol} labelWrap={true} {...props.callbacks}>
             <Spin spinning={loading} />
             {getFormItems()}
         </Form>
