@@ -50,7 +50,7 @@ function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormI
             </div>}
         </Upload>
         <Modal open={modalVisible}
-               destroyOnClose
+               // destroyOnClose
                style={{
                    top:'5vh'
                }}

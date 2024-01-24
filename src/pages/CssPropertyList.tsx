@@ -1,16 +1,11 @@
 import {baseCssPropertyRequest, CssPropertyType} from "../request/cssPropertyRequest";
-import EditableTable, {EditableTableOptionsType} from "../components/EditableTable";
+import EditableTable from "../components/EditableTable";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import useTableConfig from "../hooks/useTableConfig";
-import FormItem from "antd/es/form/FormItem";
-import Input from "antd/es/input/Input";
-import {baseParameterRequest, ParameterType} from "../request/parameterRequest";
 import useRequest from "../hooks/useRequest";
-import {BaseGetListParamType, BaseResultType} from "../types/requestTypes";
-import {Select} from "antd";
 import {getParsedJsonAsync, replaceArrayItem} from "../utils/common";
 import {useMemo} from "react";
-import {replace} from "lodash";
+import {baseSelectOptionRequest, SelectOptionType} from "../request/selectOptionRequest";
 
 
 function CssPropertyList() {
@@ -28,10 +23,10 @@ function CssPropertyList() {
         onDeleteRecord
     } = useTableRequest<CssPropertyType, 'id'>(baseCssPropertyRequest)
 
-    const {data: floorTypes} = useRequest<[string | number], ParameterType>(baseParameterRequest.getById, {
+    const {data: floorTypes} = useRequest<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
         defaultParams: ['page_floor_types']
     })
-    const {data: pageTypes} = useRequest<[string | number], ParameterType>(baseParameterRequest.getById, {
+    const {data: pageTypes} = useRequest<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
         defaultParams: ['page_types']
     })
 
@@ -45,10 +40,10 @@ function CssPropertyList() {
                     value: 'common'
                 }, {
                     label: '页面样式',
-                    options: getParsedJsonAsync(pageTypes?.paraValue, [])
+                    options: getParsedJsonAsync(pageTypes?.options, [])
                 }, {
                     label: '楼层样式',
-                    options: getParsedJsonAsync(floorTypes?.paraValue, [])
+                    options: getParsedJsonAsync(floorTypes?.options, [])
                 }]
             }, 'dataIndex')
         }

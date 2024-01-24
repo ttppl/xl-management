@@ -1,11 +1,11 @@
-import {BaseFormItemPropsType, Nullable, SelectOptionType} from "../../types/commonTypes";
-import {Button, Divider, Input, Select, Space} from "antd";
+import {BaseFormItemPropsType, Nullable} from "../../types/commonTypes";
+import {Input, Select} from "antd";
 import {SelectProps} from "rc-select/lib/Select";
 import {isArray} from "../../utils/check";
 import {useEffect, useMemo, useState} from "react";
-import {baseParameterRequest, getParaValueObj} from "../../request/parameterRequest";
 import Icon from "../Icon";
-import {getStringifyJson} from "../../utils/common";
+import {getParsedJsonAsync, getStringifyJson} from "../../utils/common";
+import {baseSelectOptionRequest, SelectOptionType} from "../../request/selectOptionRequest";
 
 type ColumnBooleanSelectorPropsType = BaseFormItemPropsType<Nullable<string | number>> & SelectProps<any> & {
     optionPara?: string
@@ -24,7 +24,7 @@ function ColumnBooleanSelector({
                                    ...rest
                                }: ColumnBooleanSelectorPropsType) {
 
-    const [paraOption, setParaOption] = useState<SelectOptionType[]>([])
+    const [paraOption, setParaOption] = useState<SelectOptionType>()
 
     const formatValue = useMemo(() => {
         if ((mode === 'multiple' || mode === 'tags')) {
@@ -43,9 +43,9 @@ function ColumnBooleanSelector({
 
     const loadParaOption = () => {
         if (optionPara) {
-            getParaValueObj<SelectOptionType[]>(optionPara).then(res => {
-                if (res) {
-                    setParaOption(res)
+            baseSelectOptionRequest.getByUniqueKey(optionPara).then(res => {
+                if (res.success) {
+                    setParaOption(res.data)
                 }
             })
         }
@@ -58,16 +58,17 @@ function ColumnBooleanSelector({
         if (options && options.length > 1) {
             return options
         }
-        return paraOption || []
+        return getParsedJsonAsync(paraOption?.options,[])
     }, [options, paraOption])
 
 
     const [searchValue, setSearchValue] = useState('')
     const handleAddItem = () => {
-        if (enableAdd && optionPara) {
-            baseParameterRequest.modify({
-                paraKey: optionPara,
-                paraValue: getStringifyJson([...paraOption, {label: searchValue, value: searchValue}])
+        console.log(enableAdd , optionPara,paraOption?.id)
+        if (enableAdd && optionPara&&paraOption?.id) {
+            baseSelectOptionRequest.modify({
+                id:paraOption?.id,
+                options: getStringifyJson([...getParsedJsonAsync(paraOption?.options,[]), {label: searchValue, value: searchValue}])
             }).then(res => {
                 if (res.success) {
                     loadParaOption()
