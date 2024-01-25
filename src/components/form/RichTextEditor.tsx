@@ -10,7 +10,7 @@ function RichTextEditor({value, onChange, ...rest}: BaseFormItemPropsType<Nullab
         tinymceScriptSrc={'./tinymce/tinymce.min.js'}
         // apiKey={'61i55z680p3kb09xtx0uxqesnaeneimh9mrb6v6j9mhvqv3t'}
         init={{
-            height: 500,
+            min_height: 300,
             menubar: true,
             language: 'zh-Hans',
             plugins: [

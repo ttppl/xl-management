@@ -71,7 +71,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
     }
 
     const getMergeColumns = useCallback(() => {
-        return [...(props.columns).filter(n => !n.disabled).map(col => {
+        return [...(props.columns||[]).filter(n => !n.disabled).map(col => {
             const column = {...col}
             column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue) || null
             if (isArray(column.options) && !isArray(column.filters)) {

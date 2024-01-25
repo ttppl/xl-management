@@ -13,9 +13,10 @@ import {
 
 
 interface FileUploaderPropsType{
+    type?:'img'|'all'
 }
 
-function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
+function FileUploader ({value,onChange,data,maxCount,children,type,...rest}:BaseFormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
 
     const fileList = useMemo<UploadFile[]>(()=> {
         return value?.split(',').filter(n=>n).map(id => getUploaderFileItemByFileString(id)) || []
@@ -65,7 +66,7 @@ function FileUploader ({value,onChange,data,maxCount,children,...rest}:BaseFormI
                okText={'确认'}
                closable
         >
-            <FileListSelector fileList={fileList} onChange={handleChange} maxCount={maxCount}/>
+            <FileListSelector fileList={fileList} onChange={handleChange} maxCount={maxCount} type={type||'img'}/>
         </Modal>
     </>
 }

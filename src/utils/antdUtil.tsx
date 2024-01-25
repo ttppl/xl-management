@@ -31,8 +31,10 @@ export const getFileStringByUploaderFileItem = (item: UploadFile) => {
     return item.uid
 }
 
+export const ImageType = ['jpg','jpeg','bmp','png','gif','svg','webp','avif','apng']
+
 export const isImageType = (type:string)=>{
-    return ['jpg','jpeg','bmp','png','gif','svg','webp','avif','apng'].includes(type.toLowerCase())
+    return ImageType.includes(type.toLowerCase())
 }
 
 export const showFilePreviewModal = (id: string | number, showAsIframe = false) => {

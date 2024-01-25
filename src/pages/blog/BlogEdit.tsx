@@ -18,64 +18,59 @@ function BlogEdit() {
 
     const param = useParams()
 
-    useEffect(()=>{
-        if(param.id){
-            baseBlogRequest.getById(param.id).then(res=>{
-                if(res.success){
+    useEffect(() => {
+        if (param.id) {
+            baseBlogRequest.getById(param.id).then(res => {
+                if (res.success) {
                     form.setFieldsValue(res.data)
-                }else {
+                } else {
                     showFailMessage(`ID[${param.id}]对应数据未找到！`)
                 }
             })
         }
-    },[form, param.id])
+    }, [form, param.id])
 
-    const handleReset = ()=>{
+    const handleReset = () => {
         form.resetFields()
     }
 
-    const handleSubmit = ()=>{
-        form.validateFields().then((blog)=>{
-            if(blog.id){
-                baseBlogRequest.modify(blog).then(res=>{
-                    if(res.success){
+    const handleSubmit = () => {
+        form.validateFields().then((blog) => {
+            if (blog.id) {
+                baseBlogRequest.modify(blog).then(res => {
+                    if (res.success) {
                         showSuccessMessage('修改成功！')
-                    }else {
-                        showFailMessage(res.msg||'修改失败！')
+                    } else {
+                        showFailMessage(res.msg || '修改失败！')
                     }
                 })
-            }else {
-                baseBlogRequest.add(blog).then(res=>{
-                    if(res.success){
+            } else {
+                baseBlogRequest.add(blog).then(res => {
+                    if (res.success) {
                         showSuccessMessage('添加成功！')
-                        form.setFieldValue(['id'],res.data.model.id)
-                    }else {
-                        showFailMessage(res.msg||'添加失败！')
+                        form.setFieldValue(['id'], res.data.model.id)
+                    } else {
+                        showFailMessage(res.msg || '添加失败！')
                     }
                 })
             }
         })
     }
 
-    const headerColSpan = getColSpan(2,2,1,1)
+    const headerColSpan = getColSpan(2, 2, 1, 1)
 
-    const colSpan = getColSpan(4,3,2,1)
+    const colSpan = getColSpan(4, 3, 2, 1)
 
     return <div>
         <Row justify={"space-between"}
              style={{
-                 padding:'20px 0',}}>
+                 padding: '20px 0',
+             }}>
             <Col>
-                <h2 style={{marginLeft:'16px'}}>博客编辑</h2>
-            </Col>
-            <Col>
-                <Row gutter={10}>
-                    <Col><Button onClick={handleReset}>重置</Button></Col>
-                    <Col><Button type={"primary"} onClick={handleSubmit}>提交</Button></Col>
-                </Row>
+                <h2 style={{marginLeft: '16px'}}>博客编辑</h2>
             </Col>
         </Row>
-        <Form form={form} labelCol={{flex:'50px 0 0'}} initialValues={{id:param?.id||''}}>
+        <Form form={form} labelCol={{flex: '50px 0 0'}} initialValues={{id: param?.id || ''}}>
             <Row gutter={20} wrap={true} justify={"start"}>
                 <Col {...headerColSpan}>
                     <FormItem name={'id'} label={'ID'}>
@@ -83,12 +78,12 @@ function BlogEdit() {
                     </FormItem>
                 </Col>
                 <Col {...headerColSpan}>
-                    <FormItem name={'title'} label={'标题'} rules={[{required:true,message:'标题不能为空'}]}>
+                    <FormItem name={'title'} label={'标题'} rules={[{required: true, message: '标题不能为空'}]}>
                         <Input placeholder={'请输入标题'}/>
                     </FormItem>
                 </Col>
             </Row>
-            <Row gutter={18} wrap={true} style={{marginTop:'20px'}}>
+            <Row gutter={18} wrap={true} style={{marginTop: '20px'}}>
                 <Col {...colSpan}>
                     <FormItem name={'type'} label={'类型'}>
                         <ParaOptionSelect
@@ -120,6 +115,12 @@ function BlogEdit() {
                 <RichTextEditor/>
             </FormItem>
         </Form>
+        <Row gutter={10} justify={"center"} style={{
+            padding:'40px 0'
+        }}>
+            <Col><Button onClick={handleReset}>重置</Button></Col>
+            <Col><Button type={"primary"} onClick={handleSubmit}>提交</Button></Col>
+        </Row>
     </div>
 }
 
