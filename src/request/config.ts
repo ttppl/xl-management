@@ -101,10 +101,11 @@ export interface GenerateBaseRequestParamsType<T>{
     name:string
     key?:string
     uniqueKey?:(keyof T & string)
+    defaultOrderByClause?:string
 }
 
 /** 生成基本请求方法 */
-export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=any>({name, key = 'id',uniqueKey}:GenerateBaseRequestParamsType<T>):BaseRequestType<T,key>=> {
+export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=any>({name, key = 'id',uniqueKey,defaultOrderByClause}:GenerateBaseRequestParamsType<T>):BaseRequestType<T,key>=> {
     /** 添加 */
     function add(params: Partial<T>) {
         return post<BaseAddResultDataType<T>>(`/${name}/add${capitalize(name)}`, params)
@@ -122,7 +123,10 @@ export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=an
         return get<T>(`/${name}/get${capitalize(name)}/${key}/${id}`)
     }
     /** 获取数据列表 */
-    function getList(options?: BaseGetListParamType<T>) {
+    function getList(options: BaseGetListParamType<T>=({} as any)) {
+        if(!options?.orderBy){
+           options.orderBy = defaultOrderByClause
+        }
         return get<T[]>(`/${name}/get${capitalize(name)}List`, options)
     }
 

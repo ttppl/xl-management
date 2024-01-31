@@ -29,7 +29,7 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
                 return baseFloorElementRequest.getList({
                     ...params,
                     pageFloorId:pageFloor.id,
-                    orderBy:'elementOrder asc,addTime desc'
+                    orderBy:'elementOrder,id'
                 })
         }
     })

@@ -26,7 +26,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
             return basePageFloorRequest.getList({
                 ...params,
                 pageId:page.id,
-                orderBy:'floorOrder asc,addTime desc'
+                orderBy:'floorOrder,id'
             })
         }
     })

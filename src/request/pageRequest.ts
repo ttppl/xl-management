@@ -54,6 +54,6 @@ export interface FloorElementType {
 
 export const basePageRequest= generateBaseRequest<PageType, 'id'>({name:'page'})
 
-export const basePageFloorRequest= generateBaseRequest<PageFloorType, 'id'>({name:'pageFloor'})
+export const basePageFloorRequest= generateBaseRequest<PageFloorType, 'id'>({name:'pageFloor',defaultOrderByClause:'floorOrder,id'})
 
-export const baseFloorElementRequest= generateBaseRequest<FloorElementType, 'id'>({name:'floorElement'})
+export const baseFloorElementRequest= generateBaseRequest<FloorElementType, 'id'>({name:'floorElement',defaultOrderByClause:'elementOrder,id'})
