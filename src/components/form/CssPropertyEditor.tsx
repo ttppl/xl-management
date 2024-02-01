@@ -8,7 +8,6 @@ import MentionInput from "./MentionInput";
 import useRequest from "../../hooks/useRequest";
 import {baseCssPropertyRequest, CssPropertyType} from "../../request/cssPropertyRequest";
 import FileUploader from "./FileUploader";
-import { SketchPicker } from 'react-color';
 import ColorPicker from "./ColorPicker";
 
 interface StyleType {
@@ -51,7 +50,7 @@ function CssPropertyEditor({value, onChange,type}: CssPropertyEditorPropsType) {
         defaultParams:[{
             type:['common',type].filter(n=>n),
             page:1,
-            pageSize:30
+            pageSize:100
         }]
     })
 

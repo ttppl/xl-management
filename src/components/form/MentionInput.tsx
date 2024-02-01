@@ -48,7 +48,7 @@ function MentionInput({
         items: menus, selectable: true, selectedKeys: [menus[selected]?.key as string || ''], onClick: (e) => {
             onChange?.(e.key)
         }
-    }} open={open} arrow>
+    }} open={open} arrow overlayStyle={{maxHeight:'200px',overflow:'auto'}}>
         <div style={{position: 'relative', width: 'auto',height:'31px', ...style}} title={menus[selected]?.label?.toString()}>
             <span style={{
                 visibility: "hidden",
