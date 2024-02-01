@@ -12,7 +12,7 @@ type IconTypes = 'account'|'user'|'video'|'backlog'|'tree'|'parameter'|'menu-lin
     'bill'|'code'|'expand'|'test'|'runnable'|'menu-dot'|'home'|'refresh'
 
 interface IconProps{
-    className: string|IconTypes,
+    className: IconTypes|string,
     style?: React.CSSProperties,
     color?:string,
     size?: number,

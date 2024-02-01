@@ -9,6 +9,7 @@ import {isMobile} from "../../../utils/check";
 import React, {ChangeEvent} from "react";
 import useMouseRightScroll from "../../../hooks/useMouseRightScroll";
 import FormItem from "antd/es/form/FormItem";
+import useUpload from "../../../hooks/useUpload";
 
 interface FileListSelectorPropsType {
     fileList: UploadFile[]
@@ -71,8 +72,20 @@ function FileListSelector({fileList, onChange, maxCount,type}: FileListSelectorP
 
     useMouseRightScroll(`#${config?.id} .ant-table-content`)
 
+    const {showUploader} = useUpload()
+
+    const handleUploadFile = ()=>{
+        showUploader().then(res=>{
+            onChange?.(res.map(file => getUploaderFileItemByFileString(file.id.toString())))
+            loadData()
+        })
+    }
+
     return <>
         <Row gutter={[10,10]} style={{marginBottom:'10px'}}>
+            <Col key='upload'>
+                <Button onClick={handleUploadFile}>上传</Button>
+            </Col>
             <Col key='refresh'>
                 <Button onClick={() => loadData()}>刷新</Button>
             </Col>,

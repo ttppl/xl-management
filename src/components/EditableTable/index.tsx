@@ -251,6 +251,6 @@ function EditableTable<RecordType extends Object = any>({
 }
 
 const EditableTableWithRef = forwardRef(EditableTable) as <RecordType extends object = any>(
-    props: React.PropsWithChildren<EditableTablePropsType<RecordType>> & { ref?: Ref<EditableTableRefType> },
+    props: React.PropsWithChildren<EditableTablePropsType<RecordType>> & { ref?: Ref<EditableTableRefType|undefined> },
 ) => React.ReactElement;
 export default EditableTableWithRef

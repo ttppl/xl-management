@@ -1,8 +1,9 @@
 import {generateBaseRequest} from "./config";
-import {ColumnBoolean} from "../types/requestTypes";
+import {BaseResultType, ColumnBoolean} from "../types/requestTypes";
 import Global from "../Global";
 import axios from "axios";
 import {getLocalStorage, LocalStorageKey} from "../utils/storage";
+import {isArray} from "../utils/check";
 
 /** 文件类型 */
 export interface FileType {
@@ -32,11 +33,23 @@ const axiosInstance = axios.create({
     // crossDomain: true
 })
 
-export const uploadFile = async (file: {file:File,fileName?:string,type?:string,filePath?:string})=> {
+export interface UploadFileType{
+    file:any
+    type:string
+    isPublic?:string
+    uploadAddress?:string
+}
+
+export const uploadFile = async (file: UploadFileType):Promise<BaseResultType<FileType[]>> => {
     const formFile = new FormData()
     Object.keys(file||{}).forEach((key)=>{
-        // @ts-ignore
-        formFile.append(key,file[key])
+        if(key==='file'&&isArray((file[key]))){
+            file[key].forEach((fileItem:any)=>{
+                formFile.append('files[]', fileItem)
+            })
+        }else {
+            formFile.append(key, (file as any)[key])
+        }
     })
 
     const res = await axiosInstance.post(`/file/upload`, formFile,Global.isIpRequest?{

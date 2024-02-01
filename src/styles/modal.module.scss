@@ -1,0 +1,7 @@
+.noFooterModal{
+  :global{
+    .ant-modal-confirm-btns{
+      display: none;
+    }
+  }
+}
