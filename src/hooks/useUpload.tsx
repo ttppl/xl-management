@@ -7,6 +7,7 @@ import styles from '../styles/modal.module.scss'
 import {FileType, uploadFile, UploadFileType} from "../request/fileRequest";
 import {UploadFile} from "antd/lib/upload/interface";
 import {showFailMessage} from "../utils/message";
+import ColumnBooleanSelector from "../components/form/ColumnBooleanSelector";
 
 function Uploader({onUploaded}:{onUploaded:(files:FileType[])=>void}){
     const {data} = useRequest(baseSelectOptionRequest.getByUniqueKey,{
@@ -38,8 +39,12 @@ function Uploader({onUploaded}:{onUploaded:(files:FileType[])=>void}){
         })
     }
 
+    const handleReset = ()=>{
+        form.resetFields()
+    }
 
-    return <Form form={form}>
+
+    return <Form form={form} initialValues={{type:'file',isPublic:'Y',uploadAddress:'local'}}>
         <Form.Item name={'file'} valuePropName="fileList" getValueFromEvent={normFile} rules={[{required:true,message:'文件不能为空'}]}>
             <Upload.Dragger beforeUpload={()=>false}>
                 <Row justify={"center"} align={"middle"} gutter={[0,5]}>
@@ -54,7 +59,7 @@ function Uploader({onUploaded}:{onUploaded:(files:FileType[])=>void}){
         <Row>
             <Col span={12}>
                 <Form.Item name={'isPublic'} label={'是否公开'}>
-                    <Switch/>
+                    <ColumnBooleanSelector/>
                 </Form.Item>
             </Col>
             <Col span={12}>
@@ -63,9 +68,14 @@ function Uploader({onUploaded}:{onUploaded:(files:FileType[])=>void}){
                 </Form.Item>
             </Col>
         </Row>
-        <Space style={{padding:'16px'}}>
-            <Button onClick={handleSubmit}>确定</Button>
-        </Space>
+        <Row style={{padding:'16px'}} gutter={16}>
+            <Col>
+                <Button onClick={handleReset}>重置</Button>
+            </Col>
+            <Col>
+                <Button onClick={handleSubmit} type="primary">确定</Button>
+            </Col>
+        </Row>
     </Form>
 }
 
