@@ -1,4 +1,4 @@
-import {Button, Col, Form, Modal, Row, Select, Space, Switch, Upload} from "antd";
+import {Button, Col, Form, Modal, Row, Select, Upload} from "antd";
 import Icon from "../components/Icon";
 import useRequest from "./useRequest";
 import {baseSelectOptionRequest} from "../request/selectOptionRequest";
@@ -81,7 +81,7 @@ function Uploader({onUploaded}:{onUploaded:(files:FileType[])=>void}){
 
 function useUpload(){
     const showUploader = ():Promise<FileType[]> =>{
-        return new Promise((resolve, reject)=>{
+        return new Promise((resolve)=>{
             const modal = Modal.info({
                 title:'文件上传',
                 content:<Uploader onUploaded={(files)=>{
