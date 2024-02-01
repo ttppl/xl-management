@@ -6,13 +6,14 @@ export interface PageType {
     id: number
     pageName: string
     pageType: string
-    pageStyle: number
+    pageStyle: string
+    pageStyleText:string
     disabled: ColumnBoolean
-    floors?: PageFloorType[]
     userId: number
     additionalInfo: string
     addTime: Date
     modifyTimestamp: Date
+    floors?: PageFloorType[]
 }
 
 /** 页面楼层类型 */

@@ -31,7 +31,7 @@ function PageList() {
         formNodeConfig={{
             pageStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.pageType !== curValues.pageType}>
                 {(form) => {
-                    return <FormItem name={'pageStyle'} label={'页面样式'}>
+                    return <FormItem name={'pageStyle'} label={'页面样式'} labelCol={config?.formLabelCol}>
                         <CssPropertyEditor type={form.getFieldValue('pageType')}/>
                     </FormItem>
                 }}
