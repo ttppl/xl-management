@@ -71,7 +71,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
     }
 
     const getMergeColumns = useCallback(() => {
-        return [...(props.columns||[]).filter(n => !n.disabled).map(col => {
+        return [...(props.columns || []).filter(n => !n.disabled).map(col => {
             const column = {...col}
             column.filteredValue = (tableParams.filters?.[column.dataIndex] as FilterValue) || null
             if (isArray(column.options) && !isArray(column.filters)) {
@@ -80,7 +80,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
             if (!isArray(column.options)) {
                 column.options = []
             }
-            if (!column.disabledRenderOptionLabel && (isArray(column.options) || isArray(column.filters))) {
+            if (!column.disabledRenderOptionLabel && ((isArray(column.options) && column.options.length > 0)) || (isArray(column.filters) && column.filters.length > 0)) {
                 column.render = (v) => {
                     /** 手动转成字符串避免脚本注入 */
                     v = getStringifyJson(v || '')

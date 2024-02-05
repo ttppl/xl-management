@@ -43,7 +43,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
         defaultAddRecord={{pageId:page.id,floorOrder:1}}
         expandable={{
             expandedRowRender: (record) => {
-                return <FloorElementList pageFloor={record}/>
+                return <FloorElementList pageFloor={record} page={page}/>
             }, defaultExpandedRowKeys: ['0']
         }}
         {...config}
@@ -51,7 +51,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
             floorStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.floorType !== curValues.floorType}>
                 {(form) => {
                     return <FormItem name={'floorStyle'} label={'楼层样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={form.getFieldValue('floorType')}/>
+                        <CssPropertyEditor type={[form.getFieldValue('floorType'),page.pageStyle]}/>
                     </FormItem>
                 }}
             </FormItem>

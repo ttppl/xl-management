@@ -1,8 +1,9 @@
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {Popover} from "antd";
 import {SketchPicker} from "react-color";
-import {useMemo} from "react";
+import React, {MouseEventHandler, useMemo} from "react";
 import {replace} from "lodash";
+import Icon from "../Icon";
 
 function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
     const color = useMemo(() => {
@@ -19,7 +20,7 @@ function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
                 a: parseFloat(c[3])
             }
         }
-        return value
+        return value||''
     }, [value])
     const handleColorChange = (e: any) => {
         if ((e as any).source === 'rgb') {
@@ -27,6 +28,12 @@ function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
         } else {
             onChange?.(e.hex)
         }
+    }
+
+    const handelClear:MouseEventHandler<HTMLElement> = (e)=>{
+        e.stopPropagation()
+        e.preventDefault()
+        onChange?.(undefined as any)
     }
     return <Popover trigger={'click'}
                     content={<SketchPicker color={color}
@@ -51,7 +58,9 @@ function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
                 height: '14px',
                 borderRadius: '2px',
                 background: value,
-            }}/>
+                position:'relative'
+            }}>{color&&<Icon onClick={handelClear} title={'清除'} size={12} className={'close'}
+                      style={{position: "absolute", right: '-8px', top: '-8px'}}/>}</div>
         </div>
     </Popover>
 }

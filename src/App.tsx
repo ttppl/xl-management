@@ -142,6 +142,12 @@ const defaultMenu: MenuType = {
                     "path": "/file/list"
                 },
                 {
+                    "label": "svg图标列表",
+                    "key": "svgIconList",
+                    "icon": "file",
+                    "path": "/svgIcon/list"
+                },
+                {
                     "label": "账户列表",
                     "key": "accountList",
                     "icon": "file",

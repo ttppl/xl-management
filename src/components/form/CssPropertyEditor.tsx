@@ -18,10 +18,10 @@ interface StyleType {
 }
 
 interface CssPropertyEditorPropsType extends BaseFormItemPropsType{
-    type?:string
+    type?:string[]
 }
 
-function CssPropertyEditor({value, onChange,type}: CssPropertyEditorPropsType) {
+function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType) {
 
     const objValue = useMemo<StyleType[]>(() => {
         if (value) {
@@ -48,7 +48,7 @@ function CssPropertyEditor({value, onChange,type}: CssPropertyEditorPropsType) {
 
     const {data:cssProperties} = useRequest<[BaseGetListParamType<CssPropertyType>],CssPropertyType[]>(baseCssPropertyRequest.getList,{
         defaultParams:[{
-            type:['common',type].filter(n=>n),
+            type:['common',...type].filter(n=>n),
             page:1,
             pageSize:100
         }]

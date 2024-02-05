@@ -7,6 +7,7 @@ import {FormItemJsonEditor} from "../JsonEditor";
 import FileUploader from "../form/FileUploader";
 import CssPropertyEditor from "../form/CssPropertyEditor";
 import MultiSelectInput from "../form/MultiSelectInput";
+import colorPicker from "../form/ColorPicker";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =
@@ -20,6 +21,7 @@ export type DynamicInputType =
     | 'jsonEditor'
     | 'file'
     | 'styleEditor'
+    | 'colorPicker'
 
 interface DynamicInputElementPropsType {
     type: DynamicInputType,
@@ -39,7 +41,8 @@ const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> 
     multiSelectInput: MultiSelectInput,
     jsonEditor: FormItemJsonEditor,
     file: FileUploader,
-    styleEditor: CssPropertyEditor
+    styleEditor: CssPropertyEditor,
+    colorPicker:colorPicker
 }
 
 function DynamicInputElement({

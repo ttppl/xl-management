@@ -165,7 +165,7 @@ export function getArray1NotContainingArray2(array1:string[], array2:string[]) {
     return array1.filter(element => !array2.includes(element.endsWith('?')?element.slice(0,-1):element));
 }
 
-
+/** 计算吗字符匹配度 */
 function calculateMatch(input:string, str:string) {
     let strLowerCase = str.toLowerCase();
     let matchCount = 0;
@@ -181,6 +181,7 @@ function calculateMatch(input:string, str:string) {
     return matchCount;
 }
 
+/** 按照匹配度排序字符 */
 export function sortByMatch<T=any>(arr:T[],input:string,key:keyof T) {
     const inputLowerCase = input.toLowerCase();
     const sortedArray = arr.sort((a, b) => {
@@ -196,4 +197,12 @@ export function sortByMatch<T=any>(arr:T[],input:string,key:keyof T) {
     });
 
     return sortedArray;
+}
+
+
+/** 格式化query参数 */
+export function getQueryString(obj: Record<string, any>={}): string {
+    return Object.keys(obj)
+        .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(obj[key]))
+        .join('&');
 }

@@ -1,3 +1,5 @@
+import {getQueryString} from "./utils/common";
+
 class Global {
     /** 是否为ip请求 */
     get isIpRequest(){
@@ -16,6 +18,10 @@ class Global {
     get baseFileUrl(){
         return `${this.baseUrl}/file/id/`
     }
+    /** 图标请求地址 */
+    get baseIconUrl(){
+        return `${this.baseUrl}/svgIcon/name/`
+    }
     /** ws请求地址 */
     get baseWsUrl(){
         return this.baseUrl.replace(/http(s)?/,this.baseUrl.includes('https')?'wss':'ws')
@@ -32,6 +38,18 @@ class Global {
             return `${this.baseFileUrl}${id}`
         }
         return id as string
+    }
+
+    getSvgIconUrl(name:string,options?:{
+        color?:string,
+        width?:string|number
+        height?:string|number
+        size?:string|number
+    }){
+        if(!name.startsWith('http')) {
+            return `${this.baseIconUrl}${name}?${getQueryString(options)}`
+        }
+        return name
     }
 }
 

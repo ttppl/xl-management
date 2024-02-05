@@ -1,17 +1,14 @@
-import {useNavigate} from "react-router-dom";
 import useTableConfig from "../hooks/useTableConfig";
 import {baseFileRequest, FileType} from "../request/fileRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import EditableTable, {EditableTablePropsType, EditableTableRefType} from "../components/EditableTable";
-import {Button, Col, Upload} from "antd";
+import {Button, Col} from "antd";
 import {isImageType, showFilePreviewModal} from "../utils/antdUtil";
-import Global from "../Global";
 import useUpload from "../hooks/useUpload";
 import {useRef} from "react";
 
 function FileList({operations, header, ...props}: Partial<EditableTablePropsType<FileType>>) {
 
-    const navigate = useNavigate()
     const {config, checkConfigIsValid} = useTableConfig<FileType>({configParaKey: 'file_list_page_config'})
     const {onGetData, onAddRecord, onModifyRecord, onDeleteRecord} = useTableRequest<FileType, 'id'>({
         ...baseFileRequest,

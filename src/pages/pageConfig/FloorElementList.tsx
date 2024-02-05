@@ -1,5 +1,5 @@
 import EditableTable from "../../components/EditableTable";
-import {baseFloorElementRequest, FloorElementType, PageFloorType} from "../../request/pageRequest";
+import {baseFloorElementRequest, FloorElementType, PageFloorType, PageType} from "../../request/pageRequest";
 import useTableRequest from "../../components/EditableTable/useTableRequest";
 import {showFailMessage} from "../../utils/message";
 import useTableConfig from "../../hooks/useTableConfig";
@@ -10,12 +10,14 @@ import Input from "antd/es/input/Input";
 import {BlogSelector} from "../blog/BlogList";
 import {isNull} from "../../utils/check";
 import {CodeRunSelector} from "../CodeRunList";
+import {PageSelector} from "./PageList";
 
 interface FloorElementListPropsType{
+    page:PageType
     pageFloor:PageFloorType
 }
 
-function FloorElementList({pageFloor}:FloorElementListPropsType) {
+function FloorElementList({pageFloor,page}:FloorElementListPropsType) {
 
     const {config,checkConfigIsValid} = useTableConfig<FloorElementType>({configParaKey:'floorElement_list_page_config'})
 
@@ -51,7 +53,7 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
             elementStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.elementType !== curValues.elementType}>
                 {(form) => {
                     return <FormItem name={'elementStyle'} label={'元素样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={form.getFieldValue('elementType')}/>
+                        <CssPropertyEditor type={[form.getFieldValue('elementType'),pageFloor.floorType,page.pageStyle]}/>
                     </FormItem>
                 }}
             </FormItem>,
@@ -81,6 +83,17 @@ function FloorElementList({pageFloor}:FloorElementListPropsType) {
                         return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
                                          rules={config?.columns.find(item=>item.dataIndex==='elementValue')?.inputRules}>
                             <CodeRunSelector/>
+                        </FormItem>
+                    }
+                    if(form.getFieldValue('elementValueType')==='page'){
+                        return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
+                                         rules={config?.columns.find(item=>item.dataIndex==='elementValue')?.inputRules}>
+                            <PageSelector/>
+                        </FormItem>
+                    }
+                    if(form.getFieldValue('elementValueType')==='empty'){
+                        return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}>
+                            <Input/>
                         </FormItem>
                     }
                     return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}

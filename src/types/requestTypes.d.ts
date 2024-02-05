@@ -64,6 +64,9 @@ export type BaseGetListParamType<T> = {
 /** 数据库布尔数据类型 */
 export type ColumnBoolean = 'Y'|'N'|undefined
 
+/** 数据库权限数据类型 */
+export type ColumnAuthority = 'PUBLIC' | 'PRIVATE'| 'AUTH' | undefined
+
 /** 基本请求类型 */
 export interface BaseRequestType<RecordType,key extends keyof T> {
     getList: (params: BaseGetListParamType<T>) => Promise<BaseResultType<RecordType[]>>

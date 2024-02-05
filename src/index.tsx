@@ -5,6 +5,7 @@ import reportWebVitals from './reportWebVitals';
 import {HashRouter, Route, Routes} from "react-router-dom";
 import App from "./App";
 import {Alert, Row, Spin} from "antd";
+import SvgIconList from "./pages/svgIconList";
 // import 'antd/dist/antd.css'
 
 const Home = lazy(()=>import('./pages/Home'))
@@ -42,6 +43,7 @@ ReactDOM.render(
                         <Route path="/codeRun/list" element={<Suspense fallback={<RouterLoading/>}><CodeRunList/></Suspense>}/>
                         <Route path="/codeRun/webEditorUtil/list" element={<Suspense fallback={<RouterLoading/>}><WebEditorUtilList/></Suspense>}/>
                         <Route path="/file/list" element={<Suspense fallback={<RouterLoading/>}><FileList/></Suspense>}/>
+                        <Route path="/svgIcon/list" element={<Suspense fallback={<RouterLoading/>}><SvgIconList/></Suspense>}/>
                         <Route path="/deploy" element={<Suspense fallback={<RouterLoading/>}><Deploy/></Suspense>}/>
                         <Route
                             path="*"
