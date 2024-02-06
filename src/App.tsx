@@ -83,7 +83,7 @@ const defaultMenu: MenuType = {
                     "label": "博客编辑",
                     "key": "blogEdit",
                     "icon": "blog",
-                    hidden: true,
+                    "hidden": true,
                     "path": "/blog/edit/:id",
                 },
                 {
@@ -117,6 +117,31 @@ const defaultMenu: MenuType = {
             "key": "parameterList",
             "path": "/para/list",
             "icon": "parameter"
+        }, {
+            "label": "api",
+            "key": "api",
+            "icon": "file",
+            children: [
+                {
+                    "label": "api列表",
+                    "key": "apiList",
+                    "icon": "file",
+                    "path": "/api/list"
+                },
+                {
+                    "label": "api测试",
+                    "key": "apiTest",
+                    "icon": "file",
+                    "path": "/api/test"
+                },
+                {
+                    "label": "api测试",
+                    "key": "apiTest2",
+                    "icon": "blog",
+                    "hidden": true,
+                    "path": "/api/test/:id",
+                },
+            ]
         },
         {
             "label": "其他",

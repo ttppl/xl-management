@@ -6,6 +6,8 @@ import {HashRouter, Route, Routes} from "react-router-dom";
 import App from "./App";
 import {Alert, Row, Spin} from "antd";
 import SvgIconList from "./pages/svgIconList";
+import ApiTest from "./pages/apiTest";
+import ApiList from "./pages/apiList";
 // import 'antd/dist/antd.css'
 
 const Home = lazy(()=>import('./pages/Home'))
@@ -44,6 +46,9 @@ ReactDOM.render(
                         <Route path="/codeRun/webEditorUtil/list" element={<Suspense fallback={<RouterLoading/>}><WebEditorUtilList/></Suspense>}/>
                         <Route path="/file/list" element={<Suspense fallback={<RouterLoading/>}><FileList/></Suspense>}/>
                         <Route path="/svgIcon/list" element={<Suspense fallback={<RouterLoading/>}><SvgIconList/></Suspense>}/>
+                        <Route path="/api/list" element={<Suspense fallback={<RouterLoading/>}><ApiList/></Suspense>}/>
+                        <Route path="/api/test" element={<Suspense fallback={<RouterLoading/>}><ApiTest/></Suspense>}/>
+                        <Route path="/api/test/:id" element={<Suspense fallback={<RouterLoading/>}><ApiTest/></Suspense>}/>
                         <Route path="/deploy" element={<Suspense fallback={<RouterLoading/>}><Deploy/></Suspense>}/>
                         <Route
                             path="*"

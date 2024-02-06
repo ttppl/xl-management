@@ -63,11 +63,14 @@ const useTemplate = (template?: TemplateType) => {
                 typesDesc: template?.typesDesc
             }
         } else {
-            const subT = template?.template?.[key as string] || template?.template?.[key + '?' as string]
+            let subT = template?.template?.[key as string] || template?.template?.[key + '?' as string]
+            if(!subT){
+                subT = template?.template?.[""]
+            }
             t = {
                 template: subT,
                 templateDesc: (isArray(subT)||isJsonObject(subT))?
-                    (template?.templateDesc?.[`$${key}`] || template?.templateDesc?.[`$${key}?`]):
+                    (template?.templateDesc?.[`$${key}`] || template?.templateDesc?.[`$${key}?`]||template?.templateDesc?.[""]):
                     (template?.templateDesc?.[key as string] || template?.templateDesc?.[key + '?' as string]),
                 types: template?.types,
                 typesDesc: template?.typesDesc

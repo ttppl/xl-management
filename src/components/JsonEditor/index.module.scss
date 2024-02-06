@@ -64,7 +64,19 @@
 }
 
 .row{
-  &:hover{
-    background-color: #ffffff;
-  }
+  //&:hover{
+  //  background-color: #ffffff;
+  //}
+}
+
+.keyLabel{
+  font-size: 10px;
+  color: #9f9898;
+  position: relative;
+  width: 100%;
+  //height: calc(100% - 28px);
+  bottom: 0;
+  left: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

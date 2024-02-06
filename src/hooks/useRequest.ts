@@ -16,7 +16,7 @@ function useRequest<paramType extends [any], DataType = any>(
         message,
         defaultParams,
         manual
-    }: UseRequestPropsType<paramType, DataType>) {
+    }: UseRequestPropsType<paramType, DataType>={}) {
 
     const [data, setData] = useState<Nullable<DataType>>(null)
     const [loading, setLoading] = useState(false)

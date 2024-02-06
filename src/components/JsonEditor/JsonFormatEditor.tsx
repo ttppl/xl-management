@@ -75,7 +75,10 @@ const KeyEditor = ({value = '', onChange, options, showBorder = true}: BaseFormI
         onChange?.(val || localValue)
     }
 
-    return <MentionInput
+    const label = options?.find(item=>item.value===localValue)?.label || options?.find(item=>item.value==='')?.label as any
+
+    return <>
+        <MentionInput
         // size={"small"}
         value={localValue}
         onChange={setLocalValue}
@@ -94,6 +97,8 @@ const KeyEditor = ({value = '', onChange, options, showBorder = true}: BaseFormI
         }).filter(n => !n.disabled)}
         optionLabelProp={'value'}
     />
+        {label && <div className={styles.keyLabel} title={label}>{label}</div>}
+    </>
 }
 
 
@@ -112,7 +117,12 @@ function JsonFormatEditor({
         if (isArray(value)) {
             onChange?.([...value, (templateDefaultValue as any)?.[0] || null])
         } else {
-            onChange?.({...value, 'newItem': null})
+            if(template?.templateDesc['']){
+                onChange?.({...value, 'newItem': (templateDefaultValue as any)?.[""] || null})
+            }else {
+                onChange?.({...value, 'newItem': null})
+            }
+
         }
         /** 展开新加项 */
         setTimeout(()=>{
@@ -256,7 +266,7 @@ function JsonFormatEditor({
                                            onChange?.(moveArrayItem(value, parseFloat(key), parseFloat(newKey.toString())))
                                        } else {
                                            if (newKey) {
-                                               const obj: any = await getParsedJson(getStringifyJson(value).replace(key, newKey.toString()))
+                                               const obj: any = await getParsedJson(getStringifyJson(value).replace(`"${key}":`, `"${newKey.toString()}":`))
                                                if (isNull(obj[newKey])) {
                                                    obj[newKey] = getDefaultValue(newKey)
                                                }

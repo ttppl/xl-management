@@ -1,10 +1,10 @@
 import useTableConfig from "../hooks/useTableConfig";
 import {baseSvgIconRequest, SvgIconType} from "../request/svgIconRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
-import EditableTable, {EditableTablePropsType, EditableTableRefType} from "../components/EditableTable";
+import EditableTable, {EditableTablePropsType} from "../components/EditableTable";
 import {Button, Row} from "antd";
 import {showSvgIconPreviewModal} from "../utils/antdUtil";
-import {useMemo, useRef} from "react";
+import {useMemo} from "react";
 import Global from "../Global";
 import {cloneDeep} from "lodash";
 
@@ -28,8 +28,6 @@ function SvgIconList({operations, header, ...props}: Partial<EditableTablePropsT
         return opt
     }
 
-
-    const tableRef = useRef<EditableTableRefType>()
 
     const previewColumns = useMemo(()=>{
         const cols = cloneDeep(config?.columns||[])
@@ -55,7 +53,6 @@ function SvgIconList({operations, header, ...props}: Partial<EditableTablePropsT
 
     return <>
         <EditableTable<SvgIconType>
-            ref={tableRef}
             onGetData={onGetData}
             onAddRecord={onAddRecord}
             onModifyRecord={onModifyRecord}
