@@ -30,6 +30,10 @@ function CssPropertyList() {
         defaultParams: ['page_types']
     })
 
+    const {data: elementTypes} = useRequest<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
+        defaultParams: ['element_types']
+    })
+
     const columns = useMemo(() => {
         if (config?.columns) {
             return replaceArrayItem(config.columns, {
@@ -40,10 +44,22 @@ function CssPropertyList() {
                     value: 'common'
                 }, {
                     label: '页面样式',
-                    options: getParsedJsonAsync(pageTypes?.options, [])
+                    options: [{
+                        label: '页面通用样式',
+                        value: 'common-page'
+                    },...getParsedJsonAsync(pageTypes?.options, [])]
                 }, {
                     label: '楼层样式',
-                    options: getParsedJsonAsync(floorTypes?.options, [])
+                    options: [{
+                        label: '楼层通用样式',
+                        value: 'common-floor'
+                    },...getParsedJsonAsync(floorTypes?.options, [])]
+                }, {
+                    label: '元素样式',
+                    options: [{
+                        label: '元素通用样式',
+                        value: 'common-element'
+                    },...getParsedJsonAsync(elementTypes?.options, [])]
                 }]
             }, 'dataIndex')
         }

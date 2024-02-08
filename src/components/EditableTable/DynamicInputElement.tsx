@@ -5,10 +5,10 @@ import {getParaValueObj} from "../../request/parameterRequest";
 import TextArea from "antd/es/input/TextArea";
 import {FormItemJsonEditor} from "../JsonEditor";
 import FileUploader from "../form/FileUploader";
-import CssPropertyEditor from "../form/CssPropertyEditor";
+import CssPropertyEditor from "../form/CssPropertyEditor/cssPropertyEditor";
 import MultiSelectInput from "../form/MultiSelectInput";
 import colorPicker from "../form/ColorPicker";
-import {SvgIconSelector} from "../../pages/svgIconList";
+import {SvgIconSelector} from "../form/SvgIconSelector";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =

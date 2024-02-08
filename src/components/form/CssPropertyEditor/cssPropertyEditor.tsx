@@ -1,15 +1,16 @@
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {BaseFormItemPropsType} from "../../../types/commonTypes";
 import {useMemo} from "react";
-import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../utils/common";
+import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../../utils/common";
 import {Button, Col, Row, Switch} from "antd";
-import {BaseGetListParamType, ColumnBoolean} from "../../types/requestTypes";
-import Icon from "../Icon";
-import MentionInput from "./MentionInput";
-import useRequest from "../../hooks/useRequest";
-import {baseCssPropertyRequest, CssPropertyType} from "../../request/cssPropertyRequest";
-import FileUploader from "./FileUploader";
-import ColorPicker from "./ColorPicker";
-import {SvgIconSelector} from "../../pages/svgIconList";
+import {BaseGetListParamType, ColumnBoolean} from "../../../types/requestTypes";
+import Icon from "../../Icon";
+import MentionInput from "../MentionInput";
+import useRequest from "../../../hooks/useRequest";
+import {baseCssPropertyRequest, CssPropertyType} from "../../../request/cssPropertyRequest";
+import FileUploader from "../FileUploader";
+import ColorPicker from "../ColorPicker";
+import {SvgIconSelector} from "../SvgIconSelector";
+import styles from "./index.module.scss";
 
 interface StyleType {
     name: string,
@@ -21,6 +22,13 @@ interface StyleType {
 
 interface CssPropertyEditorPropsType extends BaseFormItemPropsType{
     type?:string[]
+}
+
+const StyleTypeLabel:Record<string, any> = {
+    'common':'通用',
+    'common-page':'通用-页面',
+    'common-floor':'通用-楼层',
+    'common-element':'通用-元素'
 }
 
 function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType) {
@@ -50,27 +58,34 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
 
     const {data:cssProperties} = useRequest<[BaseGetListParamType<CssPropertyType>],CssPropertyType[]>(baseCssPropertyRequest.getList,{
         defaultParams:[{
-            type:['common',...type].filter(n=>n),
+            type:['common','common-page','common-floor','common-element',...type].filter(n=>n),
             page:1,
             pageSize:100
         }]
     })
 
+
+
     return <div>
         {objValue.map((item, index) => {
-            return <Row key={index} gutter={[10, 10]} style={{marginBottom: '10px'}} align={"middle"} wrap={false}>
+            const options = cssProperties?.map(item=>{
+                return {
+                    label:`${item.name}-${StyleTypeLabel[item.type]?`(${StyleTypeLabel[item.type]})`:''}${item.description}`,
+                    value:item.name
+                }
+            })
+            const labelItem = cssProperties?.find(option=>option.name===item.name)
+            const label = labelItem?`${StyleTypeLabel[labelItem.type]?`(${StyleTypeLabel[labelItem.type]}`:''})${labelItem.description}`:null
+
+            return <Row key={index} gutter={[10, 10]} style={{marginBottom: '14px'}} align={"middle"} wrap={false}>
                 <Col>
                     <MentionInput value={item.name}
                                   placeholder={'请输入样式名'}
                                   style={{width:'120px'}}
                                   optionLabelProp={'value'}
-                                  options={cssProperties?.map(item=>{
-                                      return {
-                                          label:`${item.name}-${item.description}`,
-                                          value:item.name
-                                      }
-                                  })}
+                                  options={options}
                                   onChange={(e) => handleChange(index, 'name', e)}/>
+                    {label && <div className={styles.propertyLabel}>{label}</div>}
                 </Col>
                 <Col>
                     <MentionInput value={item.value}
@@ -98,6 +113,7 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
                     <Switch checked={item.disabled === 'Y'}
                             checkedChildren={'禁用'}
                             unCheckedChildren={'可用'}
+                            style={{width:'60px'}}
                             onChange={(e) => handleChange(index, 'disabled', e ? 'Y' : 'N')}/>
                 </Col>
                 <Col>

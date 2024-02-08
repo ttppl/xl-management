@@ -4,7 +4,7 @@ import useTableRequest from "../../components/EditableTable/useTableRequest";
 import PageFloorList from "./PageFloorList";
 import useTableConfig from "../../hooks/useTableConfig";
 import FormItem from "antd/es/form/FormItem";
-import CssPropertyEditor from "../../components/form/CssPropertyEditor";
+import CssPropertyEditor from "../../components/form/CssPropertyEditor/cssPropertyEditor";
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../../utils/check";
@@ -37,7 +37,7 @@ function PageList({operations, header, ...props}: Partial<EditableTablePropsType
             pageStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.pageType !== curValues.pageType}>
                 {(form) => {
                     return <FormItem name={'pageStyle'} label={'页面样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={[form.getFieldValue('pageType')]}/>
+                        <CssPropertyEditor type={['common-page',form.getFieldValue('pageType')]}/>
                     </FormItem>
                 }}
             </FormItem>

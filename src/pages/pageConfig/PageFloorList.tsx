@@ -5,7 +5,7 @@ import {showFailMessage} from "../../utils/message";
 import FloorElementList from "./FloorElementList";
 import useTableConfig from "../../hooks/useTableConfig";
 import FormItem from "antd/es/form/FormItem";
-import CssPropertyEditor from "../../components/form/CssPropertyEditor";
+import CssPropertyEditor from "../../components/form/CssPropertyEditor/cssPropertyEditor";
 
 interface PageFloorListPropsType {
     page: PageType
@@ -51,7 +51,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
             floorStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.floorType !== curValues.floorType}>
                 {(form) => {
                     return <FormItem name={'floorStyle'} label={'楼层样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={[form.getFieldValue('floorType'),page.pageStyle]}/>
+                        <CssPropertyEditor type={['common-floor',form.getFieldValue('floorType'),page.pageStyle]}/>
                     </FormItem>
                 }}
             </FormItem>

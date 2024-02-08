@@ -4,7 +4,7 @@ import useTableRequest from "../../components/EditableTable/useTableRequest";
 import {showFailMessage} from "../../utils/message";
 import useTableConfig from "../../hooks/useTableConfig";
 import FormItem from "antd/es/form/FormItem";
-import CssPropertyEditor from "../../components/form/CssPropertyEditor";
+import CssPropertyEditor from "../../components/form/CssPropertyEditor/cssPropertyEditor";
 import {Form, Select} from "antd";
 import Input from "antd/es/input/Input";
 import {BlogSelector} from "../blog/BlogList";
@@ -53,7 +53,7 @@ function FloorElementList({pageFloor,page}:FloorElementListPropsType) {
             elementStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.elementType !== curValues.elementType}>
                 {(form) => {
                     return <FormItem name={'elementStyle'} label={'元素样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={[form.getFieldValue('elementType'),pageFloor.floorType,page.pageStyle]}/>
+                        <CssPropertyEditor type={['common-element',form.getFieldValue('elementType'),pageFloor.floorType,page.pageStyle]}/>
                     </FormItem>
                 }}
             </FormItem>,
