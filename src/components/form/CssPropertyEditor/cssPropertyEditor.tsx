@@ -75,7 +75,7 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
                 }
             })
             const labelItem = cssProperties?.find(option=>option.name===item.name)
-            const label = labelItem?`${StyleTypeLabel[labelItem.type]?`(${StyleTypeLabel[labelItem.type]}`:''})${labelItem.description}`:null
+            const label = labelItem?`${StyleTypeLabel[labelItem.type]?`(${StyleTypeLabel[labelItem.type]})`:''}${labelItem.description}`:null
 
             return <Row key={index} gutter={[10, 10]} style={{marginBottom: '14px'}} align={"middle"} wrap={false}>
                 <Col>
