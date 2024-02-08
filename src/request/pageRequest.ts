@@ -46,6 +46,7 @@ export interface FloorElementType {
     pageFloorId:number
     tag:string
     image: string
+    icon:string
     subName: string
     userId: number
     additionalInfo: string

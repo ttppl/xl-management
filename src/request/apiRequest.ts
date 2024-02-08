@@ -40,7 +40,7 @@ export interface ApiObjType {
         "body"?: Record<string, ApiRequestParamItemType>
     },
     returnParams: string,
-    defaultParams:string,
+    defaultParams:any,
     exampleReturnParams:string,
     contentType:string,
     authority:ColumnAuthority,

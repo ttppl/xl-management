@@ -1,27 +1,38 @@
 import useRequest from "../../hooks/useRequest";
-import {ApiObjType, ApiRequestParamItemType, ApiType, baseApiRequest} from "../../request/apiRequest";
-import {Button, Col, Collapse, Drawer, Form, Modal, Row, Select, Spin} from "antd";
+import {ApiObjType, ApiType, baseApiRequest} from "../../request/apiRequest";
+import {Button, Col, Collapse, Drawer, Form, Row, Select, Spin, Tabs} from "antd";
 import {useParams} from "react-router-dom";
 import {useEffect, useMemo, useState} from "react";
 import {showFailMessage} from "../../utils/message";
-import JsonEditor from "../../components/JsonEditor";
 import {getParsedJsonAsync, getStringifyJson} from "../../utils/common";
 import {cloneDeep} from "lodash";
 import DynamicInputElement from "../../components/EditableTable/DynamicInputElement";
 import axios, {AxiosResponse} from "axios";
 import Global from "../../Global";
 import MentionInput from "../../components/form/MentionInput";
-import EventBus from "../../utils/EventBus";
 import {isJsonObject, isString} from "../../utils/check";
-import FormItem from "antd/es/form/FormItem";
-import TextArea from "antd/es/input/TextArea";
+
+const BaseUrlOptions = [
+    {
+        label: Global.baseUrl,
+        value: Global.baseUrl
+    },
+    {
+        label: 'https://test.api.lzxll.com',
+        value: 'https://test.api.lzxll.com'
+    },
+    {
+        label: 'http://localhost:5000',
+        value: 'http://localhost:5000'
+    }
+    ]
 
 function ApiTest() {
 
     const params = useParams()
 
     const [selected, setSelected] = useState<ApiType>()
-    const [basePath,setBasePath] = useState(Global.baseUrl)
+    const [basePath, setBasePath] = useState(Global.baseUrl)
     const [form] = Form.useForm()
     useEffect(() => {
         if (params.id) {
@@ -69,11 +80,17 @@ function ApiTest() {
         }
     }, [apiObj])
 
+    useEffect(()=>{
+        if(apiObj?.defaultParams){
+            form.setFieldsValue(getParsedJsonAsync(apiObj.defaultParams,{}))
+        }
+    },[apiObj,form])
+
     const {data} = useRequest(baseApiRequest.getList)
 
-    const [modalVisible,setModalVisible] = useState(false)
-    const [loading,setLoading] = useState(false)
-    const [output,setOutput] = useState<AxiosResponse>()
+    const [modalVisible, setModalVisible] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [output, setOutput] = useState<AxiosResponse>()
 
     const handleTest = () => {
         form.validateFields().then(formData => {
@@ -93,13 +110,13 @@ function ApiTest() {
             setLoading(true)
             config.request({
                 url,
-                params: apiObj?.requestMethod.toLowerCase()==='get'? formData.query:formData.body
+                params: apiObj?.requestMethod.toLowerCase() === 'get' ? formData.query : formData.body
             }).then(res => {
                 console.log(res)
                 setOutput(res)
-            }).catch((e)=>{
-                setOutput(e)
-            }).finally(()=>{
+            }).catch((e) => {
+                setOutput(e || {data: '500,未知错误，请检查控制台！'})
+            }).finally(() => {
                 setLoading(false)
             })
         })
@@ -113,14 +130,7 @@ function ApiTest() {
         <Form.Item label={'请求地址'}>
             <MentionInput value={basePath}
                           onChange={setBasePath}
-                          options={[{
-                              label: Global.baseUrl,
-                              value: Global.baseUrl
-                          },
-                              {
-                                  label: 'http://localhost:5000',
-                                  value: 'http://localhost:5000'
-                              }]}
+                          options={BaseUrlOptions}
             />
         </Form.Item>
         {requestParams && Object.keys(requestParams).map(key => {
@@ -146,24 +156,48 @@ function ApiTest() {
         })}
         <Row gutter={12} justify={"center"}>
             <Col>
-                <Button>重置</Button>
+                <Button onClick={()=>form.resetFields()}>清空</Button>
+            </Col>
+            <Col>
+                <Button onClick={()=>{
+                    form.resetFields()
+                    form.setFieldsValue(getParsedJsonAsync(apiObj?.defaultParams,{}))
+                }}>重置</Button>
             </Col>
             <Col>
                 <Button type={"primary"} onClick={handleTest}>测试</Button>
             </Col>
         </Row>
-        <Drawer width={'70vw'} title={'返回参数'} visible={modalVisible} onClose={()=>setModalVisible(false)}>
+        <Drawer width={'70vw'} title={'返回参数'} visible={modalVisible} onClose={() => setModalVisible(false)}>
             <Spin spinning={loading} tip={'请求中'}>
-                {isString(output)&&<div>{output}</div>}
-                {isJsonObject(output)&&<div>
-                    <Collapse defaultActiveKey={[2]}>
-                        <Collapse.Panel key={1} header={'header'}>
-                            <TextArea value={getStringifyJson(output.headers,true)}/>
-                        </Collapse.Panel>
-                        <Collapse.Panel key={2} header={'data'}>
-                            <TextArea value={getStringifyJson(output.data,true)} autoSize/>
-                        </Collapse.Panel>
-                    </Collapse>
+                {isString(output) && <div>{output}</div>}
+                {isJsonObject(output) && <div>
+                    <Tabs defaultActiveKey={'2'}>
+                        <Tabs.TabPane key={'0'} tab={'request'}>
+                            <code>
+                                <pre style={{whiteSpace: 'pre-wrap', wordBreak: 'break-all'}}>
+                                    {getStringifyJson(output.config, true)}
+                                </pre>
+                            </code>
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key={'1'} tab={'header'}>
+                            <code>
+                                <pre style={{whiteSpace: 'pre-wrap', wordBreak: 'break-all'}}>
+                                    {getStringifyJson(output.headers, true)}
+                                </pre>
+                            </code>
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key={'2'} tab={'data'}>
+                            <code>
+                                <pre style={{whiteSpace: 'pre-wrap', wordBreak: 'break-all'}}>
+                                    {getStringifyJson(output.data, true)}
+                                </pre>
+                            </code>
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key={'3'} tab={'preview'}>
+                            <iframe width={'100%'} height={'500px'} srcDoc={getStringifyJson(output.data, true)}/>
+                        </Tabs.TabPane>
+                    </Tabs>
                 </div>}
             </Spin>
         </Drawer>

@@ -27,6 +27,15 @@ export const getUploaderFileItemByFileString = (id: string) => {
     } as UploadFile
 }
 
+export const getUploaderFileItemByIconString = (id: string) => {
+    return {
+        uid: id,
+        status: "success",
+        name: `icon-${id}`,
+        url: Global.getSvgIconUrl(id)
+    } as UploadFile
+}
+
 export const getFileStringByUploaderFileItem = (item: UploadFile) => {
     return item.uid
 }

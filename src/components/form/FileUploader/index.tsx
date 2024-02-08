@@ -16,7 +16,7 @@ interface FileUploaderPropsType{
     type?:'img'|'all'
 }
 
-function FileUploader ({value,onChange,data,maxCount,children,type,...rest}:BaseFormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
+function FileUploader ({value,onChange,data,maxCount=1,children,type,...rest}:BaseFormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
 
     const fileList = useMemo<UploadFile[]>(()=> {
         return value?.split(',').filter(n=>n).map(id => getUploaderFileItemByFileString(id)) || []

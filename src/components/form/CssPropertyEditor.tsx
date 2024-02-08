@@ -9,11 +9,13 @@ import useRequest from "../../hooks/useRequest";
 import {baseCssPropertyRequest, CssPropertyType} from "../../request/cssPropertyRequest";
 import FileUploader from "./FileUploader";
 import ColorPicker from "./ColorPicker";
+import {SvgIconSelector} from "../../pages/svgIconList";
 
 interface StyleType {
     name: string,
     value: string,
     img:string
+    icon:string
     disabled?: ColumnBoolean
 }
 
@@ -87,6 +89,10 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
                                   // listType={"picture-card"}
                                   maxCount={1}
                                   onChange={(e) => handleChange(index, 'img', e as string)}/>
+                </Col>
+                <Col>
+                    <SvgIconSelector value={item.icon}
+                                  onChange={(e) => handleChange(index, 'icon', e as string)}/>
                 </Col>
                 <Col>
                     <Switch checked={item.disabled === 'Y'}
