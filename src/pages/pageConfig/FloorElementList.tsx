@@ -93,7 +93,7 @@ function FloorElementList({pageFloor,page}:FloorElementListPropsType) {
                     }
                     if(form.getFieldValue('elementValueType')==='empty'){
                         return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}>
-                            <Input/>
+                            <Input disabled={true}/>
                         </FormItem>
                     }
                     return <FormItem name={'elementValue'} label={'元素值'} labelCol={config?.formLabelCol}
@@ -107,7 +107,11 @@ function FloorElementList({pageFloor,page}:FloorElementListPropsType) {
         callbacks={{
             onValuesChange:(v)=>{
                 if(v.elementValueType){
-                    form.setFieldValue('elementValue',null)
+                    if(v.elementValueType==='empty'){
+                        form.setFieldValue('elementValue',' ')
+                    }else {
+                        form.setFieldValue('elementValue',null)
+                    }
                 }
             }
         }}

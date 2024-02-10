@@ -82,7 +82,7 @@ function MentionInput({
                        setSelected(0)
                        setTimeout((e) => {
                            setOpen(false)
-                       }, 100)
+                       }, 300)
                    }}
             />
         </div>

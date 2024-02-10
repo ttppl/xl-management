@@ -240,6 +240,18 @@ function JsonFormatEditor({
             }))
     }
 
+    // @ts-ignore
+    const getKey = (key:string,value:any,getValue=false)=>{
+        const val = value[key as any]
+        if(isArray(value)){
+            if(isArray(val)||isJsonObject(val)){
+                return getKey(Object.keys(val)[0],val,true)
+            }
+            return val
+        }
+        return getValue?val:key
+    }
+
 
     return <Collapse style={{marginBottom: '4px'}} className={styles.collapse} activeKey={activeKey}
                      ghost={!showBorder}
@@ -255,7 +267,7 @@ function JsonFormatEditor({
                            </Col>
                        </Row>}>
             {Object.keys(value).map((key) => {
-                return <Row key={key} gutter={4} style={{marginBottom: '4px'}} wrap={false}
+                return <Row key={getKey(key,value)} gutter={4} style={{marginBottom: '4px'}} wrap={false}
                             className={(isJsonObject(value[key]) || isArray(value[key])) ? '' : styles.row}>
                     <Col className={styles.row}>
                         <KeyEditor value={key}

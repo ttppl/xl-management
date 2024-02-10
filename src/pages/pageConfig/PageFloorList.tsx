@@ -44,7 +44,9 @@ function PageFloorList({page}: PageFloorListPropsType) {
         expandable={{
             expandedRowRender: (record) => {
                 return <FloorElementList pageFloor={record} page={page}/>
-            }, defaultExpandedRowKeys: ['0']
+            },
+            defaultExpandedRowKeys: ['0'],
+            expandRowByClick:true
         }}
         {...config}
         formNodeConfig={{

@@ -30,7 +30,9 @@ function PageList({operations, header, ...props}: Partial<EditableTablePropsType
         defaultAddRecord={{disabled:'N'}}
         expandable={{expandedRowRender:(record)=>{
                 return <PageFloorList page={record}/>
-            },defaultExpandedRowKeys:['0']
+            },
+            defaultExpandedRowKeys:['0'],
+            expandRowByClick:true
         }}
         {...config}
         formNodeConfig={{
