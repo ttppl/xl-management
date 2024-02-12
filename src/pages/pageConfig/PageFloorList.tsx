@@ -53,7 +53,7 @@ function PageFloorList({page}: PageFloorListPropsType) {
             floorStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.floorType !== curValues.floorType}>
                 {(form) => {
                     return <FormItem name={'floorStyle'} label={'楼层样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={['common-floor',form.getFieldValue('floorType'),page.pageStyle]}/>
+                        <CssPropertyEditor type={['common-floor','common-element',form.getFieldValue('floorType'),page.pageStyle]}/>
                     </FormItem>
                 }}
             </FormItem>

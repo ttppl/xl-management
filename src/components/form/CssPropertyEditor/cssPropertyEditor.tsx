@@ -58,7 +58,7 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
 
     const {data:cssProperties} = useRequest<[BaseGetListParamType<CssPropertyType>],CssPropertyType[]>(baseCssPropertyRequest.getList,{
         defaultParams:[{
-            type:['common','common-page','common-floor','common-element',...type].filter(n=>n),
+            type:['common',...type].filter(n=>n),
             page:1,
             pageSize:100
         }]

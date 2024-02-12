@@ -39,7 +39,7 @@ function PageList({operations, header, ...props}: Partial<EditableTablePropsType
             pageStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.pageType !== curValues.pageType}>
                 {(form) => {
                     return <FormItem name={'pageStyle'} label={'页面样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={['common-page',form.getFieldValue('pageType')]}/>
+                        <CssPropertyEditor type={['common-page','common-floor','common-element',form.getFieldValue('pageType')]}/>
                     </FormItem>
                 }}
             </FormItem>
