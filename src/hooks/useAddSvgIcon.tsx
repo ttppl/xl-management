@@ -1,13 +1,6 @@
-import {Button, Col, Form, Input, Modal, Row, Select, Upload} from "antd";
-import Icon from "../components/Icon";
-import useRequest from "./useRequest";
-import {baseSelectOptionRequest} from "../request/selectOptionRequest";
-import {getParsedJsonAsync} from "../utils/common";
+import {Button, Col, Form, Input, Modal, Row} from "antd";
 import styles from '../styles/modal.module.scss'
-import {FileType, uploadFile, UploadFileType} from "../request/fileRequest";
-import {UploadFile} from "antd/lib/upload/interface";
 import {showFailMessage} from "../utils/message";
-import ColumnBooleanSelector from "../components/form/ColumnBooleanSelector";
 import TextArea from "antd/es/input/TextArea";
 import {baseSvgIconRequest, SvgIconType} from "../request/svgIconRequest";
 
