@@ -17,6 +17,7 @@ import FormItem from "antd/es/form/FormItem";
 import {isMobile} from "../../utils/check";
 import {cloneDeep} from "lodash";
 import Global from "../../Global";
+import useAddSvgIcon from "../../hooks/useAddSvgIcon";
 
 interface SvgIconSelectorPropsType extends BaseFormItemPropsType<string>, Omit<UploadProps,'onChange'>{
     maxCount?: number,
@@ -34,7 +35,6 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
     })
 
     const {
-        mergeColumns,
         dataSource,
         loading,
         tableParams,
@@ -93,6 +93,15 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
 
     const [modalVisible, setModalVisible] = useState(false)
 
+    const {showFormModal} = useAddSvgIcon()
+
+    const handleAdd = ()=>{
+        showFormModal().then(svg=>{
+            onChange?.(svg.name)
+            loadData()
+        })
+    }
+
 
 
     return <div>
@@ -130,7 +139,9 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
                    overflow: 'auto'
                }}>
             <Row gutter={[10,10]} style={{marginBottom:'10px'}}>
-
+                <Col key='add'>
+                    <Button onClick={() => handleAdd()}>新增</Button>
+                </Col>,
                 <Col key='refresh'>
                     <Button onClick={() => loadData()}>刷新</Button>
                 </Col>,
