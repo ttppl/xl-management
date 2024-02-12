@@ -52,7 +52,7 @@ function CodeRunList({operations, header, ...props}: Partial<EditableTablePropsT
 
 export default CodeRunList
 
-export const CodeRunSelector = ({value, onChange}: BaseFormItemPropsType<number>) => {
+export const CodeRunSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<number|undefined,CodeRunType>) => {
     const [selected, setSelected] = useState<CodeRunType>()
     useEffect(() => {
         if (!selected && !isNull(value)) {
@@ -69,7 +69,7 @@ export const CodeRunSelector = ({value, onChange}: BaseFormItemPropsType<number>
             onChange?.(codeRun.id)
             setSelected(codeRun)
         } else {
-            onChange?.(null as any)
+            onChange?.(undefined)
             setSelected(undefined)
         }
     }
@@ -84,7 +84,10 @@ export const CodeRunSelector = ({value, onChange}: BaseFormItemPropsType<number>
         <Button onClick={() => setModalVisible(true)}>选择</Button>
         <Modal open={modalVisible}
                onCancel={() => setModalVisible(false)}
-               onOk={() => setModalVisible(false)}
+               onOk={() => {
+                   onSelect?.(selected)
+                   setModalVisible(false)
+               }}
                cancelText={'取消'}
                okText={'确认'}
                style={{

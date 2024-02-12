@@ -19,9 +19,10 @@ export type ElementSelectorType = HTMLElement| React.MutableRefObject<HTMLElemen
 export type ClassType = Array<ClassType> | string | object |null|undefined
 
 /** formItem基本Props类型 */
-export type BaseFormItemPropsType<T=any> = {
+export type BaseFormItemPropsType<T=any,P=any> = {
     value?:T,
     onChange?:(v:T)=>void
+    onSelect?:(v?:P)=>void
 }
 
 export {DefaultOptionType as SelectOptionType} from "rc-select/lib/Select";

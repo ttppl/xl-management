@@ -54,7 +54,7 @@ function BlogList({operations, header, ...props}: Partial<EditableTablePropsType
 
 export default BlogList
 
-export const BlogSelector = ({value, onChange}: BaseFormItemPropsType<number>) => {
+export const BlogSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<number|undefined,BlogType>) => {
     const [selected, setSelected] = useState<BlogType>()
     useEffect(() => {
         if (!selected && !isNull(value)) {
@@ -69,9 +69,11 @@ export const BlogSelector = ({value, onChange}: BaseFormItemPropsType<number>) =
     const handleChange = (blog?: BlogType) => {
         if (blog) {
             onChange?.(blog.id)
+            // onSelect?.(blog)
             setSelected(blog)
         } else {
-            onChange?.(null as any)
+            onChange?.(undefined)
+            // onSelect?.(undefined)
             setSelected(undefined)
         }
     }
@@ -87,7 +89,10 @@ export const BlogSelector = ({value, onChange}: BaseFormItemPropsType<number>) =
         <Button onClick={() => setModalVisible(true)}>选择</Button>
         <Modal open={modalVisible}
                onCancel={() => setModalVisible(false)}
-               onOk={() => setModalVisible(false)}
+               onOk={() => {
+                   onSelect?.(selected)
+                   setModalVisible(false)
+               }}
                cancelText={'取消'}
                okText={'确认'}
                style={{
