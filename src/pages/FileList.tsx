@@ -6,6 +6,8 @@ import {Button, Col} from "antd";
 import {isImageType, showFilePreviewModal} from "../utils/antdUtil";
 import useUpload from "../hooks/useUpload";
 import {useRef} from "react";
+import FormItem from "antd/es/form/FormItem";
+import TextArea from "antd/es/input/TextArea";
 
 function FileList({operations, header, ...props}: Partial<EditableTablePropsType<FileType>>) {
 
@@ -19,7 +21,7 @@ function FileList({operations, header, ...props}: Partial<EditableTablePropsType
 
     const getOperations: EditableTablePropsType<FileType>['operations'] = (nodes, record, index) => {
         const opt = [...nodes,
-            <Button>编辑文件</Button>,
+            record.filePath&&<Button>编辑文件</Button>,
             <Button onClick={() => showFilePreviewModal(record.id, !isImageType(record.fileType))}>预览</Button>]
         if (operations) {
             return operations(opt, record, index)
@@ -63,6 +65,19 @@ function FileList({operations, header, ...props}: Partial<EditableTablePropsType
             header={getHeader}
             {...config}
             {...props}
+            formNodeConfig={{
+                fullPath:<FormItem shouldUpdate={(prevValues, curValues) => prevValues.filePath !== curValues.filePath}>
+                    {(form) => {
+                        return <FormItem name={'fullPath'} label={'文件全路径'} labelCol={config?.formLabelCol}>
+                            <TextArea autoSize disabled={form.getFieldValue('filePath')} onChange={e=>{
+                                form.setFieldsValue({
+                                    fileType:e.target.value.split('.').slice(-1)[0]
+                                })
+                            }}/>
+                        </FormItem>
+                    }}
+                </FormItem>
+            }}
         />
     </>
 }

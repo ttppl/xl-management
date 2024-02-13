@@ -1,6 +1,6 @@
 import Global from "../Global";
 import {UploadFile} from "antd/lib/upload/interface";
-import {Image, Modal} from "antd";
+import {Modal} from "antd";
 
 /** 获取响应式colspan */
 export const getColSpan = (pc = 1, pad?: number, padMini?: number, phone?: number) => {
@@ -42,8 +42,11 @@ export const getFileStringByUploaderFileItem = (item: UploadFile) => {
 
 export const ImageType = ['jpg','jpeg','bmp','png','gif','svg','webp','avif','apng']
 
-export const isImageType = (type:string)=>{
-    return ImageType.includes(type.toLowerCase())
+export const isImageType = (type?:string)=>{
+    if(type) {
+        return ImageType.includes(type.toLowerCase())
+    }
+    return false
 }
 
 export const showFilePreviewModal = (id: string | number, showAsIframe = false) => {

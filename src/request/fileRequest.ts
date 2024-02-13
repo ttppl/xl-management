@@ -38,6 +38,7 @@ export interface UploadFileType{
     type:string
     isPublic?:string
     uploadAddress?:string
+    fullPath?:string
 }
 
 export const uploadFile = async (file: UploadFileType):Promise<BaseResultType<FileType[]>> => {

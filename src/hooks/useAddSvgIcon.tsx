@@ -57,6 +57,7 @@ function useAddSvgIcon() {
                 }}/>,
                 icon: null,
                 closable: true,
+                centered:true,
                 wrapClassName: styles.noFooterModal
             })
         })

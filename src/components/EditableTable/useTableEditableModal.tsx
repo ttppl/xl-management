@@ -110,7 +110,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
                                         return null
                                     }
                                     if(isJsonObject(props.formNodeConfig)&&props.formNodeConfig[column.dataIndex as any]){
-                                        return <Col span={24 / editRowCount} key={colIndex}>
+                                        return <Col span={24 / row.length} key={colIndex}>
                                             {props.formNodeConfig[column.dataIndex as any]}
                                         </Col>
                                     }
@@ -161,7 +161,7 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
             <Spin spinning={loading} />
             {getFormItems()}
         </Form>
-    }, [columns, form, formLabelCol, loading, operationType, props.formConfig, editRowCount])
+    }, [form, formLabelCol, props.callbacks, props.formConfig, props.formNodeConfig, loading, columns, operationType, editRowCount])
 
     const footerNode = useMemo(()=>{
         return <Row justify={"end"}>

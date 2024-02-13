@@ -181,7 +181,11 @@ function EditableTable<RecordType extends Object = any>({
             width: props.operationWidth || 167,
             render: (value, record, index) => {
                 let defaultOperations: ReactNode[] = [<Button key={'edit'}
-                                                              onClick={() => handleEdit(record)}>编辑</Button>,
+                                                              onClick={(e) => {
+                                                                  e.stopPropagation()
+                                                                  e.preventDefault()
+                                                                  handleEdit(record)
+                                                              }}>编辑</Button>,
                     <Popconfirm
                         key={'delete'}
                         title="删除后数据不可恢复！"
