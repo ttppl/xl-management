@@ -1,7 +1,11 @@
 import {BaseFormItemPropsType, Nullable} from "../../types/commonTypes";
 import {Editor} from '@tinymce/tinymce-react';
 
-function RichTextEditor({value, onChange, ...rest}: BaseFormItemPropsType<Nullable<string>>) {
+interface RichTextEditorPropsType{
+    autoSize?:boolean
+}
+
+function RichTextEditor({value, onChange,autoSize}: BaseFormItemPropsType<Nullable<string>>&RichTextEditorPropsType) {
 
     return <Editor
         value={value || ''}
@@ -19,14 +23,14 @@ function RichTextEditor({value, onChange, ...rest}: BaseFormItemPropsType<Nullab
                 'template', 'code', 'codesample', 'table', 'charmap',
                 'pagebreak', 'nonbreaking', 'anchor', 'insertdatetime',
                 'advlist', 'lists', 'wordcount', 'help', 'emoticons',
-                'autosave', 'autoresize'
+                'autosave', autoSize?'autoresize':''
             ],
-            toolbar: ['undo redo','code fullscreen', 
+            toolbar: ['undo redo','code',
                 'styles fontsize',
                 'forecolor backcolor anchor',
                 'align outdent indent',
                 'removeformat',
-                'help'].join(' | '),
+                'help','fullscreen'].join(' | '),
             content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px } img {max-width:100% !important }',
             branding: false,
             // skin:'oxide-dark'

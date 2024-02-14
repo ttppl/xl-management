@@ -3,18 +3,21 @@ import useTemplate, {TemplateType} from "./useTemplate";
 import {Button, Col, Collapse, Dropdown, Input, InputNumber, Row, Select, Switch} from "antd";
 import {BaseJsonType} from "./utils";
 import * as React from "react";
-import {forwardRef, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState} from "react";
+import {forwardRef, Ref, useEffect, useImperativeHandle, useMemo, useState} from "react";
 import {isArray, isBoolean, isJsonObject, isNotNull, isNull, isNumber, isString} from "../../utils/check";
 import CollapsePanel from "antd/es/collapse/CollapsePanel";
 import {deleteArrayItem, getParsedJson, getStringifyJson, moveArrayItem, replaceArrayItem} from "../../utils/common";
 import styles from './index.module.scss'
 import Icon from "../Icon";
-import {cloneDeep} from "lodash";
+import {cloneDeep, uniq} from "lodash";
 import MentionInput from "../form/MentionInput";
 
 interface JsonFormatEditorPropsType extends BaseFormItemPropsType {
     template?: TemplateType
     showBorder?: boolean
+    collapseKey?:string
+    activeKey?:string[]
+    onActiveKeyChange?:(value:string[])=>void
 }
 
 interface DynamicInputPropsType extends BaseFormItemPropsType {
@@ -25,6 +28,22 @@ interface DynamicInputPropsType extends BaseFormItemPropsType {
 export interface JsonFormatEditorRefType {
     expandAll: () => void
     collapseAll: () => void
+}
+
+const getCollapseKeys = (upperKey:string,val:any)=>{
+    if(isJsonObject(val)||isArray(val)) {
+        return Object.keys(val).reduce<string[]>((total,key) => {
+            const colKey = `${upperKey}-${key}`
+            const subValue = val[key as any]
+            if(isJsonObject(subValue)||isArray(subValue)){
+                total.push(colKey)
+                // return [colKey,...getCollapseKeys(colKey,subValue)]
+                total.push(...getCollapseKeys(colKey,subValue))
+            }
+            return total
+        },[])
+    }
+    return []
 }
 
 const DynamicInput = ({type, value, onChange, showBorder = true}: DynamicInputPropsType) => {
@@ -106,7 +125,10 @@ function JsonFormatEditor({
                               value,
                               onChange,
                               template,
-                              showBorder = true
+                              showBorder = true,
+    collapseKey='init',
+    activeKey,
+    onActiveKeyChange
                           }: JsonFormatEditorPropsType, ref: Ref<JsonFormatEditorRefType>) {
     const {templateDefaultValue, getSubTemplate, getDefaultValue} = useTemplate(template)
 
@@ -126,7 +148,7 @@ function JsonFormatEditor({
         }
         /** 展开新加项 */
         setTimeout(()=>{
-            collapseRefs.current?.[isArray(value)?value.length:'newItem']?.expandAll()
+            handleActiveKeyChange(uniq([...realActiveKey,isArray(value)?value.length.toString():'newItem']))
         })
 
     }
@@ -140,27 +162,30 @@ function JsonFormatEditor({
         onChange?.(defaultValue)
     }
 
-    const [activeKey, setActiveKey] = useState<string | string[]>([])
+    const [LocalActiveKey, setLocalActiveKey] = useState<string[]>([])
 
-    const collapseRefs = useRef<Record<string, JsonFormatEditorRefType | null>>({})
+    const realActiveKey = useMemo(()=>{
+        return activeKey||LocalActiveKey
+    },[LocalActiveKey, activeKey])
+
+    const handleActiveKeyChange = (value:string[])=>{
+        setLocalActiveKey(value)
+        onActiveKeyChange?.(value)
+    }
+    
 
     useImperativeHandle<JsonFormatEditorRefType, JsonFormatEditorRefType>(ref, () => {
         return {
             expandAll: () => {
-                setActiveKey(['1'])
-                Object.keys(collapseRefs.current).map((key: any) => {
-                    setTimeout(() => collapseRefs.current?.[key as any]?.expandAll())
-                })
+                handleActiveKeyChange(uniq([...getCollapseKeys(collapseKey,value),collapseKey]) as any)
+                
 
             },
             collapseAll: () => {
-                setActiveKey([])
-                Object.keys(collapseRefs.current).map((key: any) => {
-                    setTimeout(() => collapseRefs.current?.[key as any]?.collapseAll())
-                })
+                handleActiveKeyChange([])
             }
         }
-    }, [collapseRefs])
+    }, [collapseKey, handleActiveKeyChange, value])
 
     const getOperation = (key: string) => {
         const menu = [{
@@ -215,13 +240,13 @@ function JsonFormatEditor({
 
     const getCollapseTypeLabel = () => {
         if (isArray(value)) {
-            if (activeKey.includes('1')) {
+            if (realActiveKey.includes(collapseKey)) {
                 return '['
             } else {
                 return '[...]'
             }
         } else {
-            if (activeKey.includes('1')) {
+            if (realActiveKey.includes(collapseKey)) {
                 return '{'
             } else {
                 return '{...}'
@@ -240,23 +265,15 @@ function JsonFormatEditor({
             }))
     }
 
-    // @ts-ignore
-    const getKey = (key:string,value:any,getValue=false)=>{
-        const val = value[key as any]
-        if(isArray(value)){
-            if(isArray(val)||isJsonObject(val)){
-                return getKey(Object.keys(val)[0],val,true)
-            }
-            return val
-        }
-        return getValue?val:key
+    const getKey = (key:string,value:any)=>{
+        return `${key}-${getStringifyJson(value)}`
     }
 
 
-    return <Collapse style={{marginBottom: '4px'}} className={styles.collapse} activeKey={activeKey}
+    return <Collapse style={{marginBottom: '4px'}} className={styles.collapse} activeKey={realActiveKey}
                      ghost={!showBorder}
-                     onChange={(e) => setActiveKey(e)}>
-        <CollapsePanel showArrow={showBorder} key={1}
+                     onChange={(e) => handleActiveKeyChange(e as string[])}>
+        <CollapsePanel showArrow={showBorder} key={collapseKey}
                        header={<Row align={"middle"} gutter={10} className={styles.row} wrap={false}>
                            {/*<Col>{isArray(value) ? '[...]' : '{...}'}</Col>*/}
                            <Col>{getCollapseTypeLabel()}</Col>
@@ -289,8 +306,11 @@ function JsonFormatEditor({
                     </Col>
                     <Col>:</Col>
                     <Col>
-                        <JsonFormatEditorWithRef ref={(ref) => (collapseRefs.current[key] = ref)}
+                        <JsonFormatEditorWithRef 
                                                  value={value[key]}
+                                                 collapseKey={`${collapseKey}-${key}`}
+                                                 activeKey={realActiveKey}
+                                                 onActiveKeyChange={handleActiveKeyChange}
                                                  template={getSubTemplate(key)}
                                                  showBorder={showBorder}
                                                  onChange={(val) => {
