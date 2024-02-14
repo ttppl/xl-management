@@ -257,7 +257,7 @@ function JsonFormatEditor({
     /** 获取key备选 */
     const getKeyOptions = (): SelectOptionType[] => {
         return isArray(value) ?
-            Object.keys(value).map(n => ({label: n, value: n})) :
+            Object.keys(value).map(n => ({label: '', value: n})) :
             Object.keys(template?.template || {}).map(n => n.endsWith('?') ? n.slice(0, -1) : n).map(n => ({
                 label: template?.templateDesc?.[n] || template?.templateDesc?.[n + '?'],
                 value: n,
