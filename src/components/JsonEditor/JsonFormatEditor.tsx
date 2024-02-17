@@ -11,6 +11,7 @@ import styles from './index.module.scss'
 import Icon from "../Icon";
 import {cloneDeep, uniq} from "lodash";
 import MentionInput from "../form/MentionInput";
+import TextArea from "antd/es/input/TextArea";
 
 interface JsonFormatEditorPropsType extends BaseFormItemPropsType {
     template?: TemplateType
@@ -58,12 +59,12 @@ const DynamicInput = ({type, value, onChange, showBorder = true}: DynamicInputPr
             onChange?.(localValue)
         }
     }
-    if (type === "string") return <Input status={(value.toString() !== localValue.toString()) ? 'error' : ''}
+    if (type === "string") return <TextArea status={(value.toString() !== localValue.toString()) ? 'error' : ''}
         // size={"small"}
                                          style={{minWidth: '80px'}} className={styles.row}
                                          bordered={showBorder}
         // rows={1}
-        // autoSize
+        autoSize
                                          value={localValue as string}
                                          onBlur={() => handleUpdateValue()}
                                          onPressEnter={() => handleUpdateValue()}
