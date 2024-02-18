@@ -31,30 +31,19 @@ type CheckedNodesPositionsType = {
     pos: string;
 }
 
-const getCommandItem = (data:CommandType[],position:number[])=>{
-    let tempData:CommandType|null = null
-    for (const index of position) {
-        if(data[index]){
-            tempData = data[index]
-            data = data[index].children||[]
-        }else {
-            return null
-        }
-    }
-    return tempData
-}
-
+/** 获取命令执行路径 */
 const getBasePath = (data: CommandType[], position: number[]): string => {
-    let paths:string[] = []
+    let paths: string[] = []
     for (const index of position) {
-        if(data[index]){
+        if (data[index]) {
             paths.push(data[index].basePath)
-            data = data[index].children||[]
-        }else {
+            data = data[index].children || []
+        } else {
             return ''
         }
     }
-    return paths.filter(n=>n).slice(-1)[0]||''
+    return paths.filter(n => n).slice(-1)[0] || ''
+
 }
 
 function Deploy() {
@@ -124,10 +113,27 @@ function Deploy() {
         setCheckedNode(e.checkedNodesPositions as any)
     }
 
+    /** 命令内容 */
     const commandText = useMemo(() => {
         return checkedNode.map(n => {
-            return [getBasePath(commands as any, n.pos.split('-').slice(1).map(n=>parseFloat(n))), n.node.command].filter(n => n).join(' && ')
+            const path = getBasePath(commands as any, n.pos.split('-').slice(1).map(n => parseFloat(n)))
+            if (path) {
+                return [`mkdir -p ${path} && cd ${path}`, n.node.command].join(' && ')
+            }
+            return n.node.command
+
         }).filter(n => n).join(' && ')
+    }, [checkedNode])
+
+    /** 命令详情 */
+    const commandDetail = useMemo(() => {
+        return checkedNode.map(n => {
+            const path = getBasePath(commands as any, n.pos.split('-').slice(1).map(n => parseFloat(n)))
+            const command = [path, n.node.command].filter(n => n).join(' : ')
+            if(command){
+                return <div>{command}<span style={{fontSize:'12px',color:'grey',marginLeft:"10px"}}>{n.node.name}</span></div>
+            }
+        })
     }, [checkedNode])
 
     const handleRunCommand = () => {
@@ -155,8 +161,8 @@ function Deploy() {
                 <Col><Button type={"primary"} onClick={handleRunCommand}>执行命令</Button></Col>
             </Row>
 
-            <Popover content={<div style={{whiteSpace: 'pre-wrap', padding: '10px'}}>
-                {commandText}
+            <Popover content={<div style={{whiteSpace: 'pre-wrap', padding: '10px', maxWidth: '70vw'}}>
+                {commandDetail}
             </div>} title="命令预览" trigger={['click']}>
                 <Typography.Text ellipsis={true} style={{padding: '10px'}}>
                     命令预览：{commandText}
