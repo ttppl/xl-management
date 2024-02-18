@@ -1,8 +1,8 @@
 import {Button, Col, Layout, Popover, Row, Tree, TreeProps, Typography} from "antd";
 import type {DataNode} from 'antd/es/tree';
 import {useEffect, useMemo, useRef, useState} from "react";
-import {getParaValueObj} from "../../request/parameterRequest";
 import Terminal, {TerminalPanelImplRef} from "../../components/Terminal";
+import {baseCommandRequest, CommandType} from "../../request/commandRequest";
 
 const {Sider, Content} = Layout;
 
@@ -13,32 +13,101 @@ interface CommandsItemType {
     children: CommandsItemType[]
 }
 
-function Deploy() {
-    const [commands, setCommands] = useState<CommandsItemType[]>([])
+const formatCommandsToTreeData = (data: CommandType[]) => {
+    return data.map(cmd => {
+        return {
+            ...cmd,
+            title: cmd.name,
+            key: cmd.id,
+            disabled: cmd.disabled === 'Y',
+            disableCheckbox: !cmd.command
+        } as DataNode
+    })
+}
 
-    const formatCommands = useMemo<DataNode[]>(() => {
-        const getFormatCommands = (cmds: CommandsItemType[], upIndex?: number) => {
-            return cmds.map(({children, ...cmd}, index) => {
-                const res: DataNode = {
-                    title: cmd.label,
-                    key: [upIndex, index].filter(n => n || n === 0).join('-'),
-                    ...cmd
-                }
-                if ((children?.length || 0) > 0) {
-                    res.children = getFormatCommands(children, index)
-                }
-                return res
-            })
+
+type CheckedNodesPositionsType = {
+    node: CommandType & DataNode;
+    pos: string;
+}
+
+const getCommandItem = (data:CommandType[],position:number[])=>{
+    let tempData:CommandType|null = null
+    for (const index of position) {
+        if(data[index]){
+            tempData = data[index]
+            data = data[index].children||[]
+        }else {
+            return null
         }
-        return getFormatCommands(commands)
-    }, [commands])
+    }
+    return tempData
+}
+
+const getBasePath = (data: CommandType[], position: number[]): string => {
+    let paths:string[] = []
+    for (const index of position) {
+        if(data[index]){
+            paths.push(data[index].basePath)
+            data = data[index].children||[]
+        }else {
+            return ''
+        }
+    }
+    return paths.filter(n=>n).slice(-1)[0]||''
+}
+
+function Deploy() {
+    const [commands, setCommands] = useState<DataNode[]>([])
+
     useEffect(() => {
-        getParaValueObj<any>('management_command_list').then(res => {
-            if (res) {
-                setCommands(res)
+        baseCommandRequest.getList({parentId: 0, pageSize: 1000, orderBy: 'sortOrder,id'}).then(res => {
+            if (res.success) {
+                setCommands(formatCommandsToTreeData(res.data))
             }
         })
     }, [])
+
+    const updateTreeData = (list: DataNode[], key: React.Key, children: DataNode[]): DataNode[] =>
+        list.map(node => {
+            if (node.key === key) {
+                if (children.length < 1) {
+                    return {
+                        ...node,
+                        isLeaf: true,
+                    };
+                }
+                return {
+                    ...node,
+                    children,
+                };
+            }
+            if (node.children) {
+                return {
+                    ...node,
+                    children: updateTreeData(node.children, key, children),
+                };
+            }
+            return node;
+        });
+
+    const handleLoadData = async ({key, children}: any) => {
+        if (children) {
+            return;
+        }
+        return baseCommandRequest.getList({parentId: key, pageSize: 1000, orderBy: 'sortOrder,id'}).then(res => {
+            if (res.success) {
+                setCommands(origin =>
+                    updateTreeData(origin, key, formatCommandsToTreeData(res.data)),
+                );
+            } else {
+                setCommands(origin =>
+                    updateTreeData(origin, key, []),
+                );
+            }
+        })
+    }
+
 
     const terminal = useRef<TerminalPanelImplRef>()
 
@@ -49,14 +118,20 @@ function Deploy() {
         return false
     }
 
-    const [checkedNode, setCheckedNode] = useState<(CommandsItemType & DataNode)[]>([])
+    const [checkedNode, setCheckedNode] = useState<CheckedNodesPositionsType[]>([])
 
     const handleCheck: TreeProps['onCheck'] = (keys, e) => {
-        setCheckedNode(e.checkedNodes as any)
+        setCheckedNode(e.checkedNodesPositions as any)
     }
 
+    const commandText = useMemo(() => {
+        return checkedNode.map(n => {
+            return [getBasePath(commands as any, n.pos.split('-').slice(1).map(n=>parseFloat(n))), n.node.command].filter(n => n).join(' && ')
+        }).filter(n => n).join(' && ')
+    }, [checkedNode])
+
     const handleRunCommand = () => {
-        runCmd(checkedNode.map(n => n.value).join(' && '))
+        runCmd(commandText)
     }
 
 
@@ -65,11 +140,12 @@ function Deploy() {
             <Tree.DirectoryTree
                 showIcon={false}
                 selectable={false}
-                checkedKeys={checkedNode.map(n => n.key)}
+                checkedKeys={checkedNode.map(n => n.node.key)}
                 checkable
                 multiple
                 defaultExpandAll
-                treeData={formatCommands}
+                loadData={handleLoadData}
+                treeData={commands}
                 onCheck={handleCheck}
             />
         </Sider>
@@ -80,10 +156,10 @@ function Deploy() {
             </Row>
 
             <Popover content={<div style={{whiteSpace: 'pre-wrap', padding: '10px'}}>
-                {checkedNode.map(n => `${n.title} : ${n.value}`).join('\n')}
+                {commandText}
             </div>} title="命令预览" trigger={['click']}>
-                <Typography.Text ellipsis={true} style={{ padding: '10px'}}>
-                    命令预览：{checkedNode.map(n => n.value).join(' &&')}
+                <Typography.Text ellipsis={true} style={{padding: '10px'}}>
+                    命令预览：{commandText}
                 </Typography.Text>
             </Popover>
             <div style={{padding: '0 10px 10px 10px'}}>

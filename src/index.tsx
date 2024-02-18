@@ -5,9 +5,6 @@ import reportWebVitals from './reportWebVitals';
 import {HashRouter, Route, Routes} from "react-router-dom";
 import App from "./App";
 import {Alert, Row, Spin} from "antd";
-import SvgIconList from "./pages/svgIconList";
-import ApiTest from "./pages/apiTest";
-import ApiList from "./pages/apiList";
 // import 'antd/dist/antd.css'
 
 const Home = lazy(()=>import('./pages/Home'))
@@ -20,7 +17,11 @@ const BlogEdit = lazy(()=>import('./pages/blog/BlogEdit'))
 const BlogList = lazy(()=>import('./pages/blog/BlogList'))
 const CodeRunList = lazy(()=>import('./pages/CodeRunList'))
 const WebEditorUtilList = lazy(()=>import('./pages/WebEditorUtilList'))
+const SvgIconList = lazy(()=>import('./pages/svgIconList'))
+const ApiList = lazy(()=>import('./pages/apiList'))
+const ApiTest = lazy(()=>import('./pages/apiTest'))
 const FileList = lazy(()=>import('./pages/FileList'))
+const CommandList = lazy(()=>import('./pages/CommandList'))
 const Deploy = lazy(()=>import('./pages/deploy/index'))
 
 /** 路由加载界面 */
@@ -49,6 +50,7 @@ ReactDOM.render(
                         <Route path="/api/list" element={<Suspense fallback={<RouterLoading/>}><ApiList/></Suspense>}/>
                         <Route path="/api/test" element={<Suspense fallback={<RouterLoading/>}><ApiTest/></Suspense>}/>
                         <Route path="/api/test/:id" element={<Suspense fallback={<RouterLoading/>}><ApiTest/></Suspense>}/>
+                        <Route path="/command/list" element={<Suspense fallback={<RouterLoading/>}><CommandList/></Suspense>}/>
                         <Route path="/deploy" element={<Suspense fallback={<RouterLoading/>}><Deploy/></Suspense>}/>
                         <Route
                             path="*"

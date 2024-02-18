@@ -56,8 +56,8 @@ export type BaseModifyParamType<T,P extends keyof T> = Partial<T> & Pick<T, P>
 /** 查询列表的基本参数类型 */
 export type BaseGetListParamType<T> = {
     key?: string
-    page: number
-    pageSize: number
+    page?: number
+    pageSize?: number
     orderBy?: string
 }&Partial<Record<keyof T, any>>
 
@@ -69,7 +69,7 @@ export type ColumnAuthority = 'PUBLIC' | 'PRIVATE'| 'AUTH' | undefined
 
 /** 基本请求类型 */
 export interface BaseRequestType<RecordType,key extends keyof T> {
-    getList: (params: BaseGetListParamType<T>) => Promise<BaseResultType<RecordType[]>>
+    getList: (params: BaseGetListParamType<RecordType>) => Promise<BaseResultType<RecordType[]>>
     add: (params: Partial<RecordType>) => Promise<BaseResultType<BaseAddResultDataType<RecordType>>>
     modify: (params: BaseModifyParamType<RecordType, key>) => Promise<BaseResultType<BaseModifyResultDataType<RecordType>>>
     deletes: (id: string|number) => Promise<BaseResultType<BaseDeleteResultDataType>>

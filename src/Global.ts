@@ -11,8 +11,8 @@ class Global {
         if (this.isIpRequest) {
             return 'http://47.108.50.176:5000'
         }
-        // return 'http://localhost:5000'
-        return process.env.REACT_APP_BASE_REQUEST_URL || ''
+        return 'http://localhost:5000'
+        // return process.env.REACT_APP_BASE_REQUEST_URL || ''
     }
     /** 文件请求地址 */
     get baseFileUrl(){

@@ -87,7 +87,7 @@ const defaultMenu: MenuType = {
                     "path": "/blog/edit/:id",
                 },
                 {
-                    "label": "博客列表",
+                    "label": "博客管理",
                     "key": "blogList",
                     "icon": "blog",
                     "path": "/blog/list",
@@ -100,7 +100,7 @@ const defaultMenu: MenuType = {
             "icon": "file",
             children: [
                 {
-                    "label": "网页列表",
+                    "label": "网页管理",
                     "key": "codeRunList",
                     "icon": "file",
                     "path": "/codeRun/list"
@@ -123,7 +123,7 @@ const defaultMenu: MenuType = {
             "icon": "file",
             children: [
                 {
-                    "label": "api列表",
+                    "label": "api管理",
                     "key": "apiList",
                     "icon": "file",
                     "path": "/api/list"
@@ -149,36 +149,42 @@ const defaultMenu: MenuType = {
             "icon": "file",
             children: [
                 {
-                    "label": "json模板列表",
+                    "label": "json模板管理",
                     "key": "templateList",
                     "icon": "file",
                     "path": "/dynamicList/template_page_config"
                 },
                 {
-                    "label": "备选数据列表",
+                    "label": "备选数据管理",
                     "key": "selectOptionList",
                     "icon": "file",
                     "path": "/dynamicList/selectOption_list_page_config"
                 },
                 {
-                    "label": "文件列表",
+                    "label": "文件管理",
                     "key": "fileList",
                     "icon": "file",
                     "path": "/file/list"
                 },
                 {
-                    "label": "svg图标列表",
+                    "label": "svg图标管理",
                     "key": "svgIconList",
                     "icon": "file",
                     "path": "/svgIcon/list"
                 },
                 {
-                    "label": "账户列表",
+                    "label": "命令管理",
+                    "key": "commandList",
+                    "icon": "file",
+                    "path": "/command/list"
+                },
+                {
+                    "label": "账户管理",
                     "key": "accountList",
                     "icon": "file",
                     "path": "/dynamicList/account_list_page_config"
                 }, {
-                    "label": "用户列表",
+                    "label": "用户管理",
                     "key": "userList",
                     "icon": "file",
                     "path": "/dynamicList/user_list_page_config"
