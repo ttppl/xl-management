@@ -34,14 +34,16 @@
   },
   "scripts": {
     "start": "set PORT=4000,GENERATE_SOURCEMAP=true&&react-app-rewired start",
-    "build": "rimraf buildProd &&react-app-rewired build&& ncp build buildProd",
-    "build:test": "rimraf buildTest &&dotenv -e .env.test react-app-rewired build&& ncp build buildTest",
+    "build": "react-app-rewired dist",
+    "build:test": "dotenv -e .env.test react-app-rewired dist-test",
+    "build-prosuction": "rimraf buildProd &&react-app-rewired build&& ncp build buildProd",
+    "build-test": "rimraf buildTest &&dotenv -e .env.test react-app-rewired build&& ncp build buildTest",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "deploy": "rimraf node_modules/.cache/gh-pages && gh-pages -d buildProd",
     "deploy:test": "rimraf node_modules/.cache/gh-pages && gh-pages -d buildTest -b gh-pages-test",
-    "publish": "npm run build && npm run deploy",
-    "publish:test": "npm run build:test && npm run deploy:test"
+    "publish": "npm run build-production && npm run deploy",
+    "publish:test": "npm run build-test && npm run deploy:test"
   },
   "eslintConfig": {
     "extends": [
