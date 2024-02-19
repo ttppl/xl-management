@@ -34,8 +34,8 @@
   },
   "scripts": {
     "start": "set PORT=4000,GENERATE_SOURCEMAP=true&&react-app-rewired start",
-    "build": "rm -fr buildProd &&react-app-rewired build&& ncp build buildProd",
-    "build-test":"rm -fr buildTest &&dotenv -e .env.test react-app-rewired build&& ncp build buildTest",
+    "build": "rimraf ../../webApps/management &&react-app-rewired build&& ncp build ../../webApps/management",
+    "build-test":"rimraf ../../testWebApps/management &&dotenv -e .env.test react-app-rewired build&& ncp build ../../testWebApps/management",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "build-local-production": "rimraf buildProd &&dotenv -e .env.test react-app-rewired build&& ncp build buildProd",
