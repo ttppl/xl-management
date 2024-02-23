@@ -50,7 +50,7 @@ function CommandList({parentId=0,operations, header, ...props}: Partial<Editable
             onAddRecord={onAddRecord}
             onModifyRecord={onModifyRecord}
             onDeleteRecord={onDeleteRecord}
-            defaultAddRecord={{}}
+            defaultAddRecord={{sortOrder:1}}
             operations={getOperations}
             {...config}
             {...props}
