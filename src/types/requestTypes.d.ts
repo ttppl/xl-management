@@ -54,12 +54,12 @@ export interface BaseDeleteResultDataType{
 export type BaseModifyParamType<T,P extends keyof T> = Partial<T> & Pick<T, P>
 
 /** 查询列表的基本参数类型 */
-export type BaseGetListParamType<T> = {
+export type BaseGetListParamType<T=never> = Partial<Record<Extract<keyof T, string>, any>> & {
     key?: string
     page?: number
     pageSize?: number
     orderBy?: string
-}&Partial<Record<keyof T, any>>
+}
 
 /** 数据库布尔数据类型 */
 export type ColumnBoolean = 'Y'|'N'|undefined
@@ -68,11 +68,13 @@ export type ColumnBoolean = 'Y'|'N'|undefined
 export type ColumnAuthority = 'PUBLIC' | 'PRIVATE'| 'AUTH' | undefined
 
 /** 基本请求类型 */
-export interface BaseRequestType<RecordType,key extends keyof T> {
+export interface BaseRequestType<RecordType,key extends keyof RecordType> {
     getList: (params: BaseGetListParamType<RecordType>) => Promise<BaseResultType<RecordType[]>>
+    getAllList: (params: BaseGetListParamType<RecordType>) => Promise<BaseResultType<RecordType[]>>
     add: (params: Partial<RecordType>) => Promise<BaseResultType<BaseAddResultDataType<RecordType>>>
     modify: (params: BaseModifyParamType<RecordType, key>) => Promise<BaseResultType<BaseModifyResultDataType<RecordType>>>
     deletes: (id: string|number) => Promise<BaseResultType<BaseDeleteResultDataType>>
-    getById:(params: string|number) => Promise<BaseResultType<RecordType>>
+    getById:(params: string|number,queryParams?:Record<string, any>) => Promise<BaseResultType<RecordType>>
     getByUniqueKey:(params: string|number) => Promise<BaseResultType<RecordType>>
+    getColumnOptions:(columnName:keyof RecordType & string)=>Promise<BaseResultType<string[]>>
 }

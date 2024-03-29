@@ -4,7 +4,6 @@ import {useCallback, useEffect, useState} from "react";
 import {EditableTablePropsType} from "./index";
 import {TableProps} from "antd/lib/table/Table";
 import {isArray, isFunction, isString} from "../../utils/check";
-import {getParaValueObj} from "../../request/parameterRequest";
 import {getStringifyJson, replaceArrayItem} from "../../utils/common";
 import {showFailMessage} from "../../utils/message";
 import {getFilterOptions, getFilterText, getOptionLabel} from "./utils";

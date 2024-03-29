@@ -4,12 +4,14 @@ import EventBus from "../utils/EventBus";
 import Global from "../Global";
 import {getLocalStorage, LocalStorageKey} from "../utils/storage";
 import {
-    BaseAddResultDataType, BaseDeleteResultDataType, BaseGetListParamType,
+    BaseAddResultDataType,
+    BaseDeleteResultDataType,
+    BaseGetListParamType,
     BaseModifyParamType,
-    BaseModifyResultDataType, BaseRequestType,
+    BaseModifyResultDataType,
+    BaseRequestType,
     BaseResultType
 } from "../types/requestTypes";
-import {capitalize} from "lodash";
 
 const config = axios.create({
     baseURL: Global.baseUrl,
@@ -67,7 +69,7 @@ config.interceptors.response.use(
  * @param {Object} params [请求时携带的参数]
  * @param {Object} options [扩展选项]
  */
-export function get<T,Result=undefined>(url: string, params?: any, options?: { cache?: 'none' | boolean, timeout?: number,responseType?:ResponseType,withCredentials?:boolean }): Promise<Result extends undefined?BaseResultType<T>:Result> {
+export function get<T>(url: string, params?: any, options?: { cache?: 'none' | boolean, timeout?: number,responseType?:ResponseType,withCredentials?:boolean }): Promise<T> {
     return new Promise((resolve, reject) => {
         config.get(url, {
             params: params,
@@ -85,7 +87,7 @@ export function get<T,Result=undefined>(url: string, params?: any, options?: { c
  * @param {String} url [请求的url地址]
  * @param {Object} params [请求时携带的参数]
  */
-export function post<T>(url: string, params?: any): Promise<BaseResultType<T>> {
+export function post<T>(url: string, params?: any): Promise<T> {
     return new Promise((resolve, reject) => {
         config.post(url, params)
             .then(res => {
@@ -105,36 +107,56 @@ export interface GenerateBaseRequestParamsType<T>{
 }
 
 /** 生成基本请求方法 */
-export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=any>({name, key = 'id',uniqueKey,defaultOrderByClause}:GenerateBaseRequestParamsType<T>):BaseRequestType<T,key>=> {
+export const generateBaseRequest = <T = Record<string, any>, key extends keyof T = any>({
+                                                                                            name,
+                                                                                            key = 'id',
+                                                                                            uniqueKey,
+                                                                                            defaultOrderByClause
+                                                                                        }: GenerateBaseRequestParamsType<T>): BaseRequestType<T, key> => {
     /** 添加 */
     function add(params: Partial<T>) {
-        return post<BaseAddResultDataType<T>>(`/${name}/add${capitalize(name)}`, params)
-    }
-    /** 修改 */
-    function modify(params: BaseModifyParamType<T,key>) {
-        return post<BaseModifyResultDataType<T>>(`/${name}/modify${capitalize(name)}`, params)
-    }
-    /** 删除 */
-    function deletes(id: string|number) {
-        return get<BaseDeleteResultDataType>(`/${name}/delete${capitalize(name)}/${key}/${id}`)
-    }
-    /** 根据id获取数据 */
-    function getById(id: string|number) {
-        return get<T>(`/${name}/get${capitalize(name)}/${key}/${id}`)
-    }
-    /** 获取数据列表 */
-    function getList(options: BaseGetListParamType<T>=({} as any)) {
-        if(!options?.orderBy){
-           options.orderBy = defaultOrderByClause
-        }
-        return get<T[]>(`/${name}/get${capitalize(name)}List`, options)
+        return post<BaseResultType<BaseAddResultDataType<T>>>(`/base/${name}/add`, params)
     }
 
-    function getByUniqueKey(ukey: string|number) {
-        if(!uniqueKey){
+    /** 修改 */
+    function modify(params: BaseModifyParamType<T, key>) {
+        return post<BaseResultType<BaseModifyResultDataType<T>>>(`/base/${name}/modify`, params)
+    }
+
+    /** 删除 */
+    function deletes(id: string | number) {
+        return get<BaseResultType<BaseDeleteResultDataType>>(`/base/${name}/delete/${id}`)
+    }
+
+    /** 根据id获取数据 */
+    function getById(id: string | number, queryParams?: Record<string, any>) {
+        return get<BaseResultType<T>>(`/base/${name}/${key}/${id}`, queryParams)
+    }
+
+    /** 获取数据列表 */
+    function getList(options: BaseGetListParamType<T> = ({} as any)) {
+        if (!options?.orderBy) {
+            options.orderBy = defaultOrderByClause
+        }
+        return get<BaseResultType<T[]>>(`/base/${name}/list`, options)
+    }
+
+    function getAllList(options: BaseGetListParamType<T> = ({} as any)) {
+        if (!options?.orderBy) {
+            options.orderBy = defaultOrderByClause
+        }
+        return get<BaseResultType<T[]>>(`/base/${name}/listAll`, options)
+    }
+
+    function getByUniqueKey(ukey: string | number) {
+        if (!uniqueKey) {
             return Promise.reject(`${name}-uniqueKey未定义`)
         }
-        return get<T>(`/${name}/get${capitalize(name)}/${uniqueKey}/${ukey}`)
+        return get<BaseResultType<T>>(`/base/${name}/${uniqueKey}/${ukey}`)
+    }
+
+    function getColumnOptions(columnName: keyof T & string) {
+        return get<BaseResultType<string[]>>(`/base/${name}/options/${columnName}`)
     }
 
     return {
@@ -143,7 +165,9 @@ export const generateBaseRequest = <T=Record<string, any>,key extends keyof T=an
         deletes,
         getById,
         getList,
-        getByUniqueKey
+        getAllList,
+        getByUniqueKey,
+        getColumnOptions
     }
 }
 

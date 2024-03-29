@@ -3,6 +3,7 @@ import {
     get,
     post
 } from "./config";
+import {BaseResultType} from "../types/requestTypes";
 
 export interface UserType {
     userId:number,
@@ -18,15 +19,15 @@ export interface UserType {
 }
 
 export function login(userName:string|number,password:string) {
-    return post<UserType>(`/user/login`,{userName,password})
+    return post<BaseResultType<UserType>>(`/user/login`,{userName,password})
 }
 
 export function getUserInfo() {
-    return get<UserType>(`/user/getUserInfo`,null,{cache:'none'})
+    return get<BaseResultType<UserType>>(`/user/getUserInfo`,null,{cache:'none'})
 }
 
 export function logout() {
-    return post<null>(`/user/logout`)
+    return post<BaseResultType<null>>(`/user/logout`)
 }
 
 export const baseUserRequest = generateBaseRequest<UserType>({name:'user', key:'id'})

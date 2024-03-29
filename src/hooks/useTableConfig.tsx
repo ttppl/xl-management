@@ -4,9 +4,8 @@ import {isNull} from "../utils/check";
 import {Row, Spin} from "antd";
 import {basePageConfigRequest} from "../request/pageConfigRequest";
 import {getParsedJson} from "../utils/common";
-import {EditableTableColumnType, EditableTablePropsType} from "../components/EditableTable";
+import {EditableTablePropsType} from "../components/EditableTable";
 import {GenerateBaseRequestParamsType} from "../request/config";
-import {showFailMessage} from "../utils/message";
 
 interface UseTableConfigPropsType{
     configParaKey:string
@@ -23,7 +22,7 @@ function useTableConfig<RecordType>({configParaKey}:UseTableConfigPropsType){
         //         setConfig(res)
         //     }
         // })
-        basePageConfigRequest.getByUniqueKey(configParaKey).then(async(res)=>{
+        basePageConfigRequest.getByUniqueKey?.(configParaKey).then(async(res)=>{
             if(res.success){
                 setConfig({
                     ...await getParsedJson(res.data.tableConfig).catch(()=>({})) as any,

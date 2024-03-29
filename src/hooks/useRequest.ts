@@ -1,22 +1,22 @@
 import {useEffect, useState} from "react";
 import {Nullable} from "../types/commonTypes";
-import {BaseGetListParamType, BaseRequestType, BaseResultType} from "../types/requestTypes";
+import {BaseResultType} from "../types/requestTypes";
 import {showFailMessage} from "../utils/message";
 import {getStringifyJson} from "../utils/common";
 
-interface UseRequestPropsType<paramType, DataType> {
+interface UseRequestPropsType<paramType> {
     defaultParams?: paramType
     message?: string
     manual?: boolean
 }
 
-function useRequest<paramType extends [any], DataType = any>(
+function useRequest<paramType extends any[], DataType = never>(
     request: (...params: paramType) => Promise<BaseResultType<DataType>>,
     {
         message,
         defaultParams,
         manual
-    }: UseRequestPropsType<paramType, DataType>={}) {
+    }: UseRequestPropsType<paramType>={}) {
 
     const [data, setData] = useState<Nullable<DataType>>(null)
     const [loading, setLoading] = useState(false)

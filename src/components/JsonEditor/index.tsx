@@ -3,10 +3,10 @@ import {
     BaseJsonDataType,
     JsonArrayType,
     JsonObjectType,
-    Nullable, SelectOptionType
+    Nullable
 } from "../../types/commonTypes";
 import {isArray, isJsonObject, isNotNull, isNull, isString} from "../../utils/check";
-import {Button, Col, Drawer, Modal, Row, Select, Space, Tabs} from "antd";
+import {Button, Col, Drawer, Modal, Row, Space, Tabs} from "antd";
 import styles from './index.module.scss'
 import TextArea from "antd/es/input/TextArea";
 import {getParsedJson, getParsedJsonAsync, getStringifyJson} from "../../utils/common";
@@ -31,7 +31,7 @@ function JsonEditor({value, onChange, textEditor = true, template:templateOrigin
         if(!templateName){
             setTemplate(undefined)
         }else {
-            baseTemplateRequest.getByUniqueKey(templateName).then(res => {
+            baseTemplateRequest.getByUniqueKey?.(templateName).then(res => {
                 if (res.success) {
                     setTemplate({
                         template: getParsedJsonAsync(res.data.template),

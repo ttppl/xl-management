@@ -43,7 +43,7 @@ function ColumnBooleanSelector({
 
     const loadParaOption = () => {
         if (optionPara) {
-            baseSelectOptionRequest.getByUniqueKey(optionPara).then(res => {
+            baseSelectOptionRequest.getByUniqueKey?.(optionPara).then(res => {
                 if (res.success) {
                     setParaOption(res.data)
                 }
