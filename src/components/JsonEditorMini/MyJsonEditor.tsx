@@ -26,6 +26,10 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
         return null
     }
 
+    if(jsonSchema?.$ref){
+        Object.assign(jsonSchema,get(mainSchema,jsonSchema.$ref.split('/').slice(1)))
+    }
+
     const handleChange = (v:any)=>{
         onChange?.({...value,value:v})
     }
@@ -119,9 +123,9 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
                     {value.items?.map((item,index)=>{
 
                         /** 子项json模板 */
-                        let subSchema = undefined
+                        let subSchema
                         if(value.type==='object'){
-                            subSchema = jsonSchema?.properties?.[item.key as any]
+                            subSchema = jsonSchema?.properties?.[item.key as any]||jsonSchema?.additionalProperties
                         }else {
                             // @ts-ignore
                             subSchema = jsonSchema?.items?.[0]||jsonSchema?.items
