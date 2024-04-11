@@ -12,7 +12,7 @@ const DynamicEditableTableList = lazy(()=>import('./pages/DynamicEditableTableLi
 const PageList = lazy(()=>import('./pages/pageConfig/PageList'))
 const CssPropertyList = lazy(()=>import('./pages/CssPropertyList'))
 const ParameterList = lazy(()=>import('./pages/ParameterList'))
-const PageConfigList = lazy(()=>import('./pages/PageConfigList'))
+const PageConfigList = lazy(()=>import('./pages/managementPageConfig'))
 const BlogEdit = lazy(()=>import('./pages/blog/BlogEdit'))
 const BlogList = lazy(()=>import('./pages/blog/BlogList'))
 const CodeRunList = lazy(()=>import('./pages/CodeRunList'))
@@ -20,6 +20,7 @@ const WebEditorUtilList = lazy(()=>import('./pages/WebEditorUtilList'))
 const SvgIconList = lazy(()=>import('./pages/svgIconList'))
 const ApiList = lazy(()=>import('./pages/apiList'))
 const ApiTest = lazy(()=>import('./pages/apiTest'))
+const TemplateList = lazy(()=>import('./pages/templateList'))
 const FileList = lazy(()=>import('./pages/FileList'))
 const CommandList = lazy(()=>import('./pages/CommandList'))
 const Deploy = lazy(()=>import('./pages/deploy/index'))
@@ -45,6 +46,7 @@ ReactDOM.render(
                         <Route path="/blog/list" element={<Suspense fallback={<RouterLoading/>}><BlogList/></Suspense>}/>
                         <Route path="/codeRun/list" element={<Suspense fallback={<RouterLoading/>}><CodeRunList/></Suspense>}/>
                         <Route path="/codeRun/webEditorUtil/list" element={<Suspense fallback={<RouterLoading/>}><WebEditorUtilList/></Suspense>}/>
+                        <Route path="/template/list" element={<Suspense fallback={<RouterLoading/>}><TemplateList/></Suspense>}/>
                         <Route path="/file/list" element={<Suspense fallback={<RouterLoading/>}><FileList/></Suspense>}/>
                         <Route path="/svgIcon/list" element={<Suspense fallback={<RouterLoading/>}><SvgIconList/></Suspense>}/>
                         <Route path="/api/list" element={<Suspense fallback={<RouterLoading/>}><ApiList/></Suspense>}/>

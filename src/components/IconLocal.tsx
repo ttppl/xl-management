@@ -2,7 +2,7 @@ import '../styles/fonts/iconfont.css'
 import React, {PropsWithChildren, useMemo} from "react";
 import {getClass} from "../utils/domUtils";
 
-Icon.defaultProps = {
+IconLocal.defaultProps = {
     className: 'unknown',
     size:20,
 }
@@ -22,7 +22,7 @@ interface IconProps{
     disabled?:boolean
 }
 
-function Icon(props:PropsWithChildren<IconProps>) {
+function IconLocal(props:PropsWithChildren<IconProps>) {
     const className = useMemo(() => {
         const classNames = props.className.split(' ')
         return getClass(['xl-iconfont', `xl-icon-${classNames[0]}`,...classNames.slice(1,classNames.length)])
@@ -45,4 +45,4 @@ function Icon(props:PropsWithChildren<IconProps>) {
     return <i className={className} onClick={props.disabled?undefined:props.onClick} title={props.title} style={style}>{props.children}</i>
 }
 
-export default Icon
+export default IconLocal

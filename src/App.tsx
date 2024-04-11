@@ -4,7 +4,7 @@ import Sider from "antd/es/layout/Sider";
 import {Content, Footer} from "antd/es/layout/layout";
 import {useNavigate} from "react-router-dom";
 import {getUserInfo, UserType} from "./request/userRequest";
-import Icon from "./components/Icon";
+import IconLocal from "./components/IconLocal";
 import EventBus from "./utils/EventBus";
 import {getParasValue} from "./request/parameterRequest";
 import {loadCssResource} from "./utils/domUtils";
@@ -152,7 +152,7 @@ const defaultMenu: MenuType = {
                     "label": "json模板管理",
                     "key": "templateList",
                     "icon": "file",
-                    "path": "/dynamicList/template_page_config"
+                    "path": "/template/list"
                 },
                 {
                     "label": "备选数据管理",
@@ -248,7 +248,7 @@ function App() {
                     // ...item,
                     key: item.key,
                     label: item.label,
-                    icon: item.icon ? <Icon className={item.icon}/> : null,
+                    icon: item.icon ? <IconLocal className={item.icon}/> : null,
                     children: item.children ? formatMenu(item.children) : null
                 } as MenuItemType
             }).filter(n => n)
@@ -298,7 +298,7 @@ function App() {
             {/*</Space>*/}
             <Row gutter={10} style={{marginTop: '20px'}}>
                 <Col offset={3}>
-                    <Avatar icon={<Icon className={"user"}/>} src={Global.getFileUrl(user.avatar)}/>
+                    <Avatar icon={<IconLocal className={"user"}/>} src={Global.getFileUrl(user.avatar)}/>
                 </Col>
                 <Col>
                     <span style={{color: '#ffffff', fontSize: '18px'}}>{user.userName || '未登录'}</span>
@@ -325,7 +325,7 @@ function App() {
                               items={tabs.map(item => {
                                   return {
                                       label: <div style={{lineHeight:'2'}}>
-                                          <Icon className={'refresh'} title={'刷新'} size={14} onClick={()=>refreshTab(({path: item.path}))} style={{marginRight:'6px'}}/>
+                                          <IconLocal className={'refresh'} title={'刷新'} size={14} onClick={()=>refreshTab(({path: item.path}))} style={{marginRight:'6px'}}/>
                                           {item.name}</div>,
                                       key: item.path
                                   }

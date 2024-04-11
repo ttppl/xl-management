@@ -3,7 +3,7 @@ import {Popover} from "antd";
 import {SketchPicker} from "react-color";
 import React, {MouseEventHandler, useMemo} from "react";
 import {replace} from "lodash";
-import Icon from "../Icon";
+import IconLocal from "../IconLocal";
 
 function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
     const color = useMemo(() => {
@@ -59,8 +59,8 @@ function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
                 borderRadius: '2px',
                 background: value,
                 position:'relative'
-            }}>{color&&<Icon onClick={handelClear} title={'清除'} size={12} className={'close'}
-                      style={{position: "absolute", right: '-8px', top: '-8px'}}/>}</div>
+            }}>{color&&<IconLocal onClick={handelClear} title={'清除'} size={12} className={'close'}
+                                  style={{position: "absolute", right: '-8px', top: '-8px'}}/>}</div>
         </div>
     </Popover>
 }

@@ -21,7 +21,7 @@ module.exports = override(
     addWebpackExternals(
         {
             // 不做打包处理配置，如直接以cdn引入的
-            // 'tinymce': 'window.tinymce',
+            monacoLoader:'window.require'
         }
     ),
 

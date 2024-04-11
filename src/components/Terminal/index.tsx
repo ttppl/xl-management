@@ -9,7 +9,7 @@ import {isNull, isNum} from "../../utils/check";
 import {addListener, removeListenerRS} from "../../utils/EventManager";
 import styles from './index.module.scss'
 import {getClass} from "../../utils/domUtils";
-import Icon from "../Icon";
+import IconLocal from "../IconLocal";
 import {showFailMessage} from "../../utils/message";
 import Global from "../../Global";
 import {Nullable} from "../../types/commonTypes";
@@ -147,10 +147,10 @@ function TerminalPanel(props: Props, ref?: Ref<Nullable<TerminalPanelImplRef>>) 
             <Button onClick={() => runCmd('clear')}>清除</Button>
             <Button onClick={max}>全屏</Button>
         </div>
-        {classes.includes(styles.xlTerminalMax)&&<Icon className={getClass('close',styles.closeIcon)}
-                                                    color='white'
-                                                    size={30}
-                                                    onClick={max}/>}
+        {classes.includes(styles.xlTerminalMax)&&<IconLocal className={getClass('close',styles.closeIcon)}
+                                                            color='white'
+                                                            size={30}
+                                                            onClick={max}/>}
         <div id='xl-terminal' className={getClass(classes,styles.terminal)}>
         </div>
     </>

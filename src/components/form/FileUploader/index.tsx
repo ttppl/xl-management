@@ -3,7 +3,7 @@ import {Modal, Upload} from "antd";
 import * as React from "react";
 import {useMemo, useState} from "react";
 import {UploadFile, UploadProps} from "antd/lib/upload/interface";
-import Icon from "../../Icon";
+import IconLocal from "../../IconLocal";
 import FileListSelector from "./FileListSelector";
 import {
     getFileStringByUploaderFileItem,
@@ -47,7 +47,7 @@ function FileUploader ({value,onChange,data,maxCount=1,children,type,...rest}:Ba
                 e.stopPropagation()
                 setModalVisible(true)
             }}>
-                {children || <Icon title={'添加图片'} className={"add"}/>}
+                {children || <IconLocal title={'添加图片'} className={"add"}/>}
             </div>}
         </Upload>
         <Modal open={modalVisible}

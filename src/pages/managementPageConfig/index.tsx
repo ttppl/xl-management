@@ -1,7 +1,7 @@
 import {ReactNode, useState} from "react";
-import EditableTable, {EditableTableColumnType} from "../components/EditableTable";
-import {basePageConfigRequest, PageConfigType} from "../request/pageConfigRequest";
-import useTableRequest from "../components/EditableTable/useTableRequest";
+import EditableTable, {EditableTableColumnType} from "../../components/EditableTable";
+import {basePageConfigRequest, PageConfigType} from "../../request/pageConfigRequest";
+import useTableRequest from "../../components/EditableTable/useTableRequest";
 
 function PageConfigList() {
 
@@ -148,6 +148,11 @@ function PageConfigList() {
                 "requestConfig"
             ]
         ]}
+        // formNodeConfig={{
+        //     columns:<FormItem name={'columns'} label={'列配置'}>
+        //         <ColumnConfig/>
+        //     </FormItem>
+        // }}
         operations={getOperations}
         editModalWidth={'70vw'}
         // operationWidth={280}

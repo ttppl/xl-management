@@ -4,6 +4,7 @@ import {Button, Col, Row} from "antd";
 import LoginCard from "../components/LoginCard";
 import {logout} from "../request/userRequest";
 import {showFailMessage, showSuccessMessage} from "../utils/message";
+import JsonEditorMini from "../components/JsonEditorMini";
 
 function Home() {
     const {user,setUser} = useContext<LayoutProviderType>(LayoutContext)
@@ -31,6 +32,7 @@ function Home() {
             <Col>{user.userName},你好！</Col>
             <Col><Button onClick={handleLogOutUser}>退出登录</Button></Col>
         </Row>
+        <JsonEditorMini template={'test'}/>
     </div>
 }
 

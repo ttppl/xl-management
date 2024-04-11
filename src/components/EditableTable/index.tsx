@@ -23,6 +23,7 @@ import FormItem from "antd/es/form/FormItem";
 import {isMobile} from "../../utils/check";
 import {OptionsType} from "../../types/commonTypes";
 import {FormInstance} from "antd/lib/form/hooks/useForm";
+import styles from './index.module.scss'
 
 /** options配置类型 */
 export interface EditableTableOptionsType {
@@ -233,7 +234,8 @@ function EditableTable<RecordType extends Object = any>({
             {header ? header(headerNode) : headerNode}
         </Row>
         <Table {...props} id={props.id}
-               scroll={{x: '100%'}}
+               className={styles.table}
+               scroll={{x: 'max-content'}}
                dataSource={dataSource}
                loading={loading}
                pagination={tableParams.pagination}

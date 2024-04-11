@@ -3,7 +3,7 @@ import {useMemo} from "react";
 import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../../utils/common";
 import {Button, Col, Row, Switch} from "antd";
 import {BaseGetListParamType, ColumnBoolean} from "../../../types/requestTypes";
-import Icon from "../../Icon";
+import IconLocal from "../../IconLocal";
 import MentionInput from "../MentionInput";
 import useRequest from "../../../hooks/useRequest";
 import {baseCssPropertyRequest, CssPropertyType} from "../../../request/cssPropertyRequest";
@@ -117,7 +117,7 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
                             onChange={(e) => handleChange(index, 'disabled', e ? 'Y' : 'N')}/>
                 </Col>
                 <Col>
-                    <Icon className={"delete"} title={'删除'} size={16} onClick={() => handleDelete(index)}/>
+                    <IconLocal className={"delete"} title={'删除'} size={16} onClick={() => handleDelete(index)}/>
                 </Col>
             </Row>
         })}

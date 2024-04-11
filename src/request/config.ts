@@ -41,6 +41,9 @@ config.interceptors.request.use(
 // 响应拦截器
 config.interceptors.response.use(
     response => {
+        if ([401, 402].includes(response?.data?.status)) {
+            EventBus.$emit('changeRouterPath', '/')
+        }
         return Promise.resolve(response)
     },
     // 服务器状态码不是200的情况

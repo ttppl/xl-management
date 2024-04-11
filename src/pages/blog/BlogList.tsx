@@ -8,7 +8,7 @@ import {useNavigate} from "react-router-dom";
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../../utils/check";
-import Icon from "../../components/Icon";
+import IconLocal from "../../components/IconLocal";
 
 const handlePreviewBlog = (id:string|number)=>{
     window.open(`${Global.baseUrl}/preview/blog/${id}`)
@@ -106,7 +106,7 @@ export const BlogSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<n
             {selected &&
                 <div style={{marginBottom: '10px', display: 'flex', alignItems: 'center'}}>
                     <span>当前选中：{selectedNode}</span>
-                    <Icon className={"close"} title={'清除'} size={16} onClick={() => handleChange()}/>
+                    <IconLocal className={"close"} title={'清除'} size={16} onClick={() => handleChange()}/>
                 </div>}
             <BlogList rowSelection={{
                 type: 'radio',

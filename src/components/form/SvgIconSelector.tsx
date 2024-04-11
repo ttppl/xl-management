@@ -12,7 +12,7 @@ import {
     showSvgIconPreviewModal
 } from "../../utils/antdUtil";
 import {Button, Col, Input, Modal, Row, Table, Upload} from "antd";
-import Icon from "../Icon";
+import IconLocal from "../IconLocal";
 import FormItem from "antd/es/form/FormItem";
 import {isMobile} from "../../utils/check";
 import {cloneDeep} from "lodash";
@@ -122,7 +122,7 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
                 e.stopPropagation()
                 setModalVisible(true)
             }}>
-                {children || <Icon title={'添加图标'} className={"add"}/>}
+                {children || <IconLocal title={'添加图标'} className={"add"}/>}
             </div>}
         </Upload>
         <Modal open={modalVisible}

@@ -3,7 +3,7 @@ import {Input, Select} from "antd";
 import {SelectProps} from "rc-select/lib/Select";
 import {isArray} from "../../utils/check";
 import {useEffect, useMemo, useState} from "react";
-import Icon from "../Icon";
+import IconLocal from "../IconLocal";
 import {getParsedJsonAsync, getStringifyJson} from "../../utils/common";
 import {baseSelectOptionRequest, SelectOptionType} from "../../request/selectOptionRequest";
 
@@ -91,8 +91,8 @@ function ColumnBooleanSelector({
                        <>
                            {enableAdd && searchValue && <>
                                <Input disabled={true} size={"small"} bordered={false} value={searchValue}
-                                      suffix={<Icon size={16} title={'新增'} onClick={handleAddItem}
-                                                    className={"add"}/>}/>
+                                      suffix={<IconLocal size={16} title={'新增'} onClick={handleAddItem}
+                                                         className={"add"}/>}/>
                                {/*<Divider style={{ margin: '8px 0' }} />*/}
                            </>}
                            {menu}

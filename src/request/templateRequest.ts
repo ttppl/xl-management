@@ -10,6 +10,7 @@ export interface TemplateType {
     templateDesc:string,
     types:string,
     typesDesc:string,
+    jsonSchema:string
     addTime:Date,
     modifyTimestamp:Date
 }

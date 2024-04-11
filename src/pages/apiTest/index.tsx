@@ -94,9 +94,9 @@ function ApiTest() {
 
     const handleTest = () => {
         form.validateFields().then(formData => {
-            console.log(formData)
-            const url = Object.keys(formData.param).reduce((total, cur) => {
-                total = total.replace(`:${cur}`, formData.param[cur])
+            console.log(formData,apiObj)
+            const url = Object.keys(formData.param||{}).reduce((total, cur) => {
+                total = total.replace(`:${cur}`, formData.param?.[cur])
                 return total
             }, apiObj?.requestPath || '')
             const config = axios.create({
@@ -110,7 +110,8 @@ function ApiTest() {
             setLoading(true)
             config.request({
                 url,
-                params: apiObj?.requestMethod.toLowerCase() === 'get' ? formData.query : formData.body
+                params: formData.query,
+                data:formData.body
             }).then(res => {
                 console.log(res)
                 setOutput(res)

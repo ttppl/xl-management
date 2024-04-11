@@ -1,5 +1,5 @@
 import {Button, Col, Form, Input, Modal, Row, Select, Upload} from "antd";
-import Icon from "../components/Icon";
+import IconLocal from "../components/IconLocal";
 import useRequest from "./useRequest";
 import {baseSelectOptionRequest} from "../request/selectOptionRequest";
 import {getParsedJsonAsync} from "../utils/common";
@@ -70,7 +70,7 @@ function Uploader({onUploaded}: { onUploaded: (files: FileType[]) => void }) {
                     <Upload.Dragger beforeUpload={() => false}
                                     disabled={form.getFieldValue('fullPath') || form.getFieldValue('fileName')}>
                         <Row justify={"center"} align={"middle"} gutter={[0, 5]}>
-                            <Col span={24}><Icon className={"add"}/></Col>
+                            <Col span={24}><IconLocal className={"add"}/></Col>
                             <Col span={24}><p>拖拽/点击上传</p></Col>
                         </Row>
                     </Upload.Dragger>

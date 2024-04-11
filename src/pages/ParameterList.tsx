@@ -1,5 +1,5 @@
 import {ReactNode, useMemo, useRef, useState} from "react";
-import {Button, Drawer, Row, Select, Space} from "antd";
+import {Button, Drawer, Row, Space} from "antd";
 import EditableTable, {
     EditableTableColumnType,
     EditableTablePropsType,
@@ -7,12 +7,10 @@ import EditableTable, {
 } from "../components/EditableTable";
 import {baseParameterRequest, ParameterType} from "../request/parameterRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
-import JsonEditor from "../components/JsonEditor";
-import {BaseJsonDataType, JsonArrayType, JsonObjectType, Nullable} from "../types/commonTypes";
-import {getParsedJson, getStringifyJson} from "../utils/common";
 import {showFailMessage, showSuccessMessage} from "../utils/message";
 import FormItem from "antd/es/form/FormItem";
-import TemplateSelector from "../components/JsonEditor/TemplateSelector";
+import JsonEditorMini, {JsonEditorMiniRefType} from "../components/JsonEditorMini";
+import {TemplateSelector} from "./templateList";
 
 function ParameterList() {
 
@@ -143,22 +141,19 @@ function ParameterList() {
 
     const [modalVisible,setModalVisible] = useState(false)
     const [editingRecord,setEditingRecord] = useState<ParameterType|null>(null)
-    const [editingValue,setEditingValue] = useState<Nullable<JsonObjectType>|JsonArrayType|BaseJsonDataType>(null)
+    const [editingValue,setEditingValue] = useState<string>()
+    const jsonEditorRef = useRef<JsonEditorMiniRefType>(null)
     /** 编辑参数值 */
     const handleEditParaValue =(record:ParameterType)=>{
         setEditingRecord(record)
-        getParsedJson(record.paraValue).then(res=>{
-            setEditingValue(res)
-        }).catch(()=>{
-            setEditingValue(record.paraValue)
-        })
+        setEditingValue(record.paraValue)
         setModalVisible(true)
 
     }
 
     const handleCloseModal = ()=>{
         setEditingRecord(null)
-        setEditingValue(null)
+        setEditingValue(undefined)
         setModalVisible(false)
     }
 
@@ -167,7 +162,7 @@ function ParameterList() {
         setTimeout(()=>{
             baseParameterRequest.modify({
                 paraKey:editingRecord?.paraKey||'',
-                paraValue:getStringifyJson(editingValue),
+                paraValue:jsonEditorRef.current?.getJsonString()||'',
             }).then(res=>{
                 if(res.success){
                     showSuccessMessage('保存成功！')
@@ -222,9 +217,10 @@ function ParameterList() {
                     </Space>
                 </Row>}
         >
-            <JsonEditor value={editingValue}
+            <JsonEditorMini value={editingValue}
                         template={editingRecord?.paraTemplate}
-                        onChange={(value)=>setEditingValue(value)}/>
+                            ref={jsonEditorRef}
+                        />
         </Drawer>
     </>
 }

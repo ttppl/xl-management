@@ -3,12 +3,12 @@ import {DatePicker, Input, InputNumber, Select, Switch} from "antd";
 import {isArray, isFunction, isString} from "../../utils/check";
 import {getParaValueObj} from "../../request/parameterRequest";
 import TextArea from "antd/es/input/TextArea";
-import {FormItemJsonEditor} from "../JsonEditor";
 import FileUploader from "../form/FileUploader";
 import CssPropertyEditor from "../form/CssPropertyEditor/cssPropertyEditor";
 import MultiSelectInput from "../form/MultiSelectInput";
 import colorPicker from "../form/ColorPicker";
 import {SvgIconSelector} from "../form/SvgIconSelector";
+import FormItemJsonEditorMini from "../JsonEditorMini/FormItemJsonEditorMini";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =
@@ -41,7 +41,7 @@ const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> 
     switch: Switch,
     date: DatePicker,
     multiSelectInput: MultiSelectInput,
-    jsonEditor: FormItemJsonEditor,
+    jsonEditor: FormItemJsonEditorMini,
     file: FileUploader,
     icon:SvgIconSelector,
     styleEditor: CssPropertyEditor,
