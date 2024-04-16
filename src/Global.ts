@@ -8,13 +8,14 @@ class Global {
     /** 请求地址 */
     get baseUrl() {
         /** ip地址请求直接访问ip地址 */
-        if (this.isIpRequest) {
-            return 'http://47.108.50.176:5000'
-        }
+        // if (this.isIpRequest) {
+        //     return 'http://47.108.50.176:5000'
+        // }
         if(process.env.NODE_ENV==="development") {
             // return 'http://localhost:5000'
         }
-        return process.env.REACT_APP_BASE_REQUEST_URL || ''
+        return window.location.origin+process.env.REACT_APP_BASE_API_PATH
+        // return process.env.REACT_APP_BASE_REQUEST_URL || ''
     }
     /** 文件请求地址 */
     get baseFileUrl(){
