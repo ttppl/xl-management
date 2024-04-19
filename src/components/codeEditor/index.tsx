@@ -57,10 +57,6 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
                 },
                 // theme: theme,
             })
-            instanceRef.current?.onDidChangeModelContent(() => {
-                // console.log('监听到编辑器数据变化！')
-                onChange?.(instanceRef.current?.getModel()?.getValue() || '')
-            })
             setTimeout(()=>setLoading(false),10)
             // 监听失焦事件
             // instanceRef.current?.onDidBlurEditorText(() => {
@@ -76,6 +72,16 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
             }
         }
     }, [language, readOnly])
+
+    useEffect(()=>{
+        instanceRef.current?.onDidChangeModelContent(() => {
+            // console.log('监听到编辑器数据变化！')
+            onChange?.(instanceRef.current?.getModel()?.getValue() || '')
+        })
+        return ()=>{
+            instanceRef.current?.onDidChangeModelContent(null)
+        }
+    },[onChange])
 
     const latestValue = useRef<string>()
 

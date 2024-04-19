@@ -3,7 +3,7 @@ import {Nullable} from "../types/commonTypes";
 import {isNull} from "../utils/check";
 import {Row, Spin} from "antd";
 import {basePageConfigRequest} from "../request/pageConfigRequest";
-import {getParsedJson} from "../utils/common";
+import {getParsedJson, getParsedJsonAsync} from "../utils/common";
 import {EditableTablePropsType} from "../components/EditableTable";
 import {GenerateBaseRequestParamsType} from "../request/config";
 
@@ -25,11 +25,11 @@ function useTableConfig<RecordType>({configParaKey}:UseTableConfigPropsType){
         basePageConfigRequest.getByUniqueKey?.(configParaKey).then(async(res)=>{
             if(res.success){
                 setConfig({
-                    ...await getParsedJson(res.data.tableConfig).catch(()=>({})) as any,
-                    columns:await getParsedJson(res.data.columns).catch(()=>({})) as any,
-                    formConfig:await getParsedJson(res.data.formConfig).catch(()=>null) as any
+                    ...getParsedJsonAsync(res.data.tableConfig,{}),
+                    columns:getParsedJsonAsync(res.data.columns,[]),
+                    formConfig:getParsedJsonAsync(res.data.formConfig,undefined)
                 })
-                setRequestConfig(await getParsedJson(res.data.requestConfig) as any)
+                setRequestConfig(getParsedJsonAsync(res.data.requestConfig,null))
             }
         })
     }, [configParaKey])

@@ -12,6 +12,7 @@ class Global {
         //     return 'http://47.108.50.176:5000'
         // }
         if(process.env.NODE_ENV==="development") {
+            return 'https://m.lzxll.com/api'
             // return 'http://localhost:5000'
         }
         return window.location.origin+process.env.REACT_APP_BASE_API_PATH

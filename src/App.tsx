@@ -13,6 +13,7 @@ import Global from "./Global";
 import styles from './App.module.scss'
 import {MenuItemType} from "antd/es/menu/hooks/useItems";
 import {findObjectValueByKey} from "./utils/common";
+import Icon from "./components/Icon";
 
 export interface LayoutProviderType {
     setLoading?: Dispatch<SetStateAction<boolean>>
@@ -236,7 +237,7 @@ function App() {
                 console.error('获取菜单信息失败！')
             })
         }
-    }, [user])
+    }, [user.userId])
 
     const menuItems = useMemo<MenuItemType[]>(() => {
         const formatMenu = (menu: MenuItem[]): MenuItemType[] => {
@@ -325,7 +326,7 @@ function App() {
                               items={tabs.map(item => {
                                   return {
                                       label: <div style={{lineHeight:'2'}}>
-                                          <IconLocal className={'refresh'} title={'刷新'} size={14} onClick={()=>refreshTab(({path: item.path}))} style={{marginRight:'6px'}}/>
+                                          <Icon name={'refresh'} title={'刷新'} size={14} onClick={()=>refreshTab(({path: item.path}))} style={{marginRight:'6px'}}/>
                                           {item.name}</div>,
                                       key: item.path
                                   }

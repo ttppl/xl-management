@@ -121,7 +121,7 @@ function EditableTable<RecordType extends Object = any>({
         formNode,
         footerNode,
         setEditingData
-    } = useTableEditableModal<RecordType>(mergeColumns, props, {
+    } = useTableEditableModal<RecordType>(props.columns, props, {
         onAddRecord: props.onAddRecord,
         onModifyRecord: props.onModifyRecord,
         loadData

@@ -203,6 +203,6 @@ export function sortByMatch<T=any>(arr:T[],input:string,key:keyof T) {
 /** 格式化query参数 */
 export function getQueryString(obj: Record<string, any>={}): string {
     return Object.keys(obj)
-        .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(obj[key]))
+        .map(key => obj[key]?(encodeURIComponent(key) + '=' + encodeURIComponent(obj[key])):'')
         .join('&');
 }

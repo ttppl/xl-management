@@ -2,6 +2,10 @@ import {WebEditorUtilType, baseWebEditorUtilRequest} from "../request/webEditorU
 import EditableTable, {EditableTablePropsType} from "../components/EditableTable";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import useTableConfig from "../hooks/useTableConfig";
+import FormItem from "antd/es/form/FormItem";
+import TextArea from "antd/es/input/TextArea";
+import FilesEditor from "../components/form/webUtil/FilesEditor";
+import ResourceEditor from "../components/form/webUtil/resourceEditor";
 
 
 function WebEditorUtilList() {
@@ -28,6 +32,23 @@ function WebEditorUtilList() {
             onDeleteRecord={onDeleteRecord}
             defaultAddRecord={{}}
             operations={getOperations}
+            formNodeConfig={{
+                jsFiles:<FormItem name={'jsFiles'} label={'js文件'}>
+                    <FilesEditor/>
+                </FormItem>,
+                cssFiles:<FormItem name={'cssFiles'} label={'css文件'}>
+                    <FilesEditor/>
+                </FormItem>,
+                htmlFiles:<FormItem name={'htmlFiles'} label={'html文件'}>
+                    <FilesEditor/>
+                </FormItem>,
+                jsCdns:<FormItem name={'jsCdns'} label={'css资源'}>
+                    <ResourceEditor/>
+                </FormItem>,
+                cssCdns:<FormItem name={'cssCdns'} label={'js资源'}>
+                    <ResourceEditor/>
+                </FormItem>,
+            }}
             {...config}
         />
     </>
