@@ -2,7 +2,7 @@ import {BaseFormItemPropsType} from "../../../../types/commonTypes";
 import {Button, Drawer, Input, Space, Switch} from "antd";
 import Icon from "../../../Icon";
 import {useEffect, useState} from "react";
-import {deleteArrayItem, getParsedJsonAsync, getStringifyJson} from "../../../../utils/common";
+import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../../../utils/common";
 
 type ResourceType = {
     name: string,
@@ -39,15 +39,22 @@ function ResourceEditor({value,onChange}:BaseFormItemPropsType){
         setResources(deleteArrayItem(resources,index))
     }
 
+    const handleChange = (index:number,type:keyof ResourceType,value:any)=>{
+        setResources(replaceArrayItem(resources,{
+            ...resources[index],
+            [type]:value
+        },index))
+    }
+
     return <>
         <Button onClick={() => setVisible(true)}>编辑</Button>
         <Drawer open={visible} onClose={() => setVisible(false)} width={'80vw'}>
             {resources.map((resource,index)=>{
                 return <Space key={index} style={{marginBottom:'10px'}}>
-                    <Input value={resource.name}/>
-                    <Input value={resource.url}/>
-                    <Switch checked={resource.module} checkedChildren={'module'} unCheckedChildren={'plain'}/>
-                    <Switch checked={resource.disabled} checkedChildren={'禁用'} unCheckedChildren={'可用'}/>
+                    <Input value={resource.name} onChange={e=>handleChange(index,'name',e.target.value)}/>
+                    <Input value={resource.url} onChange={e=>handleChange(index,'url',e.target.value)}/>
+                    <Switch checked={resource.module} checkedChildren={'module'} unCheckedChildren={'plain'} onChange={e=>handleChange(index,'module',e)}/>
+                    <Switch checked={resource.disabled} checkedChildren={'禁用'} unCheckedChildren={'可用'} onChange={e=>handleChange(index,'disabled',e)}/>
                     <Icon name={'close'} size={20} onClick={()=>handleDelete(index)}/>
                 </Space>
             })}

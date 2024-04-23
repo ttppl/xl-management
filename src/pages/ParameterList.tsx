@@ -135,7 +135,7 @@ function ParameterList() {
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<ParameterType,'paraKey'>({
         ...baseParameterRequest,
         getList:(params)=>{
-            return baseParameterRequest.getList({...params,orderBy:'addTime desc'})
+            return baseParameterRequest.getAllList({...params,orderBy:'addTime desc'})
         }
     })
 

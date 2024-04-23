@@ -4,6 +4,7 @@ import {useRef, useState} from "react";
 import {Button, Drawer, Row, Space} from "antd";
 
 interface FormItemJsonEditorMiniPropsType extends DrawerProps,JsonEditorMiniPropsType{
+    buttonLabel?:string
 }
 
 function FormItemJsonEditorMini(props: FormItemJsonEditorMiniPropsType){
@@ -16,7 +17,7 @@ function FormItemJsonEditorMini(props: FormItemJsonEditorMiniPropsType){
     }
 
     return <div>
-        <Button onClick={() => setDrawerVisible(true)}>点击编辑</Button>
+        <Button onClick={() => setDrawerVisible(true)}>{props.buttonLabel||'点击编辑'}</Button>
         <Drawer {...props} width={props.width||'70vw'} title={'JSON编辑'} open={drawerVisible} onClose={handleCloseDrawer}
                 footer={<Row justify={"end"}>
                     <Space>

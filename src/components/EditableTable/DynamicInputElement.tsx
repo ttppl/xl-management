@@ -1,7 +1,6 @@
 import {LazyExoticComponent, PropsWithChildren, Suspense, useEffect, useMemo, useState} from "react";
 import {DatePicker, Input, InputNumber, Select, Switch} from "antd";
 import {isArray, isFunction, isString} from "../../utils/check";
-import {getParaValueObj} from "../../request/parameterRequest";
 import TextArea from "antd/es/input/TextArea";
 import FileUploader from "../form/FileUploader";
 import CssPropertyEditor from "../form/CssPropertyEditor/cssPropertyEditor";
@@ -9,6 +8,8 @@ import MultiSelectInput from "../form/MultiSelectInput";
 import colorPicker from "../form/ColorPicker";
 import {SvgIconSelector} from "../form/SvgIconSelector";
 import FormItemJsonEditorMini from "../JsonEditorMini/FormItemJsonEditorMini";
+import {baseSelectOptionRequest} from "../../request/selectOptionRequest";
+import {getParsedJsonAsync} from "../../utils/common";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =
@@ -59,8 +60,10 @@ function DynamicInputElement({
     const [options, setOptions] = useState<any[]>([])
     useEffect(() => {
         if (isString(inputProps.options)) {
-            getParaValueObj<any[]>(inputProps.options).then(res => {
-                setOptions(res || [])
+            baseSelectOptionRequest.getByUniqueKey(inputProps.options).then(res => {
+                if(res.success) {
+                    setOptions(getParsedJsonAsync(res.data.options,[]))
+                }
             })
         } else if (isArray(inputProps.options)) {
             setOptions(inputProps.options)

@@ -241,6 +241,7 @@ function EditableTable<RecordType extends Object = any>({
                pagination={tableParams.pagination}
                columns={[...mergeColumns, operationsColumn]}
                expandable={expandable}
+               onRow={(data)=>((data as any).disabled==='Y'?{style:{color:'#fa4545'}}:{})}
                onChange={handleTableChange}>
             {children}
         </Table>
