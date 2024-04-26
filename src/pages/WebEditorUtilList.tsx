@@ -79,10 +79,10 @@ function WebEditorUtilList() {
                 htmlFiles:<FormItem name={'htmlFiles'} label={'html文件'}>
                     <FilesEditor/>
                 </FormItem>,
-                jsCdns:<FormItem name={'jsCdns'} label={'css资源'}>
+                jsCdns:<FormItem name={'jsCdns'} label={'js资源'}>
                     <ResourceEditor/>
                 </FormItem>,
-                cssCdns:<FormItem name={'cssCdns'} label={'js资源'}>
+                cssCdns:<FormItem name={'cssCdns'} label={'css资源'}>
                     <ResourceEditor/>
                 </FormItem>,
                 type:<FormItem name={'type'} label={'类型'}>
