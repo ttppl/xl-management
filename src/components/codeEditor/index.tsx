@@ -22,6 +22,14 @@ export interface CodeEditorProps extends BaseFormItemPropsType {
     language?: 'typescript' | 'html'|'json'
 }
 
+const LanguageMap = {
+    js:'javascript',
+    jsx:'javascript',
+    ts:'typescript',
+    tsx:'typescript',
+    sass:'scss'
+}
+
 export interface CodeEditorRefType{
     getValue:()=>string
     setValue:(v:string)=>void
@@ -48,7 +56,7 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
             instanceRef.current = window.monaco.editor.create(containerRef.current as HTMLDivElement, {
                 value: value,//'async function process(){\n\t\n}',
                 automaticLayout: true,
-                language: language || 'typescript',
+                language: (LanguageMap[language as never] as never) || language || 'typescript',
                 // contextmenu: false,
                 readOnly: readOnly,
                 wordWrap: 'on',
@@ -73,10 +81,16 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
         }
     }, [language, readOnly])
 
+    const modalValue = useRef('')
+
     useEffect(()=>{
         instanceRef.current?.onDidChangeModelContent(() => {
-            // console.log('监听到编辑器数据变化！')
-            onChange?.(instanceRef.current?.getModel()?.getValue() || '')
+            const newValue = instanceRef.current?.getModel()?.getValue() || ''
+            if(newValue!==modalValue.current) {
+                console.log('监听到编辑器数据变化！',instanceRef.current?.getModel()?.getValue())
+                onChange?.(newValue)
+                modalValue.current = newValue
+            }
         })
         return ()=>{
             instanceRef.current?.onDidChangeModelContent(null)
@@ -104,6 +118,14 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
             updateContent(value)
         }
     }, [value, loading])
+
+    // useEffect(() => {
+    //     setTimeout(()=>{
+    //         if(!isNil(value||latestValue.current)) {
+    //             updateContent(value)
+    //         }
+    //     })
+    // }, [language])
 
 
     useImperativeHandle<CodeEditorRefType,CodeEditorRefType>(ref,()=>{

@@ -1,5 +1,5 @@
 import {BaseFormItemPropsType} from "../../../../types/commonTypes";
-import {Button, Card, Drawer, Input, Modal, Row, Space, Tabs} from "antd";
+import {Button, Drawer, Input, Modal, Space, Tabs} from "antd";
 import {useEffect, useState} from "react";
 import {
     deleteArrayItem,
@@ -11,7 +11,6 @@ import {
 import CodeEditor from "../../../codeEditor";
 import Icon from "../../../Icon";
 import {uniqueId} from "lodash";
-import TextArea from "antd/es/input/TextArea";
 
 type UtilFileType = {
     /** 文件名 */
@@ -50,12 +49,13 @@ function FilesEditor({value, onChange}: BaseFormItemPropsType) {
             name
         }, index))
     }
-    const handleChangeCode = (files:UtilFileType[],code: string, index: number) => {
-        console.log(files,code,index)
-        setFiles(replaceArrayItem(files, {
-            ...files[index],
-            code
-        }, index))
+    const handleChangeCode = (code: string, index: number) => {
+        if(files[index].code!==code) {
+            setFiles(replaceArrayItem(files, {
+                ...files[index],
+                code
+            }, index))
+        }
     }
 
     const handleEdit = (targetKey: string, action: 'add' | 'remove') => {
@@ -93,7 +93,7 @@ function FilesEditor({value, onChange}: BaseFormItemPropsType) {
                                                                onClick={() => handleMove(files,index, index + 1)}/>}
                       </Space>,
                       key: file.key||`${file.name}-${index}`,
-                      children: <TextArea autoSize={{minRows:8}} value={file.code} onChange={e => handleChangeCode(files,e.target.value, index)}/> //<CodeEditor value={file.code} onChange={code => handleChangeCode(files,code, index)}/>
+                      children: <CodeEditor language={file.name.split('.')[1] as any} value={file.code} onChange={e => handleChangeCode(e, index)}/> //<CodeEditor value={file.code} onChange={code => handleChangeCode(files,code, index)}/>
                   }))}
                   onEdit={handleEdit as any}
             />
