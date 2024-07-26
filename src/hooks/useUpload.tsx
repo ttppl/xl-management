@@ -53,7 +53,7 @@ function Uploader({onUploaded}: { onUploaded: (files: FileType[]) => void }) {
 
 
     return <Form form={form}
-                 initialValues={{type: 'file', authority: 'PUBLIC', position: 'local',useCache:'N'}}>
+                 initialValues={{type: 'file', authority: 'PUBLIC', position: 'LOCAL',useCache:'N'}}>
         <FormItem
             shouldUpdate={(prevValues, curValues) => (prevValues.fullPath !== curValues.fullPath) || (prevValues.fileName !== curValues.fileName)}>
             {(form) => {
