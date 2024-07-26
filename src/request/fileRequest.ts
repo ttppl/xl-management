@@ -1,9 +1,10 @@
 import {generateBaseRequest} from "./config";
-import {BaseResultType, ColumnBoolean} from "../types/requestTypes";
+import {BaseResultType, ColumnAuthority, ColumnBoolean} from "../types/requestTypes";
 import Global from "../Global";
 import axios from "axios";
 import {getLocalStorage, LocalStorageKey} from "../utils/storage";
 import {isArray} from "../utils/check";
+import {isNil} from "lodash";
 
 /** 文件类型 */
 export interface FileType {
@@ -36,9 +37,10 @@ const axiosInstance = axios.create({
 export interface UploadFileType{
     file:any
     type:string
-    isPublic?:string
-    uploadAddress?:string
-    fullPath?:string
+    authority?:ColumnAuthority
+    position?:'LOCAL'|'CLOUD'
+    useCache?:ColumnBoolean
+    cacheDuration?:string
 }
 
 export const uploadFile = async (file: UploadFileType):Promise<BaseResultType<FileType[]>> => {
@@ -49,13 +51,16 @@ export const uploadFile = async (file: UploadFileType):Promise<BaseResultType<Fi
                 formFile.append('files[]', fileItem)
             })
         }else {
-            formFile.append(key, (file as any)[key])
+            if(!isNil( (file as any)[key])) {
+                formFile.append(key, (file as any)[key])
+            }
         }
     })
 
     const res = await axiosInstance.post(`/file/upload`, formFile,Global.isIpRequest?{
         headers: {
-            'token': getLocalStorage(LocalStorageKey.authToken)||''
+            'token': getLocalStorage(LocalStorageKey.authToken)||'',
+            'Content-Type': 'multipart/form-data'
         }
     }:undefined)
     return res.data
