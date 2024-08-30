@@ -50,6 +50,8 @@ export type EditableTableColumnType<RecordType> = ColumnType<RecordType> & {
     disabledRenderOptionLabel?: boolean
     /** 禁用 */
     disabled?:boolean
+    /** 是否可复制 */
+    copyEnable?:boolean
 }
 
 export type OnGetDataType<RecordType> = (page: {

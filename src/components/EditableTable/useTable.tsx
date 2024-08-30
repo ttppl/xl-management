@@ -1,10 +1,10 @@
 import {TablePaginationConfig} from "antd/es/table";
 import {FilterValue, SorterResult, TableCurrentDataSource} from "antd/lib/table/interface";
 import {useCallback, useEffect, useState} from "react";
-import {EditableTablePropsType} from "./index";
+import {EditableTableColumnType, EditableTablePropsType} from "./index";
 import {TableProps} from "antd/lib/table/Table";
 import {isArray, isFunction, isString} from "../../utils/check";
-import {getStringifyJson, replaceArrayItem} from "../../utils/common";
+import {copyToClipboard, getStringifyJson, replaceArrayItem} from "../../utils/common";
 import {showFailMessage} from "../../utils/message";
 import {getFilterOptions, getFilterText, getOptionLabel} from "./utils";
 import {getSelectOptionsByName} from "../../request/selectOptionRequest";
@@ -69,6 +69,34 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
         loadData(defaultTableParams)
     }
 
+    /** 列render函数 */
+    const getColumnRenderFunction = (column:EditableTableColumnType<RecordType>)=>{
+        const getText = (v:any)=>{
+            if (!column.disabledRenderOptionLabel && ((isArray(column.options) && column.options.length > 0)) || (isArray(column.filters) && column.filters.length > 0)) {
+                /** 手动转成字符串避免脚本注入 */
+                v = getStringifyJson(v || '')
+                if (isArray(column.options) && column.options.length > 0) {
+                    return getOptionLabel(column.options, v)
+                }
+                if (isArray(column.filters)) {
+                    return getFilterText(column.filters, v)
+                }
+            }
+            return v
+        }
+        const getNode = (v:any)=>{
+            if(column.copyEnable){
+                return <span style={{cursor:"pointer"}} onClick={()=>copyToClipboard(v)}>{v}</span>
+            }
+            return v
+
+        }
+        return (v:any) => {
+            return getNode(getText(v))
+        }
+
+    }
+
     const getMergeColumns = useCallback(() => {
         return [...(props.columns || []).filter(n => !n.disabled).map(col => {
             const column = {...col}
@@ -79,19 +107,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
             if (!isArray(column.options)) {
                 column.options = []
             }
-            if (!column.disabledRenderOptionLabel && ((isArray(column.options) && column.options.length > 0)) || (isArray(column.filters) && column.filters.length > 0)) {
-                column.render = (v) => {
-                    /** 手动转成字符串避免脚本注入 */
-                    v = getStringifyJson(v || '')
-                    if (isArray(column.options) && column.options.length > 0) {
-                        return getOptionLabel(column.options, v)
-                    }
-                    if (isArray(column.filters)) {
-                        return getFilterText(column.filters, v)
-                    }
-                    return v
-                }
-            }
+            column.render = getColumnRenderFunction(column)
             return column
         })]
     }, [props.columns, tableParams])
@@ -113,15 +129,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
                             ...col,
                             options: res,
                             filters: col.filters || getFilterOptions(res),
-                            render: !col.disabledRenderOptionLabel ? (v) => {
-                                if (isArray(res)) {
-                                    const option = res.find(item => {
-                                        return item.value === v
-                                    })
-                                    return option?.label || option?.text || v
-                                }
-                                return v
-                            } : undefined
+                            render: getColumnRenderFunction({...col,options:res})
                         }, i)
                 }
             }

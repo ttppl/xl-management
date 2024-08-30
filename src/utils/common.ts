@@ -1,5 +1,7 @@
 import {isArray, isJsonObject, isNumber, isString} from "./check";
 import {JsonArrayType, JsonObjectType, Nullable} from "../types/commonTypes";
+import ClipboardJS from "clipboard";
+import {message} from "antd";
 
 /** 替换数组元素
  * @param source 原数组
@@ -206,3 +208,19 @@ export function getQueryString(obj: Record<string, any>={}): string {
         .map(key => obj[key]?(encodeURIComponent(key) + '=' + encodeURIComponent(obj[key])):'')
         .join('&');
 }
+
+export const copyToClipboard = (text: string, successMessage?: string, failMessage?: string) => {
+    const button = document.createElement('button');
+    button.style.display = 'none';
+    button.setAttribute('data-clipboard-text', text);
+    document.body.appendChild(button);
+    const clipboard = new ClipboardJS(button);
+    clipboard.on('success', function () {
+        message.success(successMessage || '复制成功！');
+    });
+    clipboard.on('error', function () {
+        message.error(failMessage || '复制失败！');
+    });
+    button.click();
+    document.body.removeChild(button);
+};

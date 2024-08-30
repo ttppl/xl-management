@@ -1,16 +1,17 @@
 .table {
   :global {
     .ant-table-thead > tr > th {
-      background: #fff !important;
+      //background: #fff !important;
       white-space: nowrap; // 防止IE等浏览器不支持'max-content'属性 导致内容换行
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .ant-table-tbody >tr> td {
-      white-space: nowrap; // 防止IE等浏览器不支持'max-content'属性 导致内容换行
+      word-break: break-all;
+      //white-space: nowrap; // 防止IE等浏览器不支持'max-content'属性 导致内容换行
       max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      //overflow: hidden;
+      //text-overflow: ellipsis;
       &[class~=ant-table-cell-fix-right]{
         max-width: none;
       }
