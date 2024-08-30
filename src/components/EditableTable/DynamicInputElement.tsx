@@ -10,6 +10,7 @@ import {SvgIconSelector} from "../form/SvgIconSelector";
 import FormItemJsonEditorMini from "../JsonEditorMini/FormItemJsonEditorMini";
 import {baseSelectOptionRequest} from "../../request/selectOptionRequest";
 import {getParsedJsonAsync} from "../../utils/common";
+import mentionInput from "../form/MentionInput";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =
@@ -25,6 +26,7 @@ export type DynamicInputType =
     | 'icon'
     | 'styleEditor'
     | 'colorPicker'
+    | 'mentionInput'
 
 interface DynamicInputElementPropsType {
     type: DynamicInputType,
@@ -46,7 +48,8 @@ const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> 
     file: FileUploader,
     icon:SvgIconSelector,
     styleEditor: CssPropertyEditor,
-    colorPicker:colorPicker
+    colorPicker:colorPicker,
+    mentionInput:mentionInput
 }
 
 function DynamicInputElement({
@@ -79,7 +82,7 @@ function DynamicInputElement({
             return {checked: value === 'Y'}
         }
         return {value}
-    }, [value])
+    }, [type, value])
 
     const handleChange = (val: any) => {
         if (type === "switch") {
