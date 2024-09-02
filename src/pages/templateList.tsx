@@ -3,8 +3,6 @@ import EditableTable, {EditableTablePropsType} from "../components/EditableTable
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import useTableConfig from "../hooks/useTableConfig";
 import {Form, Select} from "antd";
-import FormItemJsonEditorMini from "../components/JsonEditorMini/FormItemJsonEditorMini";
-import CodeEditor from "../components/codeEditor";
 import FormItemCodeEditor from "../components/codeEditor/FormItemCodeEditor";
 import {BaseFormItemPropsType, SelectOptionType} from "../types/commonTypes";
 import {useEffect, useMemo, useState} from "react";

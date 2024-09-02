@@ -26,14 +26,9 @@ export async function getParasValue<TYPE=Record<string, any>>(...keys: string[])
 
 /** 获取参数值对象 */
 export async function getParaValueObj<TYPE extends Record<string, any|undefined> =Record<string, any|undefined>>(key: string):Promise<Nullable<TYPE>> {
-    const res = await get<BaseResultType<ParameterType>>(`/parameter/key/${key}`)
+    const res = await get<BaseResultType<TYPE>>(`/parameter/key/${key}`)
     if(res.success) {
-        try {
-            return JSON.parse(res.data?.paraValue) as TYPE
-        } catch (e) {
-            showFailMessage(`参数[${key}]对象转换失败`)
-            return null
-        }
+        return res.data
     }else {
         showFailMessage(res.msg)
         return null

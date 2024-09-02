@@ -15,6 +15,7 @@ import {Spin} from "antd";
 import {isNil} from "lodash";
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import Icon from '../Icon'
+import {getParaValueObj} from "../../request/parameterRequest";
 
 export interface CodeEditorProps extends BaseFormItemPropsType {
     height?: string
@@ -45,8 +46,9 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
         async function init() {
             // @ts-ignore
             if (isNil(window.monaco?.editor)) {
+                const monacoEditorCDNUrl = await getParaValueObj<string[]>('monacoEditorCDNUrl')
                 await new Promise(resolve => {
-                    monacoLoader.config({paths: {'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs'}});
+                    monacoLoader.config({paths: {'vs': monacoEditorCDNUrl?.[0]||'https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/monaco-editor/0.33.0-dev.20220228/min/vs'}});
                     monacoLoader(["vs/editor/editor.main"], () => {
                         resolve(true)
                     })

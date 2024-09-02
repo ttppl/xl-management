@@ -1,7 +1,7 @@
 import {JsonModelType} from "./useJsonEditor";
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {AutoComplete, Button, Col, Collapse, Dropdown, InputNumber, Row, Select, Switch} from "antd";
-import {deleteArrayItem, replaceArrayItem} from "../../utils/common";
+import {deleteArrayItem, moveArrayItem, replaceArrayItem} from "../../utils/common";
 import {get, isArray, isNil, isUndefined} from "lodash";
 import IconLocal from "../IconLocal";
 import {JSONSchema4} from "json-schema";
@@ -114,6 +114,13 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
                 }
             }
 
+            const handleMoveItem = (oldIndex:number,newIndex:number)=>{
+                onChange?.({
+                    ...value,
+                    items: moveArrayItem(value.items||[],oldIndex,newIndex)
+                })
+            }
+
             const header = <Row align={"middle"} gutter={10}>
                 <Col>{value.type}</Col>
             </Row>
@@ -155,7 +162,17 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
                                 </Col>
                                 <Col flex={'0 0 10px'} style={{textAlign:'center'}}>:</Col>
                             </>}
-                            {value.type==='array'&&<Col flex={'0 0 20px'} style={{textAlign: 'center'}}>{index}</Col>}
+                            {value.type==='array'&&<Col flex={'0 0 40px'} style={{textAlign: 'center'}}>
+                                <Select value={index}
+                                        style={{width:'100%'}}
+                                        dropdownMatchSelectWidth={false}
+                                        showArrow={false}
+                                        options={value.items?.map((item,index)=>({label:index,value:index}))}
+                                        onChange={(e)=>{
+                                            handleMoveItem(index,e)
+                                        }}
+                                />
+                            </Col>}
                             <Col flex={'1 1 100px'}><MyJsonEditor value={item}
                                                                   jsonSchema={subSchema}
                                                                   mainSchema={mainSchema}
