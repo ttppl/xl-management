@@ -9,7 +9,7 @@
     .ant-table-tbody >tr> td {
       word-break: break-all;
       //white-space: nowrap; // 防止IE等浏览器不支持'max-content'属性 导致内容换行
-      max-width: 180px;
+      max-width: 200px;
       //overflow: hidden;
       //text-overflow: ellipsis;
       &[class~=ant-table-cell-fix-right]{

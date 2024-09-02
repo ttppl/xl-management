@@ -237,7 +237,7 @@ function EditableTable<RecordType extends Object = any>({
         </Row>
         <Table {...props} id={props.id}
                className={styles.table}
-               scroll={{x: 'max-content'}}
+               scroll={{x: '100%'}}
                dataSource={dataSource}
                loading={loading}
                pagination={tableParams.pagination}

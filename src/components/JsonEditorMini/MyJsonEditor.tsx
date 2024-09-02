@@ -6,6 +6,7 @@ import {get, isArray, isNil, isUndefined} from "lodash";
 import IconLocal from "../IconLocal";
 import {JSONSchema4} from "json-schema";
 import {getDefaultModelBySchema} from "./utils";
+import {useEffect, useRef, useState} from "react";
 
 const TypeOptions = [
     {label:'字符串',value:'string'},
@@ -22,8 +23,23 @@ interface MyJsonEditorPropsType extends BaseFormItemPropsType<JsonModelType>{
 }
 
 function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEditorPropsType){
+    const [localValue,setLocalValue] = useState<JsonModelType>(value as JsonModelType)
+    const timer = useRef<any>()
+    useEffect(()=>{
+        setLocalValue(value as JsonModelType)
+    },[value])
     if(!value){
         return null
+    }
+    const handleChangeLocalValue = (v:any)=>{
+        setLocalValue({...(localValue||{}),value:v} as any)
+        if(timer.current){
+            clearTimeout(timer.current)
+        }
+        timer.current = setTimeout(()=>{
+            handleChange(v)
+            timer.current = undefined
+        },1000)
     }
 
     if(jsonSchema?.$ref){
@@ -31,7 +47,9 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
     }
 
     const handleChange = (v:any)=>{
-        onChange?.({...value,value:v})
+        if(value.value!==v) {
+            onChange?.({...value, value: v})
+        }
     }
     const handleTypeChange = (e:string)=>{
         if(e==='template'){
@@ -57,18 +75,26 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
     const getNode = ()=>{
         if(value.type==='string'){
             return <AutoComplete style={{width:'100%'}}
-                                 value={value.value}
+                                 status={value.value!==localValue.value?'error':undefined}
+                                 value={localValue.value}
                                  dropdownMatchSelectWidth={false}
-                                 options={jsonSchema?.enum?.map((item)=>{
+                                 options={[{label:'item',value:'item as string'}]||jsonSchema?.enum?.map((item)=>{
                                      return {label:item,value:item as string}
                                  })}
                                  backfill
                                  filterOption={false}
                                  allowClear
-                                 onChange={(e)=>handleChange(e)}/>
+                                 onChange={(e)=>handleChangeLocalValue(e)}
+                                 onBlur={()=>handleChange(localValue.value)}
+
+            />
         }
         if(value.type==='number'){
-            return <InputNumber style={{width:'100%'}} value={value.value} onChange={(e)=>handleChange(e)}/>
+            return <InputNumber style={{width:'100%'}} status={value.value!==localValue.value?'error':undefined}
+                                value={localValue.value}
+                                onChange={(e)=>handleChangeLocalValue(e)}
+                                onBlur={()=>handleChange(localValue.value)}
+            />
         }
         if(value.type==='boolean'){
             return <Switch  checked={value.value} onChange={(e)=>handleChange(e)}/>
