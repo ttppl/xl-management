@@ -45,6 +45,7 @@ function BlogList({operations, header, ...props}: Partial<EditableTablePropsType
             onDeleteRecord={onDeleteRecord}
             defaultAddRecord={{}}
             operations={getOperations}
+            header={(nodes)=>[<Button onClick={()=>navigate('/blog/edit')}>新增</Button>,...nodes.slice(1)]}
             {...config}
             {...props}
         />
