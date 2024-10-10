@@ -78,7 +78,7 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
                                  status={value.value!==localValue.value?'error':undefined}
                                  value={localValue.value}
                                  dropdownMatchSelectWidth={false}
-                                 options={[{label:'item',value:'item as string'}]||jsonSchema?.enum?.map((item)=>{
+                                 options={jsonSchema?.enum?.map((item)=>{
                                      return {label:item,value:item as string}
                                  })}
                                  backfill
