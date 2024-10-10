@@ -5,7 +5,6 @@ import DynamicInputElement from "./DynamicInputElement";
 import {showFailMessage} from "../../utils/message";
 import {Nullable} from "../../types/commonTypes";
 import {isArray, isJsonObject, isString} from "../../utils/check";
-import {isNil} from "lodash";
 
 interface SubmitOperationType<RecordType>{
     onAddRecord?:OnAddRecordType<RecordType>
@@ -99,9 +98,6 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
 
     /** 表单元素 */
     const formNode = useMemo(() => {
-        if(isNil((props.formConfig))){
-            return '表单未配置'
-        }
         const getFormItems = ()=>{
             if(props.formConfig){
                 if(isArray(props.formConfig)) {
