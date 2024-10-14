@@ -6,15 +6,12 @@ class Global {
         return /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)
     }
     get isTest(){
-        return window.location.pathname.startsWith('/test/')||window.location.hostname.startsWith('test.')
+        return window.location.pathname.startsWith('/test/')//||window.location.hostname.startsWith('test.')
     }
     /** 请求地址 */
     get baseUrl() {
         let origin = window.location.origin
         let url = '/api'
-        if (this.isIpRequest) {
-            origin = 'http://47.108.50.176:5000'
-        }
         if(process.env.NODE_ENV==="development") {
             origin =  'https://www.lzxll.com'
             // origin = 'http://localhost:5000'
@@ -23,7 +20,6 @@ class Global {
             url = '/api-test'
         }
         return origin+url
-        // return process.env.REACT_APP_BASE_REQUEST_URL || ''
     }
     /** 文件请求地址 */
     get baseFileUrl(){
