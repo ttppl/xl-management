@@ -5,6 +5,9 @@ class Global {
     get isIpRequest(){
         return /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)
     }
+    get isTest(){
+        return window.location.pathname.startsWith('/test/')
+    }
     /** 请求地址 */
     get baseUrl() {
         /** ip地址请求直接访问ip地址 */
@@ -15,7 +18,11 @@ class Global {
             return 'https://m.lzxll.com/api'
             // return 'http://localhost:5000'
         }
-        return window.location.origin+process.env.REACT_APP_BASE_API_PATH
+
+        if(this.isTest){
+            return window.location.origin+'/api-test'
+        }
+        return window.location.origin+'/api'
         // return process.env.REACT_APP_BASE_REQUEST_URL || ''
     }
     /** 文件请求地址 */
