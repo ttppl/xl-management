@@ -6,23 +6,23 @@ class Global {
         return /^(\d{1,3}\.){3}\d{1,3}$/.test(window.location.hostname)
     }
     get isTest(){
-        return window.location.pathname.startsWith('/test/')
+        return window.location.pathname.startsWith('/test/')||window.location.hostname.startsWith('test.')
     }
     /** 请求地址 */
     get baseUrl() {
-        /** ip地址请求直接访问ip地址 */
-        // if (this.isIpRequest) {
-        //     return 'http://47.108.50.176:5000'
-        // }
+        let origin = window.location.origin
+        let url = '/api'
+        if (this.isIpRequest) {
+            origin = 'http://47.108.50.176:5000'
+        }
         if(process.env.NODE_ENV==="development") {
-            return 'https://m.lzxll.com/api'
-            // return 'http://localhost:5000'
+            origin =  'https://www.lzxll.com'
+            // origin = 'http://localhost:5000'
         }
-
         if(this.isTest){
-            return window.location.origin+'/api-test'
+            url = '/api-test'
         }
-        return window.location.origin+'/api'
+        return origin+url
         // return process.env.REACT_APP_BASE_REQUEST_URL || ''
     }
     /** 文件请求地址 */
