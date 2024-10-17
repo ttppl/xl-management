@@ -1,5 +1,11 @@
-import {generateBaseRequest} from "./config";
-import {BaseResultType, ColumnAuthority, ColumnBoolean} from "../types/requestTypes";
+import {generateBaseRequest, get, post} from "./config";
+import {
+    BaseDeleteResultDataType,
+    BaseModifyResultDataType,
+    BaseResultType,
+    ColumnAuthority,
+    ColumnBoolean
+} from "../types/requestTypes";
 import Global from "../Global";
 import axios from "axios";
 import {getLocalStorage, LocalStorageKey} from "../utils/storage";
@@ -64,4 +70,13 @@ export const uploadFile = async (file: UploadFileType):Promise<BaseResultType<Fi
         }
     }:undefined)
     return res.data
+}
+
+
+export const deleteFile = (id:string)=>{
+    return get<BaseResultType<BaseDeleteResultDataType>>(`/file/deleteFile/id/${id}`)
+}
+
+export const modifyFile = (file:Partial<FileType>)=>{
+    return post<BaseResultType<BaseModifyResultDataType<FileType>>>(`/file/modifyFile`,file)
 }

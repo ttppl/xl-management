@@ -1,5 +1,5 @@
 import useTableConfig from "../hooks/useTableConfig";
-import {baseFileRequest, FileType} from "../request/fileRequest";
+import {baseFileRequest, deleteFile, FileType, modifyFile} from "../request/fileRequest";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import EditableTable, {EditableTablePropsType, EditableTableRefType} from "../components/EditableTable";
 import {Button, Col} from "antd";
@@ -8,20 +8,42 @@ import useUpload from "../hooks/useUpload";
 import {useRef} from "react";
 import FormItem from "antd/es/form/FormItem";
 import TextArea from "antd/es/input/TextArea";
+import {BaseModifyParamType} from "../types/requestTypes";
+import {showFailMessage} from "../utils/message";
 
 function FileList({operations, header, ...props}: Partial<EditableTablePropsType<FileType>>) {
 
     const {config, checkConfigIsValid} = useTableConfig<FileType>({configParaKey: 'file_list_page_config'})
-    const {onGetData, onAddRecord, onModifyRecord, onDeleteRecord} = useTableRequest<FileType, 'id'>({
+    const {onGetData, onAddRecord } = useTableRequest<FileType, 'id'>({
         ...baseFileRequest,
         getList: (params) => {
             return baseFileRequest.getList({...params, orderBy: 'addTime desc'})
         }
     })
 
+    const onModifyRecord = async (record:BaseModifyParamType<FileType, keyof FileType>)=>{
+        const res = await modifyFile(record)
+        if(res.success){
+            return res.data.model
+        }else {
+            showFailMessage(res.msg)
+            throw new Error()
+        }
+    }
+
+    const onDeleteRecord = async (id:string)=>{
+        const res = await deleteFile(id)
+        if(res.success){
+            return res.data.deleteId
+        }else {
+            showFailMessage(res.msg)
+            throw new Error()
+        }
+    }
+
     const getOperations: EditableTablePropsType<FileType>['operations'] = (nodes, record, index) => {
         const opt = [...nodes,
-            record.filePath&&<Button>编辑文件</Button>,
+            // record.filePath&&<Button>编辑文件</Button>,
             <Button onClick={() => showFilePreviewModal(record.id, !isImageType(record.fileType))}>预览</Button>]
         if (operations) {
             return operations(opt, record, index)
