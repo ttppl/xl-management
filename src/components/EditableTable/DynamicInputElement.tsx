@@ -88,6 +88,9 @@ function DynamicInputElement({
         if (type === "switch") {
             return onChange?.(val ? 'Y' : 'N')
         }
+        if(type ==='colorPicker'){
+            return onChange?.(val||'')
+        }
         onChange?.(val)
     }
     if (Component) {

@@ -44,7 +44,7 @@ export const ImageType = ['jpg','jpeg','bmp','png','gif','svg','webp','avif','ap
 
 export const isImageType = (type?:string)=>{
     if(type) {
-        return ImageType.includes(type.toLowerCase())
+        return ImageType.includes(type.toLowerCase())||type.includes('image')
     }
     return false
 }
@@ -70,7 +70,7 @@ export const showSvgIconPreviewModal = (id: string, showAsIframe = false) => {
         title: '预览',
         content: showAsIframe ? <iframe title={'预览'} src={Global.getSvgIconUrl(id)}
                                         style={{border: "none", outline: 'none', width: '100%', height: '50vh'}}/> :
-            <img alt={'预览图'} src={Global.getSvgIconUrl(id)}
+            <img alt={'预览图'} src={Global.getSvgIconUrl(id,{noCache:true})}
                  style={{width: '100%', height: '50vh', objectFit: 'contain'}}/>
         ,
         closable: true,

@@ -51,9 +51,15 @@ class Global {
         color?:string,
         width?:string|number
         height?:string|number
-        size?:string|number
+        size?:string|number,
+        noCache?:boolean
+        timestamp?: number;
     }){
         if(!name.startsWith('http')) {
+            if(options?.noCache){
+                options.timestamp = new Date().getTime()
+                delete options.noCache
+            }
             return `${this.baseIconUrl}${name}?${getQueryString(options)}`
         }
         return name

@@ -33,12 +33,12 @@ function SvgIconList({operations, header, ...props}: Partial<EditableTablePropsT
         const cols = cloneDeep(config?.columns || [])
         cols.splice(1, 0, {
             key: 'preview',
-            title: '图标',
-            dataIndex: 'name',
+            title: '预览',
+            dataIndex: 'preview' as any,
             width: '4rem',
-            render: (txt) => {
+            render: (txt,record) => {
                 return <Row justify={"center"} align={"middle"}>
-                    <img src={Global.getSvgIconUrl(txt, {size: 40, color: 'gray'})} alt={'预览图'}/>
+                    <img src={Global.getSvgIconUrl(record.name, {size: 40,noCache:true})} alt={'预览图'}/>
                 </Row>
             }
         })

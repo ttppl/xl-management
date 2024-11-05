@@ -17,7 +17,7 @@ function FileList({operations, header, ...props}: Partial<EditableTablePropsType
     const {onGetData, onAddRecord } = useTableRequest<FileType, 'id'>({
         ...baseFileRequest,
         getList: (params) => {
-            return baseFileRequest.getList({...params, orderBy: 'addTime desc'})
+            return baseFileRequest.getAllList({...params, orderBy: 'addTime desc'})
         }
     })
 

@@ -16,7 +16,7 @@ function CommandList({parentId=0,operations, header, ...props}: Partial<Editable
     const {onGetData, onAddRecord, onModifyRecord, onDeleteRecord} = useTableRequest<CommandType, 'id'>({
         ...baseCommandRequest,
         getList:(params)=>{
-            return baseCommandRequest.getList({
+            return baseCommandRequest.getAllList({
                 ...params,
                 parentId:parentId,
                 orderBy:'sortOrder,id'

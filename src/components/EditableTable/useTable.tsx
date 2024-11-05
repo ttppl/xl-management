@@ -71,8 +71,11 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
 
     /** 列render函数 */
     const getColumnRenderFunction = (column:EditableTableColumnType<RecordType>)=>{
+        if(column.render){
+            return column.render
+        }
         const getText = (v:any)=>{
-            if (!column.disabledRenderOptionLabel && ((isArray(column.options) && column.options.length > 0)) || (isArray(column.filters) && column.filters.length > 0)) {
+            if (!column.disabledRenderOptionLabel && ((isArray(column.options) && column.options.length > 0) || (isArray(column.filters) && column.filters.length > 0))) {
                 /** 手动转成字符串避免脚本注入 */
                 v = getStringifyJson(v || '')
                 if (isArray(column.options) && column.options.length > 0) {

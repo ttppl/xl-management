@@ -5,12 +5,13 @@ import {BaseModifyParamType, BaseRequestType} from "../../types/requestTypes";
 function useTableRequest<RecordType extends object = any,Key extends keyof RecordType=any>(
     {
         getList,
+        getAllList,
         add,
         modify,
         deletes
     }: BaseRequestType<RecordType,Key>) {
-    const onGetData: OnGetDataType<RecordType>|undefined = getList?async (page, filter) => {
-        return getList({...page} as any).then(res => {
+    const onGetData: OnGetDataType<RecordType>|undefined = (getAllList||getList)?async (page, filter) => {
+        return (getAllList||getList)({...page} as any).then(res => {
             if (res.success) {
                 return {data: res.data, total: res.total || 0,current:res.page||1,pageSize:res.pageSize||10}
             } else {
