@@ -38,7 +38,7 @@ function SvgIconList({operations, header, ...props}: Partial<EditableTablePropsT
             width: '4rem',
             render: (txt,record) => {
                 return <Row justify={"center"} align={"middle"}>
-                    <img src={Global.getSvgIconUrl(record.name, {size: 40,noCache:true})} alt={'预览图'}/>
+                    <img style={{border:'1px solid black'}} src={Global.getSvgIconUrl(record.name, {size: 40,noCache:true})} alt={'预览图'}/>
                 </Row>
             }
         })

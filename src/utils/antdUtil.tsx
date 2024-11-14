@@ -71,7 +71,7 @@ export const showSvgIconPreviewModal = (id: string, showAsIframe = false) => {
         content: showAsIframe ? <iframe title={'预览'} src={Global.getSvgIconUrl(id)}
                                         style={{border: "none", outline: 'none', width: '100%', height: '50vh'}}/> :
             <img alt={'预览图'} src={Global.getSvgIconUrl(id,{noCache:true})}
-                 style={{width: '100%', height: '50vh', objectFit: 'contain'}}/>
+                 style={{width: '100%', height: '50vh', objectFit: 'contain',border:'1px solid black'}}/>
         ,
         closable: true,
         maskClosable: true,
