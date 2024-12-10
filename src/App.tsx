@@ -48,155 +48,161 @@ const defaultMenu: MenuType = {
             "icon": "home"
         },
         {
-            label:'页面管理',
-            key:'pageManagement',
-            icon:'file',
-            children:[{
-                "label": "页面管理",
-                "key": "pageList",
-                "icon": "file",
-                "path": "/page/list"
-            },{
-                "label": "样式管理",
-                "key": "cssPropertyList",
-                "icon": "file",
-                "path": "/cssProperty/list"
-            }]
-        },
-        {
-            "label": "页面配置",
-            "key": "pageConfigList",
-            "path": "/pageConfig/list",
-            "icon": "parameter"
-        },
-        {
-            "icon": "blog",
-            "key": "blog",
-            "label": "博客",
-            "children": [
-                {
-                    "label": "博客新增",
-                    "key": "blogEdit",
-                    "icon": "blog",
-                    "path": "/blog/edit",
-                },
-                {
-                    "label": "博客编辑",
-                    "key": "blogEdit",
-                    "icon": "blog",
-                    "hidden": true,
-                    "path": "/blog/edit/:id",
-                },
-                {
-                    "label": "博客管理",
-                    "key": "blogList",
-                    "icon": "blog",
-                    "path": "/blog/list",
-                }
-            ]
-        },
-        {
-            "label": "html",
-            "key": "codeRun",
-            "icon": "file",
-            children: [
-                {
-                    "label": "网页管理",
-                    "key": "codeRunList",
-                    "icon": "file",
-                    "path": "/codeRun/list"
-                },
-                {
-                    "label": "网页编辑器工具",
-                    "key": "webEditorUtilList",
-                    "icon": "file",
-                    "path": "/codeRun/webEditorUtil/list"
-                }
-            ]
-        }, {
             "label": "参数",
             "key": "parameterList",
             "path": "/para/list",
             "icon": "parameter"
-        }, {
-            "label": "api",
-            "key": "api",
-            "icon": "file",
-            children: [
-                {
-                    "label": "api管理",
-                    "key": "apiList",
-                    "icon": "file",
-                    "path": "/api/list"
-                },
-                {
-                    "label": "api测试",
-                    "key": "apiTest",
-                    "icon": "file",
-                    "path": "/api/test"
-                },
-                {
-                    "label": "api测试",
-                    "key": "apiTest2",
-                    "icon": "blog",
-                    "hidden": true,
-                    "path": "/api/test/:id",
-                },
-            ]
         },
-        {
-            "label": "其他",
-            "key": "other",
-            "icon": "file",
-            children: [
-                {
-                    "label": "json模板管理",
-                    "key": "templateList",
-                    "icon": "file",
-                    "path": "/template/list"
-                },
-                {
-                    "label": "备选数据管理",
-                    "key": "selectOptionList",
-                    "icon": "file",
-                    "path": "/dynamicList/selectOption_list_page_config"
-                },
-                {
-                    "label": "文件管理",
-                    "key": "fileList",
-                    "icon": "file",
-                    "path": "/file/list"
-                },
-                {
-                    "label": "svg图标管理",
-                    "key": "svgIconList",
-                    "icon": "file",
-                    "path": "/svgIcon/list"
-                },
-                {
-                    "label": "命令管理",
-                    "key": "commandList",
-                    "icon": "file",
-                    "path": "/command/list"
-                },
-                {
-                    "label": "账户管理",
-                    "key": "accountList",
-                    "icon": "file",
-                    "path": "/dynamicList/account_list_page_config"
-                }, {
-                    "label": "用户管理",
-                    "key": "userList",
-                    "icon": "file",
-                    "path": "/dynamicList/user_list_page_config"
-                },{
-                    "label": "部署",
-                    "key": "deploy",
-                    "icon": "file",
-                    "path": "/deploy"
-                }
-            ]
-        }
+        // {
+        //     label:'页面管理',
+        //     key:'pageManagement',
+        //     icon:'file',
+        //     children:[{
+        //         "label": "页面管理",
+        //         "key": "pageList",
+        //         "icon": "file",
+        //         "path": "/page/list"
+        //     },{
+        //         "label": "样式管理",
+        //         "key": "cssPropertyList",
+        //         "icon": "file",
+        //         "path": "/cssProperty/list"
+        //     }]
+        // },
+        // {
+        //     "label": "页面配置",
+        //     "key": "pageConfigList",
+        //     "path": "/pageConfig/list",
+        //     "icon": "parameter"
+        // },
+        // {
+        //     "icon": "blog",
+        //     "key": "blog",
+        //     "label": "博客",
+        //     "children": [
+        //         {
+        //             "label": "博客新增",
+        //             "key": "blogEdit",
+        //             "icon": "blog",
+        //             "path": "/blog/edit",
+        //         },
+        //         {
+        //             "label": "博客编辑",
+        //             "key": "blogEdit",
+        //             "icon": "blog",
+        //             "hidden": true,
+        //             "path": "/blog/edit/:id",
+        //         },
+        //         {
+        //             "label": "博客管理",
+        //             "key": "blogList",
+        //             "icon": "blog",
+        //             "path": "/blog/list",
+        //         }
+        //     ]
+        // },
+        // {
+        //     "label": "html",
+        //     "key": "codeRun",
+        //     "icon": "file",
+        //     children: [
+        //         {
+        //             "label": "网页管理",
+        //             "key": "codeRunList",
+        //             "icon": "file",
+        //             "path": "/codeRun/list"
+        //         },
+        //         {
+        //             "label": "网页编辑器工具",
+        //             "key": "webEditorUtilList",
+        //             "icon": "file",
+        //             "path": "/codeRun/webEditorUtil/list"
+        //         }
+        //     ]
+        // }, {
+        //     "label": "参数",
+        //     "key": "parameterList",
+        //     "path": "/para/list",
+        //     "icon": "parameter"
+        // }, {
+        //     "label": "api",
+        //     "key": "api",
+        //     "icon": "file",
+        //     children: [
+        //         {
+        //             "label": "api管理",
+        //             "key": "apiList",
+        //             "icon": "file",
+        //             "path": "/api/list"
+        //         },
+        //         {
+        //             "label": "api测试",
+        //             "key": "apiTest",
+        //             "icon": "file",
+        //             "path": "/api/test"
+        //         },
+        //         {
+        //             "label": "api测试",
+        //             "key": "apiTest2",
+        //             "icon": "blog",
+        //             "hidden": true,
+        //             "path": "/api/test/:id",
+        //         },
+        //     ]
+        // },
+        // {
+        //     "label": "其他",
+        //     "key": "other",
+        //     "icon": "file",
+        //     children: [
+        //         {
+        //             "label": "json模板管理",
+        //             "key": "templateList",
+        //             "icon": "file",
+        //             "path": "/template/list"
+        //         },
+        //         {
+        //             "label": "备选数据管理",
+        //             "key": "selectOptionList",
+        //             "icon": "file",
+        //             "path": "/dynamicList/selectOption_list_page_config"
+        //         },
+        //         {
+        //             "label": "文件管理",
+        //             "key": "fileList",
+        //             "icon": "file",
+        //             "path": "/file/list"
+        //         },
+        //         {
+        //             "label": "svg图标管理",
+        //             "key": "svgIconList",
+        //             "icon": "file",
+        //             "path": "/svgIcon/list"
+        //         },
+        //         {
+        //             "label": "命令管理",
+        //             "key": "commandList",
+        //             "icon": "file",
+        //             "path": "/command/list"
+        //         },
+        //         {
+        //             "label": "账户管理",
+        //             "key": "accountList",
+        //             "icon": "file",
+        //             "path": "/dynamicList/account_list_page_config"
+        //         }, {
+        //             "label": "用户管理",
+        //             "key": "userList",
+        //             "icon": "file",
+        //             "path": "/dynamicList/user_list_page_config"
+        //         },{
+        //             "label": "部署",
+        //             "key": "deploy",
+        //             "icon": "file",
+        //             "path": "/deploy"
+        //         }
+        //     ]
+        // }
     ]
 }
 
@@ -229,7 +235,7 @@ function App() {
             //获取导航栏目录,获取图标资源
             getParasValue('management_icon_css_url', 'management_menu_config').then(para => {
                 loadCssResource(para['management_icon_css_url'])
-                const menuConfig = JSON.parse(para['management_menu_config'])
+                const menuConfig = para['management_menu_config']
                 if (menuConfig) {
                     setMenu(menuConfig)
                 }

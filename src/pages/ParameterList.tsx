@@ -134,7 +134,7 @@ function ParameterList() {
     const tableRef = useRef<EditableTableRefType>(null)
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<ParameterType,'paraKey'>({
         ...baseParameterRequest,
-        getList:(params)=>{
+        getAllList:(params)=>{
             return baseParameterRequest.getAllList({...params,orderBy:'addTime desc'})
         }
     })
