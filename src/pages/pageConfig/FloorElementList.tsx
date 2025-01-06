@@ -26,12 +26,12 @@ function FloorElementList({pageFloor,page}:FloorElementListPropsType) {
 
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<FloorElementType,'id'>({
         ...baseFloorElementRequest,
-        getList:(params)=>{
+        getAllList:(params)=>{
             if(!pageFloor.id) {
                 showFailMessage("未指定楼层")
                 return Promise.reject()
             }
-                return baseFloorElementRequest.getList({
+                return baseFloorElementRequest.getAllList({
                     ...params,
                     pageFloorId:pageFloor.id,
                     orderBy:'elementOrder,id'

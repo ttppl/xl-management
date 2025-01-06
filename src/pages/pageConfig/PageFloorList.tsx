@@ -18,12 +18,12 @@ function PageFloorList({page}: PageFloorListPropsType) {
 
     const {onGetData, onAddRecord, onModifyRecord, onDeleteRecord} = useTableRequest<PageFloorType, 'id'>({
         ...basePageFloorRequest,
-        getList: (params) => {
+        getAllList: (params) => {
             if (!page.id) {
                 showFailMessage("未指定页面")
                 return Promise.reject()
             }
-            return basePageFloorRequest.getList({
+            return basePageFloorRequest.getAllList({
                 ...params,
                 pageId:page.id,
                 orderBy:'floorOrder,id'
