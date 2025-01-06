@@ -11,6 +11,8 @@ import FormItemJsonEditorMini from "../JsonEditorMini/FormItemJsonEditorMini";
 import {baseSelectOptionRequest} from "../../request/selectOptionRequest";
 import {getParsedJsonAsync} from "../../utils/common";
 import mentionInput from "../form/MentionInput";
+import CodeEditor from "../codeEditor";
+import formItemCodeEditor from "../codeEditor/FormItemCodeEditor";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =
@@ -27,6 +29,7 @@ export type DynamicInputType =
     | 'styleEditor'
     | 'colorPicker'
     | 'mentionInput'
+    | 'codeEditor'
 
 interface DynamicInputElementPropsType {
     type: DynamicInputType,
@@ -49,7 +52,8 @@ const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> 
     icon:SvgIconSelector,
     styleEditor: CssPropertyEditor,
     colorPicker:colorPicker,
-    mentionInput:mentionInput
+    mentionInput:mentionInput,
+    codeEditor:formItemCodeEditor
 }
 
 function DynamicInputElement({
