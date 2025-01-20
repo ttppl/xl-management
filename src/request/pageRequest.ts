@@ -5,8 +5,12 @@ import {ColumnBoolean} from "../types/requestTypes";
 export interface PageType {
     id: number
     pageName: string
+    pageTitle: string
+    pageDesc:string
     pageType: string
     pageStyle: string
+    floorStyle: string
+    elementStyle:string
     pageStyleText:string
     disabled: ColumnBoolean
     userId: number
@@ -23,6 +27,7 @@ export interface PageFloorType {
     floorType: string
     floorOrder: number
     floorStyle: string
+    elementStyle:string
     disabled: ColumnBoolean
     pageId:number
     tags:string

@@ -8,7 +8,7 @@ import CssPropertyEditor from "../../components/form/CssPropertyEditor/cssProper
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../../utils/check";
-import {Button, Modal} from "antd";
+import {Button, Drawer, Modal, Row} from "antd";
 import IconLocal from "../../components/IconLocal";
 
 function PageList({operations, header, ...props}: Partial<EditableTablePropsType<PageType>>) {
@@ -18,34 +18,70 @@ function PageList({operations, header, ...props}: Partial<EditableTablePropsType
 
     const {onGetData,onAddRecord,onModifyRecord,onDeleteRecord} = useTableRequest<PageType,'id'>(basePageRequest)
 
+    const [editing, setEditing] = useState<boolean>(false);
+    const [editingRecord, setEditingRecord] = useState<PageType>()
+
+
     if(!config||checkConfigIsValid()){
         return checkConfigIsValid() as any
     }
 
-    return <EditableTable<PageType>
-        onGetData={onGetData}
-        onAddRecord={onAddRecord}
-        onModifyRecord={onModifyRecord}
-        onDeleteRecord={onDeleteRecord}
-        defaultAddRecord={{disabled:'N'}}
-        expandable={{expandedRowRender:(record)=>{
-                return <PageFloorList page={record}/>
-            },
-            defaultExpandedRowKeys:['0'],
-            expandRowByClick:true
-        }}
-        {...config}
-        formNodeConfig={{
-            pageStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.pageType !== curValues.pageType}>
-                {(form) => {
-                    return <FormItem name={'pageStyle'} label={'页面样式'} labelCol={config?.formLabelCol}>
-                        <CssPropertyEditor type={['common-page','common-floor','common-element',form.getFieldValue('pageType')]}/>
-                    </FormItem>
-                }}
-            </FormItem>
-        }}
-        {...props}
-    />
+    const getOperations: EditableTablePropsType<PageType>['operations'] = (nodes, record, index) => {
+        const opt = [<Button onClick={()=>{
+            setEditing(true)
+            setEditingRecord(record)
+        }}>配置</Button>,...nodes]
+        if (operations) {
+            return operations(opt, record, index)
+        }
+
+        return opt
+    }
+
+    const handleClose = ()=> {
+        setEditing(false)
+        setEditingRecord(undefined)
+    }
+
+    return <div>
+        <EditableTable<PageType>
+            onGetData={onGetData}
+            onAddRecord={onAddRecord}
+            onModifyRecord={onModifyRecord}
+            onDeleteRecord={onDeleteRecord}
+            defaultAddRecord={{disabled:'N'}}
+            operations={getOperations}
+            operationWidth={250}
+            // expandable={{expandedRowRender:(record)=>{
+            //         return <PageFloorList page={record}/>
+            //     },
+            //     defaultExpandedRowKeys:['0'],
+            //     expandRowByClick:true
+            // }}
+            {...config}
+            formNodeConfig={{
+                pageStyle: <FormItem shouldUpdate={(prevValues, curValues) => prevValues.pageType !== curValues.pageType}>
+                    {(form) => {
+                        return <FormItem name={'pageStyle'} label={'页面样式'} labelCol={config?.formLabelCol}>
+                            <CssPropertyEditor type={['common-page',form.getFieldValue('pageType')]}/>
+                        </FormItem>
+                    }}
+                </FormItem>,
+                floorStyle: <FormItem name={'floorStyle'} label={'楼层样式'} labelCol={config?.formLabelCol}>
+                    <CssPropertyEditor type={['common-floor']}/>
+                </FormItem>,
+                elementStyle: <FormItem name={'elementStyle'} label={'元素样式'} labelCol={config?.formLabelCol}>
+                    <CssPropertyEditor type={['common-element']}/>
+                </FormItem>
+            }}
+            {...props}
+        />
+        <Drawer visible={editing} title={`楼层配置: ${editingRecord?.pageDesc}`} width={'98vw'} onClose={handleClose}
+                footer={<Row justify={"end"}><Button onClick={handleClose}>完成</Button></Row>}
+        >
+            {editingRecord&&<PageFloorList page={editingRecord}/>}
+        </Drawer>
+    </div>
 }
 
 
@@ -109,7 +145,7 @@ export const PageSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<n
                 onChange: (ids, selectedRows) => handleChange(selectedRows[0])
             }}
                       expandable={undefined}
-                         operations={(nodes) => nodes[3]} operationWidth={90}/>
+                         operations={(nodes) => nodes[1]} operationWidth={90}/>
         </Modal>
     </div>
 }

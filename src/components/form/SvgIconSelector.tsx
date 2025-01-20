@@ -44,6 +44,7 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
         loadData
     } = useTable<SvgIconType>({...config,primaryKey:'name',...request} as any)
 
+
     const previewColumns = useMemo(() => {
         const cols = cloneDeep(config?.columns || [])
         cols.splice(1, 0, {
@@ -51,9 +52,9 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
             title: '图标',
             dataIndex: 'name',
             width: '4rem',
-            render: (txt) => {
+            render: (txt,record) => {
                 return <Row justify={"center"} align={"middle"}>
-                    <img src={Global.getSvgIconUrl(txt, {size: 40, color: 'gray'})} alt={'预览图'}/>
+                    <img style={{border:'1px solid black'}} src={Global.getSvgIconUrl(record.name, {size: 40,noCache:true})} alt={'预览图'}/>
                 </Row>
             }
         })
@@ -81,6 +82,7 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
 
     useMouseRightScroll(`#${config?.id} .ant-table-content`)
 
+
     const fileList = useMemo<UploadFile[]>(() => {
         return value?.split(',').filter(n => n).map(id => getUploaderFileItemByIconString(id)) || []
     }, [value])
@@ -102,7 +104,9 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children,...rest
         })
     }
 
-
+    if (!config || checkConfigIsValid()) {
+        return checkConfigIsValid() as any
+    }
 
     return <div>
         <Upload fileList={fileList}

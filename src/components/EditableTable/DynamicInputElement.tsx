@@ -11,14 +11,16 @@ import FormItemJsonEditorMini from "../JsonEditorMini/FormItemJsonEditorMini";
 import {baseSelectOptionRequest} from "../../request/selectOptionRequest";
 import {getParsedJsonAsync} from "../../utils/common";
 import mentionInput from "../form/MentionInput";
-import CodeEditor from "../codeEditor";
 import formItemCodeEditor from "../codeEditor/FormItemCodeEditor";
+import MultipleSelect from "../form/MultipleSelect";
+import StringArray from "../form/StringArray";
 
 /** 动态输入框组件类型 */
 export type DynamicInputType =
     'input'
     | 'textarea'
     | 'select'
+    | 'multipleSelect'
     | 'inputNumber'
     | 'switch'
     | 'date'
@@ -30,6 +32,7 @@ export type DynamicInputType =
     | 'colorPicker'
     | 'mentionInput'
     | 'codeEditor'
+    | 'stringArray'
 
 interface DynamicInputElementPropsType {
     type: DynamicInputType,
@@ -42,6 +45,7 @@ interface DynamicInputElementPropsType {
 const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> = {
     input: Input,
     select: Select,
+    multipleSelect:MultipleSelect,
     textarea: TextArea,
     inputNumber: InputNumber,
     switch: Switch,
@@ -53,7 +57,8 @@ const InputPathMapper: Record<DynamicInputType, LazyExoticComponent<any> | any> 
     styleEditor: CssPropertyEditor,
     colorPicker:colorPicker,
     mentionInput:mentionInput,
-    codeEditor:formItemCodeEditor
+    codeEditor:formItemCodeEditor,
+    stringArray:StringArray
 }
 
 function DynamicInputElement({

@@ -126,7 +126,7 @@ function MyJsonEditor({value,onChange,onDelete,jsonSchema,mainSchema}:MyJsonEdit
                         ...value,
                         items: [...(value.items || []), getDefaultModelBySchema(isArray(jsonSchema?.items)?jsonSchema?.items[0]:jsonSchema?.items,mainSchema)||{
                             type: "null",
-                            key: ''
+                            key: undefined
                         }]
                     })
                 }else {

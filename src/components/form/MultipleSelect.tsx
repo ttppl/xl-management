@@ -5,13 +5,16 @@ import {isArray, isString} from "lodash";
 
 function MultipleSelect({value,onChange,options,...props}:SelectProps&BaseFormItemPropsType<string>){
     const model = useMemo(()=>{
+        if(value===''){
+           return []
+        }
         if(isString(value)) {
             return value?.split(',') || []
         }
         return value
     },[value])
 
-    const handleChange:SelectProps['onChange'] = (value, option)=>{
+    const handleChange:SelectProps['onChange'] = (value)=>{
         onChange?.(isArray(value)?value.join(','):value)
     }
 

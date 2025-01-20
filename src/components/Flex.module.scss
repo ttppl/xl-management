@@ -1,0 +1,8 @@
+.flexItem{
+  >*{
+    margin: 0 var(--flex-gap-h) var(--flex-gap-v) 0;
+    &:last-child {
+      margin: 0;
+    }
+  }
+}

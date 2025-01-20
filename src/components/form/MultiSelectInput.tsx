@@ -2,7 +2,7 @@ import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {useMemo} from "react";
 import {Select} from "antd";
 
-function MultiSelectInput({value,onChange}:BaseFormItemPropsType<string>){
+function MultiSelectInput({value,onChange,...rest}:BaseFormItemPropsType<string>){
     const val = useMemo(()=>{
         if(value){
             return value.split(',').filter(n=>n)
@@ -10,7 +10,9 @@ function MultiSelectInput({value,onChange}:BaseFormItemPropsType<string>){
         return []
     },[value])
     return <Select mode={"tags"} value={val}
-                   onChange={(e)=>onChange?.(e.join(','))}/>
+                   onChange={(e)=>onChange?.(e.join(','))}
+        {...rest}
+    />
 }
 
 export default MultiSelectInput

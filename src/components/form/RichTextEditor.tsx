@@ -33,6 +33,22 @@ function RichTextEditor({value, onChange,autoSize}: BaseFormItemPropsType<Nullab
                 'help','fullscreen'].join(' | '),
             content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px } img {max-width:100% !important }',
             branding: false,
+            codesample_languages: [
+                { text: 'bash', value: 'bash' },
+                { text: 'HTML/XML', value: 'html' },
+                { text: 'JavaScript', value: 'javascript' },
+                { text: 'TypeScript', value: 'typescript' },
+                { text: 'CSS', value: 'css' },
+                { text: 'SCSS', value: 'scss' },
+                { text: 'LESS', value: 'less' },
+                // { text: 'PHP', value: 'php' },
+                // { text: 'Ruby', value: 'ruby' },
+                { text: 'Python', value: 'python' },
+                { text: 'Java', value: 'java' },
+                // { text: 'C', value: 'c' },
+                // { text: 'C#', value: 'csharp' },
+                // { text: 'C++', value: 'cpp' }
+            ],
             // skin:'oxide-dark'
         }}
     />
