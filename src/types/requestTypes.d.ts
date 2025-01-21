@@ -76,5 +76,5 @@ export interface BaseRequestType<RecordType,key extends keyof RecordType> {
     deletes: (id: string|number) => Promise<BaseResultType<BaseDeleteResultDataType>>
     getById:(params: string|number,queryParams?:Record<string, any>) => Promise<BaseResultType<RecordType>>
     getByUniqueKey:(params: string|number) => Promise<BaseResultType<RecordType>>
-    getColumnOptions:(columnName:keyof RecordType & string)=>Promise<BaseResultType<string[]>>
+    getColumnOptions:<T=string>(columnName:keyof RecordType & string)=>Promise<BaseResultType<T[]>>
 }

@@ -1,5 +1,5 @@
-import {generateBaseRequest} from "./config";
-import {ColumnBoolean} from "../types/requestTypes";
+import {generateBaseRequest, post} from "./config";
+import {BaseResultType, ColumnBoolean} from "../types/requestTypes";
 
 /** 页面类型 */
 export interface PageType {
@@ -64,3 +64,29 @@ export const basePageRequest= generateBaseRequest<PageType, 'id'>({name:'page'})
 export const basePageFloorRequest= generateBaseRequest<PageFloorType, 'id'>({name:'pageFloor',defaultOrderByClause:'floorOrder,id'})
 
 export const baseFloorElementRequest= generateBaseRequest<FloorElementType, 'id'>({name:'floorElement',defaultOrderByClause:'elementOrder,id'})
+
+interface Router_MovePageFloorBodyType{
+    /** 页面Id */
+    pageId:string
+    /** 楼层Id */
+    floorId:string
+    /** 操作类型 */
+    type:'up'|'down'
+}
+
+export const movePageFloor = (param:Router_MovePageFloorBodyType)=>{
+    return post<BaseResultType<any>>('/page/movePageFloor',param)
+}
+
+interface Router_MovePageFloorElementBodyType{
+    /** 楼层Id */
+    floorId:string
+    /** 元素Id */
+    elementId:string
+    /** 操作类型 */
+    type:'up'|'down'
+}
+
+export const movePageFloorElement = (param:Router_MovePageFloorElementBodyType)=>{
+    return post<BaseResultType<any>>('/page/movePageFloorElement',param)
+}

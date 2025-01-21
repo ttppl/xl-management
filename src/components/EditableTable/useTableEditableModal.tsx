@@ -32,20 +32,25 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
     const [localForm] = Form.useForm<RecordType>()
     const form = props.form||localForm
 
+
+    const [operationType, setOperationType] = useState<'add' | 'edit'>('add')
+    /** loading */
+    const [loading,setLoading] = useState(false)
+
     useEffect(()=>{
         if(editModalVisible&&editingData) {
             form.setFieldsValue(editingData)
         }
-    },[editModalVisible,editingData, form])
+        if(editModalVisible){
+            props.onEdit?.(operationType,form)
+        }
+    },[editModalVisible, editingData, form, operationType, props])
 
     const handleEditModalClose = useCallback(() => {
         form.resetFields()
         setEditModalVisible(false)
     },[form])
 
-    const [operationType, setOperationType] = useState<'add' | 'edit'>('add')
-    /** loading */
-    const [loading,setLoading] = useState(false)
 
 
     /** 提交事件 */

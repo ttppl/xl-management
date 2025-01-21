@@ -158,8 +158,8 @@ export const generateBaseRequest = <T = Record<string, any>, key extends keyof T
         return get<BaseResultType<T>>(`/base/${name}/${uniqueKey}/${ukey}`)
     }
 
-    function getColumnOptions(columnName: keyof T & string) {
-        return get<BaseResultType<string[]>>(`/base/${name}/options/${columnName}`)
+    function getColumnOptions<P=string>(columnName: keyof T & string) {
+        return get<BaseResultType<P[]>>(`/base/${name}/options/${columnName}`)
     }
 
     return {

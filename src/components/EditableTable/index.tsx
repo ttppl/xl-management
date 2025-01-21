@@ -88,6 +88,7 @@ export interface EditableTablePropsType<RecordType> extends TableProps<RecordTyp
     /** 用于右键滚动，不传则不使用 */
     id?: string
     header?: (nodes: ReactNode[]) => ReactNode
+    onEdit?:(type:'add' | 'edit',form?:FormInstance<RecordType>)=>void
 }
 
 export interface EditableTableRefType {
