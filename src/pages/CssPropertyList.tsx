@@ -2,7 +2,7 @@ import {baseCssPropertyRequest, CssPropertyType} from "../request/cssPropertyReq
 import EditableTable from "../components/EditableTable";
 import useTableRequest from "../components/EditableTable/useTableRequest";
 import useTableConfig from "../hooks/useTableConfig";
-import useRequest from "../hooks/useRequest";
+import useRequestLocal from "../hooks/useRequestLocal";
 import {getParsedJsonAsync, replaceArrayItem} from "../utils/common";
 import {useMemo} from "react";
 import {baseSelectOptionRequest, SelectOptionType} from "../request/selectOptionRequest";
@@ -23,14 +23,14 @@ function CssPropertyList() {
         onDeleteRecord
     } = useTableRequest<CssPropertyType, 'id'>(baseCssPropertyRequest)
 
-    const {data: floorTypes} = useRequest<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
+    const {data: floorTypes} = useRequestLocal<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
         defaultParams: ['page_floor_types']
     })
-    const {data: pageTypes} = useRequest<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
+    const {data: pageTypes} = useRequestLocal<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
         defaultParams: ['page_types']
     })
 
-    const {data: elementTypes} = useRequest<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
+    const {data: elementTypes} = useRequestLocal<[string | number], SelectOptionType>(baseSelectOptionRequest.getByUniqueKey, {
         defaultParams: ['element_types']
     })
 

@@ -1,6 +1,6 @@
 import {Button, Col, Form, Input, Modal, Row, Select, Upload} from "antd";
 import IconLocal from "../components/IconLocal";
-import useRequest from "./useRequest";
+import useRequestLocal from "./useRequestLocal";
 import {baseSelectOptionRequest} from "../request/selectOptionRequest";
 import {getParsedJsonAsync} from "../utils/common";
 import styles from '../styles/modal.module.scss'
@@ -13,7 +13,7 @@ import ColumnAuthoritySelector from "../components/form/ColumnAuthoritySelector"
 import {useState} from "react";
 
 function Uploader({onUploaded}: { onUploaded: (files: FileType[]) => void }) {
-    const {data} = useRequest(baseSelectOptionRequest.getByUniqueKey, {
+    const {data} = useRequestLocal(baseSelectOptionRequest.getByUniqueKey, {
         defaultParams: ['file_types']
     })
 

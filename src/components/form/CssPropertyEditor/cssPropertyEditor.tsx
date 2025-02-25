@@ -2,15 +2,15 @@ import {BaseFormItemPropsType} from "../../../types/commonTypes";
 import {useMemo} from "react";
 import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../../utils/common";
 import {Button, Col, Row, Switch} from "antd";
-import {BaseGetListParamType, ColumnBoolean} from "../../../types/requestTypes";
+import {ColumnBoolean} from "../../../types/requestTypes";
 import IconLocal from "../../IconLocal";
 import MentionInput from "../MentionInput";
-import useRequest from "../../../hooks/useRequest";
 import {baseCssPropertyRequest, CssPropertyType} from "../../../request/cssPropertyRequest";
 import FileUploader from "../FileUploader";
 import ColorPicker from "../ColorPicker";
 import {SvgIconSelector} from "../SvgIconSelector";
 import styles from "./index.module.scss";
+import {useRequest} from "ahooks";
 
 interface StyleType {
     name: string,
@@ -56,12 +56,20 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
         onChange?.(getStringifyJson(deleteArrayItem(objValue, index)))
     }
 
-    const {data:cssProperties} = useRequest<[BaseGetListParamType<CssPropertyType>],CssPropertyType[]>(baseCssPropertyRequest.getList,{
-        defaultParams:[{
+    const {data:cssProperties} = useRequest<CssPropertyType[],[]>(async ()=>{
+        const res = await baseCssPropertyRequest.getList({
             type:['common',...type].filter(n=>n),
             page:1,
             pageSize:100
-        }]
+        })
+        if(res.success) {
+            return res.data
+        }
+        return []
+    },{
+        refreshDeps:[type],
+        cacheKey:'cssPropertiesList',
+        staleTime:5300000
     })
 
 

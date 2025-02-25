@@ -6,7 +6,7 @@ import FormItem from "antd/es/form/FormItem";
 import FilesEditor from "../components/form/webUtil/FilesEditor";
 import ResourceEditor from "../components/form/webUtil/resourceEditor";
 import {AutoComplete} from "antd";
-import useRequest from "../hooks/useRequest";
+import useRequestLocal from "../hooks/useRequestLocal";
 import MultipleSelect from "../components/form/MultipleSelect";
 import FormItemJsonEditorMini from "../components/JsonEditorMini/FormItemJsonEditorMini";
 import {baseParameterRequest} from "../request/parameterRequest";
@@ -26,11 +26,11 @@ function WebEditorUtilList() {
         </>
     }
 
-    const {data:typeOptions} = useRequest(()=>baseWebEditorUtilRequest.getColumnOptions('type'))
+    const {data:typeOptions} = useRequestLocal(()=>baseWebEditorUtilRequest.getColumnOptions('type'))
 
-    const {data:dependencyOptions} = useRequest(()=>baseWebEditorUtilRequest.getList({page:1,pageSize:1000}))
+    const {data:dependencyOptions} = useRequestLocal(()=>baseWebEditorUtilRequest.getList({page:1,pageSize:1000}))
 
-    const {data:menuConfig,setData:setMenuConfig} = useRequest(()=>baseParameterRequest.getByUniqueKey('web_editor_utils_menu'))
+    const {data:menuConfig,setData:setMenuConfig} = useRequestLocal(()=>baseParameterRequest.getByUniqueKey('web_editor_utils_menu'))
 
     if(!config||checkConfigIsValid()){
         return checkConfigIsValid() as any

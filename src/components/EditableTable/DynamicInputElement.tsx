@@ -71,7 +71,7 @@ function DynamicInputElement({
     /** 处理options */
     const [options, setOptions] = useState<any[]>([])
     useEffect(() => {
-        if (isString(inputProps.options)) {
+        if (isString(inputProps.options&&options.length<1)) {
             baseSelectOptionRequest.getByUniqueKey(inputProps.options).then(res => {
                 if(res.success) {
                     setOptions(getParsedJsonAsync(res.data.options,[]))

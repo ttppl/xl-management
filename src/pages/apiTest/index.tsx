@@ -1,6 +1,6 @@
-import useRequest from "../../hooks/useRequest";
+import useRequestLocal from "../../hooks/useRequestLocal";
 import {ApiObjType, ApiType, baseApiRequest} from "../../request/apiRequest";
-import {Button, Col, Collapse, Drawer, Form, Row, Select, Spin, Tabs} from "antd";
+import {Button, Col, Drawer, Form, Row, Select, Spin, Tabs} from "antd";
 import {useParams} from "react-router-dom";
 import {useEffect, useMemo, useState} from "react";
 import {showFailMessage} from "../../utils/message";
@@ -86,7 +86,7 @@ function ApiTest() {
         }
     },[apiObj,form])
 
-    const {data} = useRequest(baseApiRequest.getList)
+    const {data} = useRequestLocal(baseApiRequest.getList)
 
     const [modalVisible, setModalVisible] = useState(false)
     const [loading, setLoading] = useState(false)

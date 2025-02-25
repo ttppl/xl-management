@@ -10,7 +10,7 @@ interface UseRequestPropsType<paramType> {
     manual?: boolean
 }
 
-function useRequest<paramType extends any[], DataType = never>(
+function useRequestLocal<paramType extends any[], DataType = never>(
     request: (...params: paramType) => Promise<BaseResultType<DataType>>,
     {
         message,
@@ -50,4 +50,4 @@ function useRequest<paramType extends any[], DataType = never>(
 
 }
 
-export default useRequest
+export default useRequestLocal
