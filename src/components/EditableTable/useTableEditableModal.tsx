@@ -47,7 +47,8 @@ function useTableEditableModal<RecordType>(columns:EditableTablePropsType<Record
     },[editModalVisible, editingData, form, operationType, props])
 
     const handleEditModalClose = useCallback(() => {
-        form.resetFields()
+        // form.resetFields() // resetFields会导致组件unmount
+        form.setFieldsValue({} as any)
         setEditModalVisible(false)
     },[form])
 

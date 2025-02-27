@@ -68,8 +68,8 @@ function CssPropertyEditor({value, onChange,type=[]}: CssPropertyEditorPropsType
         return []
     },{
         refreshDeps:[type],
-        cacheKey:'cssPropertiesList',
-        staleTime:5300000
+        cacheKey:type?.join(','),
+        staleTime:300000
     })
 
 
