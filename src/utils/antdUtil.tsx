@@ -64,14 +64,13 @@ export const showFilePreviewModal = (id: string | number, showAsIframe = false) 
     })
 }
 
-export const showSvgIconPreviewModal = (id: string, showAsIframe = false) => {
+export const showSvgIconPreviewModal = (id: string) => {
     Modal.info({
         icon: null,
         title: '预览',
-        content: showAsIframe ? <iframe title={'预览'} src={Global.getSvgIconUrl(id)}
-                                        style={{border: "none", outline: 'none', width: '100%', height: '50vh'}}/> :
-            <img alt={'预览图'} src={Global.getSvgIconUrl(id,{noCache:true})}
-                 style={{width: '100%', height: '50vh', objectFit: 'contain',border:'1px solid black'}}/>
+        content: <img alt={'预览图'} src={Global.getSvgIconUrl(id,{noCache:true})}
+                      style={{width: '100%', height: '50vh', objectFit: 'contain',border:'1px solid black'}}/>
+
         ,
         closable: true,
         maskClosable: true,

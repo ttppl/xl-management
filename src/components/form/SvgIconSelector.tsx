@@ -102,7 +102,7 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children, ...res
     return <div>
         <Upload fileList={fileList}
                 onChange={(option) => handleChange(option.fileList)}
-                onPreview={(file) => showSvgIconPreviewModal(file.uid)}
+                onPreview={(file) => setModalVisible(true)}
                 {...rest}
         >
             {(maxCount && fileList.length >= maxCount) ? null : <div style={{
@@ -201,12 +201,13 @@ export const SvgIconSelector = ({value, onChange, maxCount = 1, children, ...res
                         </Col>
                     </>
                 }}
+                rowKey={'name'}
                 rowSelection={{
                     type: 'checkbox',
-                    selectedRowKeys: fileList.map(item => parseFloat(item.uid)),
-                    onChange: (ids) => onChange?.(ids.join(',')),
+                    selectedRowKeys: fileList.map(item => item.uid),
+                    onChange: (ids,selectedRows) => onChange?.(ids.join(',')),
                     getCheckboxProps: (record) => ({
-                        disabled: !!((maxCount && fileList.length >= maxCount) && !fileList.map(item => item.uid).includes(record.id.toString()))
+                        disabled: !!((maxCount && fileList.length >= maxCount) && !fileList.map(item => item.uid).includes(record.name))
                     }),
                 }}
 

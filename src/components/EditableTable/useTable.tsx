@@ -139,7 +139,7 @@ function useTable<RecordType>(props: EditableTablePropsType<RecordType>) {
             setMergeColumns(newColumns)
         }
         handleOptions()
-    }, [props.columns.map(col=>isString(col.options) || isFunction(col.options)).join(',')])
+    }, [props.columns?.map(col=>isString(col.options) || isFunction(col.options)).join(',')])
 
     /** 可控筛选 */
     useEffect(() => {

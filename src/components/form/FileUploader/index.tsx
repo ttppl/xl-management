@@ -5,11 +5,7 @@ import {useMemo, useState} from "react";
 import {UploadFile, UploadProps} from "antd/lib/upload/interface";
 import IconLocal from "../../IconLocal";
 import FileListSelector from "./FileListSelector";
-import {
-    getFileStringByUploaderFileItem,
-    getUploaderFileItemByFileString,
-    showFilePreviewModal
-} from "../../../utils/antdUtil";
+import {getFileStringByUploaderFileItem, getUploaderFileItemByFileString} from "../../../utils/antdUtil";
 
 
 interface FileUploaderPropsType{
@@ -32,7 +28,7 @@ function FileUploader ({value,onChange,data,maxCount=1,children,type,...rest}:Ba
     return <>
         <Upload fileList={fileList}
                 onChange={(option)=>handleChange(option.fileList)}
-                onPreview={(file)=>showFilePreviewModal(file.uid)}
+                onPreview={(file)=>setModalVisible(true)}
                 {...rest}
         >
             {(maxCount&&fileList.length>=maxCount)?null:<div style={{
