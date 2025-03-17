@@ -1,11 +1,11 @@
 import {BaseFormItemPropsType} from "../../types/commonTypes";
 import {Select, SelectProps} from "antd";
 import {useMemo} from "react";
-import {isArray, isString} from "lodash";
+import {isArray, isNil, isString} from "lodash";
 
 function MultipleSelect({value,onChange,options,...props}:SelectProps&BaseFormItemPropsType<string>){
     const model = useMemo(()=>{
-        if(value===''){
+        if(isNil(value)||value===''){
            return []
         }
         if(isString(value)) {
