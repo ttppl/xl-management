@@ -1,0 +1,1 @@
+{"version":3,"file":"static/css/718.ee486183.chunk.css","mappings":"AAAA,oDAGM,YAAa","sources":["styles/modal.module.scss"],"sourcesContent":[".noFooterModal{\r\n  :global{\r\n    .ant-modal-confirm-btns{\r\n      display: none;\r\n    }\r\n  }\r\n}"],"names":[],"sourceRoot":""}
