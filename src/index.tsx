@@ -24,6 +24,9 @@ const TemplateList = lazy(()=>import('./pages/templateList'))
 const FileList = lazy(()=>import('./pages/FileList'))
 const CommandList = lazy(()=>import('./pages/CommandList'))
 const Deploy = lazy(()=>import('./pages/deploy/index'))
+const DiaryList = lazy(()=>import('./pages/diary/DiaryList'))
+const DiaryEdit = lazy(()=>import('./pages/diary/DiaryEdit'))
+
 
 /** 路由加载界面 */
 function RouterLoading(){
@@ -54,6 +57,9 @@ ReactDOM.render(
                         <Route path="/api/test/:id" element={<Suspense fallback={<RouterLoading/>}><ApiTest/></Suspense>}/>
                         <Route path="/command/list" element={<Suspense fallback={<RouterLoading/>}><CommandList/></Suspense>}/>
                         <Route path="/deploy" element={<Suspense fallback={<RouterLoading/>}><Deploy/></Suspense>}/>
+                        <Route path="/diary/list" element={<Suspense fallback={<RouterLoading/>}><DiaryList/></Suspense>}/>
+                        <Route path="/diary/edit" element={<Suspense fallback={<RouterLoading/>}><DiaryEdit/></Suspense>}/>
+                        <Route path="/diary/edit/:id" element={<Suspense fallback={<RouterLoading/>}><DiaryEdit/></Suspense>}/>
                         <Route
                             path="*"
                             element={

@@ -3,9 +3,11 @@ import {Editor} from '@tinymce/tinymce-react';
 
 interface RichTextEditorPropsType{
     autoSize?:boolean
+    encrypt?:boolean
 }
 
-function RichTextEditor({value, onChange,autoSize}: BaseFormItemPropsType<Nullable<string>>&RichTextEditorPropsType) {
+function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsType<Nullable<string>>&RichTextEditorPropsType) {
+
 
     return <Editor
         value={value || ''}
@@ -29,9 +31,9 @@ function RichTextEditor({value, onChange,autoSize}: BaseFormItemPropsType<Nullab
                 'styles fontsize',
                 'forecolor backcolor anchor',
                 'align outdent indent',
-                'removeformat',
+                'removeformat','encrypt',
                 'help','fullscreen'].join(' | '),
-            content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px } img {max-width:100% !important }',
+            content_style: `body { font-family:Helvetica,Arial,sans-serif; font-size:14px;${encrypt?'-webkit-text-security: disc;':''} } img {max-width:100% !important }`,
             branding: false,
             codesample_languages: [
                 { text: 'bash', value: 'bash' },
@@ -49,6 +51,21 @@ function RichTextEditor({value, onChange,autoSize}: BaseFormItemPropsType<Nullab
                 // { text: 'C#', value: 'csharp' },
                 // { text: 'C++', value: 'cpp' }
             ],
+            setup:(ed)=>{
+                ed.ui.registry.addButton('encrypt', {
+                    icon: 'lock',
+                    tooltip:'加密',
+                    onAction: () => {
+                        const iframeDocument = ed.getContentAreaContainer().getElementsByTagName('iframe')[0].contentDocument
+                        if(iframeDocument) {
+                            const style:any = iframeDocument.body.style
+                            const  css:any = getComputedStyle(iframeDocument.body)
+                            const textSecurity = style['-webkit-text-security']||css['-webkit-text-security']
+                            style['-webkit-text-security'] = textSecurity === 'disc' ? 'none' : 'disc'
+                        }
+                    }
+                })
+            }
             // skin:'oxide-dark'
         }}
     />
