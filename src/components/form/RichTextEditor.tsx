@@ -25,15 +25,16 @@ function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsTyp
                 'template', 'code', 'codesample', 'table', 'charmap',
                 'pagebreak', 'nonbreaking', 'anchor', 'insertdatetime',
                 'advlist', 'lists', 'wordcount', 'help', 'emoticons',
-                'autosave', autoSize?'autoresize':''
+                'autosave', autoSize?'autoresize':'',
             ],
+            nonbreaking_force_tab: true,// nonbreaking配置：允许tab输入制表符
             toolbar: ['undo redo','code',
                 'styles fontsize',
                 'forecolor backcolor anchor',
                 'align outdent indent',
                 'removeformat','encrypt',
                 'help','fullscreen'].join(' | '),
-            content_style: `body { font-family:Helvetica,Arial,sans-serif; font-size:14px;${encrypt?'-webkit-text-security: disc;':''} } img {max-width:100% !important }`,
+            content_style: `body { font-family:Helvetica,Arial,sans-serif; font-size:14px;${encrypt?'-webkit-text-security: circle;':''} } img {max-width:100% !important }`,
             branding: false,
             codesample_languages: [
                 { text: 'bash', value: 'bash' },
@@ -61,7 +62,7 @@ function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsTyp
                             const style:any = iframeDocument.body.style
                             const  css:any = getComputedStyle(iframeDocument.body)
                             const textSecurity = style['-webkit-text-security']||css['-webkit-text-security']
-                            style['-webkit-text-security'] = textSecurity === 'disc' ? 'none' : 'disc'
+                            style['-webkit-text-security'] = textSecurity === 'circle' ? 'none' : 'circle'
                         }
                     }
                 })
