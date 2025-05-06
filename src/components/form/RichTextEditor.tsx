@@ -1,5 +1,6 @@
 import {BaseFormItemPropsType, Nullable} from "../../types/commonTypes";
 import {Editor} from '@tinymce/tinymce-react';
+import {Editor as EditorInstance} from 'tinymce'
 
 interface RichTextEditorPropsType{
     autoSize?:boolean
@@ -8,6 +9,16 @@ interface RichTextEditorPropsType{
 
 function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsType<Nullable<string>>&RichTextEditorPropsType) {
 
+    /** 加密编辑器内容 */
+    const encryptContent = (ed:EditorInstance)=>{
+        const iframeDocument = ed.getContentAreaContainer().getElementsByTagName('iframe')[0].contentDocument
+        if(iframeDocument) {
+            const style:any = iframeDocument.body.style
+            const  css:any = getComputedStyle(iframeDocument.body)
+            const textSecurity = style['-webkit-text-security']||css['-webkit-text-security']
+            style['-webkit-text-security'] = textSecurity === 'circle' ? 'none' : 'circle'
+        }
+    }
 
     return <Editor
         value={value || ''}
@@ -55,16 +66,15 @@ function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsTyp
             setup:(ed)=>{
                 ed.ui.registry.addButton('encrypt', {
                     icon: 'lock',
-                    tooltip:'加密',
+                    tooltip:'加密(ctrl+m)',
                     onAction: () => {
-                        const iframeDocument = ed.getContentAreaContainer().getElementsByTagName('iframe')[0].contentDocument
-                        if(iframeDocument) {
-                            const style:any = iframeDocument.body.style
-                            const  css:any = getComputedStyle(iframeDocument.body)
-                            const textSecurity = style['-webkit-text-security']||css['-webkit-text-security']
-                            style['-webkit-text-security'] = textSecurity === 'circle' ? 'none' : 'circle'
-                        }
+                        encryptContent(ed)
                     }
+                })
+            },
+            init_instance_callback:function (editor){
+                editor.shortcuts.add("ctrl+m", "encrypt", function() { //可多个初始化回调
+                    encryptContent(editor)
                 })
             }
             // skin:'oxide-dark'

@@ -1,5 +1,5 @@
-import React, {useEffect} from 'react';
-import {Button, Col, Form, Input, Row, Select} from "antd";
+import React, {useEffect, useState} from 'react';
+import {Button, Col, Form, Input, Row, Select, Spin} from "antd";
 import FormItem from "antd/es/form/FormItem";
 import {baseDiaryRequest, DiaryModelType} from "../../request/diaryRequest";
 import ColumnBooleanSelector from "../../components/form/ColumnBooleanSelector";
@@ -24,9 +24,10 @@ const Weeks = [
 
 function DiaryEdit() {
     const [form] = Form.useForm<DiaryModelType&{locationValue:string}>()
+    const [loading, setLoading] = useState(false);
 
     const initialValue = {
-        date:moment(),
+        date:moment().format('YYYY-MM-DD'),
         week:new Date().getDay().toString(),
         type:'diary'
     }
@@ -64,6 +65,7 @@ function DiaryEdit() {
         form.validateFields().then((diary) => {
             const location = getParsedJsonAsync<any>(diary.location,{location:diary.location})
             diary.location = JSON.stringify({...location,location:diary.locationValue})
+            setLoading(true)
             if (diary.id) {
                 baseDiaryRequest.modify(diary).then(res => {
                     if (res.success) {
@@ -71,7 +73,7 @@ function DiaryEdit() {
                     } else {
                         showFailMessage(res.msg || '修改失败！')
                     }
-                })
+                }).finally(()=>setLoading(false))
             } else {
                 baseDiaryRequest.add(diary).then(res => {
                     if (res.success) {
@@ -80,7 +82,7 @@ function DiaryEdit() {
                     } else {
                         showFailMessage(res.msg || '添加失败！')
                     }
-                })
+                }).finally(()=>setLoading(false))
             }
         })
     }
@@ -89,7 +91,7 @@ function DiaryEdit() {
     const colSpan = getColSpan(4, 3, 2, 1)
     const firstLabelCol = {flex: '80px 0 0'}
 
-    return <div>
+    return <Spin spinning={loading}>
         <Row justify={"space-between"}
              style={{
                  padding: '20px 0',
@@ -163,9 +165,9 @@ function DiaryEdit() {
             padding:'40px 0'
         }}>
             <Col><Button onClick={handleReset}>重置</Button></Col>
-            <Col><Button type={"primary"} onClick={handleSubmit}>提交</Button></Col>
+            <Col><Button type={"primary"} onClick={handleSubmit} loading={loading}>提交</Button></Col>
         </Row>
-    </div>
+    </Spin>
 }
 
 
