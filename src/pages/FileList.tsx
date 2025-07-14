@@ -5,11 +5,13 @@ import EditableTable, {EditableTablePropsType, EditableTableRefType} from "../co
 import {Button, Col} from "antd";
 import {isImageType, showFilePreviewModal} from "../utils/antdUtil";
 import useUpload from "../hooks/useUpload";
-import {useRef} from "react";
+import {useMemo, useRef} from "react";
 import FormItem from "antd/es/form/FormItem";
 import TextArea from "antd/es/input/TextArea";
 import {BaseModifyParamType} from "../types/requestTypes";
 import {showFailMessage} from "../utils/message";
+import {copyToClipboard, replaceArrayItem} from "../utils/common";
+import Global from "../Global";
 
 function FileList({operations, header, ...props}: Partial<EditableTablePropsType<FileType>>) {
 
@@ -52,6 +54,21 @@ function FileList({operations, header, ...props}: Partial<EditableTablePropsType
         return opt
     }
 
+    const columns = useMemo(()=>{
+        const cols = [...config?.columns || []]
+        const idIndex = cols.findIndex(col=>col.dataIndex==='id')
+        const pathIndex = cols.findIndex(col=>col.dataIndex==='filePath')
+        let newCols = replaceArrayItem(cols, {
+            ...cols[idIndex],
+            render: (v) => <span style={{cursor: "pointer"}} title={'点击复制ID链接'} onClick={() => copyToClipboard(Global.getFileUrl(v))}>{v}</span>
+        }, idIndex)
+        newCols = replaceArrayItem(newCols, {
+            ...cols[pathIndex],
+            render: (v) => <span style={{cursor: "pointer"}} title={'点击复制路径链接'} onClick={() => copyToClipboard(`${Global.baseUrl}/file${v}`)}>{v}</span>
+        }, pathIndex)
+        return newCols
+    }, [config?.columns])
+
     const {showUploader} = useUpload()
 
     const tableRef = useRef<EditableTableRefType>()
@@ -87,6 +104,7 @@ function FileList({operations, header, ...props}: Partial<EditableTablePropsType
             header={getHeader}
             {...config}
             {...props}
+            columns={columns}
             formNodeConfig={{
                 fullPath:<FormItem shouldUpdate={(prevValues, curValues) => prevValues.filePath !== curValues.filePath}>
                     {(form) => {
