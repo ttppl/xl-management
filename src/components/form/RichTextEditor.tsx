@@ -36,7 +36,8 @@ function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsTyp
                 'template', 'code', 'codesample', 'table', 'charmap',
                 'pagebreak', 'nonbreaking', 'anchor', 'insertdatetime',
                 'advlist', 'lists', 'wordcount', 'help', 'emoticons',
-                'autosave', autoSize?'autoresize':'',
+                // 'autosave',
+                autoSize?'autoresize':'',
             ],
             nonbreaking_force_tab: true,// nonbreaking配置：允许tab输入制表符
             toolbar: ['undo redo','code',
