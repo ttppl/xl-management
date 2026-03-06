@@ -5,7 +5,7 @@ import PageFloorList from "./PageFloorList";
 import useTableConfig from "../../hooks/useTableConfig";
 import FormItem from "antd/es/form/FormItem";
 import CssPropertyEditor from "../../components/form/CssPropertyEditor/cssPropertyEditor";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../../utils/check";
 import {Button, Drawer, Modal, Row} from "antd";
@@ -88,7 +88,7 @@ function PageList({operations, header, ...props}: Partial<EditableTablePropsType
 export default PageList
 
 
-export const PageSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<number|undefined,PageType>) => {
+export const PageSelector = ({value, onChange,onSelect}: FormItemPropsType<number|undefined,PageType>) => {
     const [selected, setSelected] = useState<PageType>()
     useEffect(() => {
         if (!selected && !isNull(value)) {

@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {UploadFile, UploadProps} from "antd/lib/upload/interface";
 import React, {ReactNode, useMemo, useState} from "react";
 import {
@@ -10,7 +10,7 @@ import {Col, Modal, Upload} from "antd";
 import IconLocal from "../IconLocal";
 import SvgIconList from "../../pages/svgIconList";
 
-interface SvgIconSelectorPropsType extends BaseFormItemPropsType<string>, Omit<UploadProps, 'onChange'> {
+interface SvgIconSelectorPropsType extends FormItemPropsType<string>, Omit<UploadProps, 'onChange'> {
     maxCount?: number,
     children?: ReactNode
 }

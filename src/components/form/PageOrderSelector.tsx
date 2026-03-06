@@ -1,9 +1,9 @@
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {InputNumber} from "antd";
 import {useEffect} from "react";
 import {basePageFloorRequest} from "../../request/pageRequest";
 
-interface Props extends BaseFormItemPropsType{
+interface Props extends FormItemPropsType{
     type:'floor'|'element'
 }
 

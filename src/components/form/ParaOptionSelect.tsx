@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType, Nullable} from "../../types/commonTypes";
+import {FormItemPropsType, Nullable} from "../../types/commonTypes";
 import {Input, Select} from "antd";
 import {SelectProps} from "rc-select/lib/Select";
 import {isArray} from "../../utils/check";
@@ -7,7 +7,7 @@ import IconLocal from "../IconLocal";
 import {getParsedJsonAsync, getStringifyJson} from "../../utils/common";
 import {baseSelectOptionRequest, SelectOptionType} from "../../request/selectOptionRequest";
 
-type ColumnBooleanSelectorPropsType = BaseFormItemPropsType<Nullable<string | number>> & SelectProps<any> & {
+type ColumnBooleanSelectorPropsType = FormItemPropsType<Nullable<string | number>> & SelectProps<any> & {
     optionPara?: string
     enableAdd?: boolean
 }

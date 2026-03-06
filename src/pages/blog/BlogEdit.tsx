@@ -6,10 +6,10 @@ import {baseBlogRequest, BlogType} from "../../request/blogRequest";
 import ColumnBooleanSelector from "../../components/form/ColumnBooleanSelector";
 import ParaOptionSelect from "../../components/form/ParaOptionSelect";
 import {getColSpan} from "../../utils/antdUtil";
-import RichTextEditor from "../../components/form/RichTextEditor";
 import {useParams} from "react-router-dom";
 import {showFailMessage, showSuccessMessage} from "../../utils/message";
 import FileUploader from "../../components/form/FileUploader";
+import QuillEditor from "../../components/form/quillEditor";
 
 function BlogEdit() {
     const editorRef = useRef<TinyMCEEditor>(null);
@@ -112,7 +112,7 @@ function BlogEdit() {
                 </Col>
             </Row>
             <FormItem name={"htmlText"} noStyle={true}>
-                <RichTextEditor/>
+                <QuillEditor height={'300px'}/>
             </FormItem>
         </Form>
         <Row gutter={10} justify={"center"} style={{

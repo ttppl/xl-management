@@ -1,11 +1,10 @@
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {Popover} from "antd";
 import {SketchPicker} from "react-color";
 import React, {MouseEventHandler, useMemo} from "react";
-import {replace} from "lodash";
 import IconLocal from "../IconLocal";
 
-function ColorPicker({value, onChange}: BaseFormItemPropsType<string>) {
+function ColorPicker({value, onChange}: FormItemPropsType<string>) {
     const color = useMemo(() => {
         if (value?.includes('rgba')) {
             const c = value?.replace(' ', '')

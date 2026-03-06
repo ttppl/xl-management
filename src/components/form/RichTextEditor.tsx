@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType, Nullable} from "../../types/commonTypes";
+import {FormItemPropsType, Nullable} from "../../types/commonTypes";
 import {Editor} from '@tinymce/tinymce-react';
 import {Editor as EditorInstance} from 'tinymce'
 
@@ -7,7 +7,7 @@ interface RichTextEditorPropsType{
     encrypt?:boolean
 }
 
-function RichTextEditor({value, onChange,autoSize,encrypt}: BaseFormItemPropsType<Nullable<string>>&RichTextEditorPropsType) {
+function RichTextEditor({value, onChange,autoSize,encrypt}: FormItemPropsType<Nullable<string>>&RichTextEditorPropsType) {
 
     /** 加密编辑器内容 */
     const encryptContent = (ed:EditorInstance)=>{

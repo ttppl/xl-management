@@ -1,7 +1,7 @@
 import {useMemo, useState} from "react";
 import {isArray, isString} from "lodash";
 import {Button, Col, Drawer, Input, Row} from "antd";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import Icon from "../Icon";
 import {deleteArrayItem, replaceArrayItem} from "../../utils/common";
 import Flex from "../Flex";
@@ -10,7 +10,7 @@ interface Props{
     mode?:'default'|'drawer'
 }
 
-function StringArray({value, onChange, mode='default'}: Props & BaseFormItemPropsType<string>) {
+function StringArray({value, onChange, mode='default'}: Props & FormItemPropsType<string>) {
     const model = useMemo<string[]|undefined>(() => {
         if (isString(value)) {
             return value?.split(',') || []

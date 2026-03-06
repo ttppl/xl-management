@@ -49,44 +49,6 @@ export const preventContextMenu = ()=>{
     })
 }
 
-/** 加载js资源 */
-export const loadJsResource = (url:string) => {
-    return new Promise((resolve, reject) => {
-        if (url) {
-            console.info(`准备加载js文件：${url}`)
-            const script = document.createElement("script");
-            script.type = 'text/javascript';
-            script.src = url;
-            document.getElementsByTagName("head")[0].appendChild(script)
-            script.onload = () => {
-                console.info(`js文件加载完成：${url}`)
-                resolve(true)
-            }
-        } else {
-            reject(new Error('url不能为空'))
-        }
-    })
-}
-/** 加载css资源 */
-export const loadCssResource = (url:string) => {
-    return new Promise((resolve, reject) => {
-        if (url) {
-            // console.info(`准备加载css文件：${url}`)
-            const link = document.createElement("link");
-            link.rel = "stylesheet";
-            link.type = "text/css";
-            link.href = url;
-            document.getElementsByTagName("head")[0].appendChild(link)
-            link.onload = () => {
-                console.info(`css文件加载完成：${url}`)
-                resolve(true)
-            }
-        } else {
-            reject(new Error('url不能为空'))
-        }
-    })
-}
-
 /** 获取className */
 export const getClass = (className: ClassType, ...rest: Array<ClassType>): string => {
     const classNames: Array<string> = []
@@ -107,4 +69,61 @@ export const getClass = (className: ClassType, ...rest: Array<ClassType>): strin
         })
     }
     return classNames.join(' ')
+}
+
+/** 加载脚本文件 */
+export function loadScriptResource(url: string) {
+    return new Promise<'success' | 'fail' | 'timeout'>((resolve)=>{
+        const script = document.createElement('script');
+        let timeoutId: NodeJS.Timeout;
+
+        const handleSuccess = () => {
+            clearTimeout(timeoutId);
+            resolve('success');
+        };
+
+        const handleFailure = () => {
+            clearTimeout(timeoutId);
+            resolve('fail');
+        };
+
+        script.src = url;
+        script.onload = handleSuccess;
+        script.onerror = handleFailure;
+
+        document.head.appendChild(script);
+        timeoutId = setTimeout(() => {
+            resolve('timeout');
+            script.parentNode?.removeChild(script);
+        }, 15000);
+    })
+
+}
+/** 加载css样式文件 */
+export function loadStyleResource(url: string) {
+    return new Promise<'success' | 'fail' | 'timeout'>((resolve)=> {
+        const link = document.createElement('link');
+        let timeoutId: NodeJS.Timeout;
+
+        const handleSuccess = () => {
+            clearTimeout(timeoutId);
+            resolve('success');
+        };
+
+        const handleFailure = () => {
+            clearTimeout(timeoutId);
+            resolve('fail');
+        };
+
+        link.rel ='stylesheet';
+        link.href = url;
+        link.onload = handleSuccess;
+        link.onerror = handleFailure;
+
+        document.head.appendChild(link);
+        timeoutId = setTimeout(() => {
+            resolve('timeout');
+            link.parentNode?.removeChild(link);
+        }, 15000);
+    })
 }

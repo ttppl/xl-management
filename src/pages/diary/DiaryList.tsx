@@ -5,7 +5,7 @@ import {baseDiaryRequest, DiaryModelType} from "../../request/diaryRequest";
 import useTableConfig from "../../hooks/useTableConfig";
 import Global from "../../Global";
 import {useNavigate} from "react-router-dom";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../../utils/check";
 import IconLocal from "../../components/IconLocal";
@@ -56,7 +56,7 @@ function DiaryList({operations, header, ...props}: Partial<EditableTablePropsTyp
 
 export default DiaryList
 
-export const DiarySelector = ({value, onChange,onSelect}: BaseFormItemPropsType<number|undefined,DiaryModelType>) => {
+export const DiarySelector = ({value, onChange,onSelect}: FormItemPropsType<number|undefined,DiaryModelType>) => {
     const [selected, setSelected] = useState<DiaryModelType>()
     useEffect(() => {
         if (!selected && !isNull(value)) {

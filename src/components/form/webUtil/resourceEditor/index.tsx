@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType} from "../../../../types/commonTypes";
+import {FormItemPropsType} from "../../../../types/commonTypes";
 import {Button, Drawer, Input, Space, Switch} from "antd";
 import Icon from "../../../Icon";
 import {useEffect, useState} from "react";
@@ -11,7 +11,7 @@ type ResourceType = {
     disabled?: boolean
 }
 
-function ResourceEditor({value,onChange}:BaseFormItemPropsType){
+function ResourceEditor({value,onChange}:FormItemPropsType){
     const [visible, setVisible] = useState(false)
     const [resources, setResources] = useState<ResourceType[]>([])
 

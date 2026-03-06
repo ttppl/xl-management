@@ -4,7 +4,7 @@ import useTableRequest from "../components/EditableTable/useTableRequest";
 import useTableConfig from "../hooks/useTableConfig";
 import {Form, Select} from "antd";
 import FormItemCodeEditor from "../components/codeEditor/FormItemCodeEditor";
-import {BaseFormItemPropsType, SelectOptionType} from "../types/commonTypes";
+import {FormItemPropsType, SelectOptionType} from "../types/commonTypes";
 import {useEffect, useMemo, useState} from "react";
 
 
@@ -43,7 +43,7 @@ export default TemplateList
 
 
 
-export function TemplateSelector({value,onChange}:BaseFormItemPropsType){
+export function TemplateSelector({value,onChange}:FormItemPropsType){
 
     const [localValue,setLocalValue] = useState('')
 

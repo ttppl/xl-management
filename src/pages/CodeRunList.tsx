@@ -4,7 +4,7 @@ import useTableRequest from "../components/EditableTable/useTableRequest";
 import {Button, Modal} from "antd";
 import Global from "../Global";
 import useTableConfig from "../hooks/useTableConfig";
-import {BaseFormItemPropsType} from "../types/commonTypes";
+import {FormItemPropsType} from "../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../utils/check";
 import IconLocal from "../components/IconLocal";
@@ -52,7 +52,7 @@ function CodeRunList({operations, header, ...props}: Partial<EditableTablePropsT
 
 export default CodeRunList
 
-export const CodeRunSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<number|undefined,CodeRunType>) => {
+export const CodeRunSelector = ({value, onChange,onSelect}: FormItemPropsType<number|undefined,CodeRunType>) => {
     const [selected, setSelected] = useState<CodeRunType>()
     useEffect(() => {
         if (!selected && !isNull(value)) {

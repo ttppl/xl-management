@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType} from "../../../../types/commonTypes";
+import {FormItemPropsType} from "../../../../types/commonTypes";
 import {Button, Drawer, Input, Modal, Space, Tabs} from "antd";
 import {useEffect, useState} from "react";
 import {
@@ -22,7 +22,7 @@ type UtilFileType = {
     key?: string
 }
 
-function FilesEditor({value, onChange}: BaseFormItemPropsType) {
+function FilesEditor({value, onChange}: FormItemPropsType) {
     const [visible, setVisible] = useState(false)
     const [files, setFiles] = useState<UtilFileType[]>([])
     useEffect(() => {

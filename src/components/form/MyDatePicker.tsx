@@ -1,9 +1,9 @@
 import {useMemo} from "react";
 import {DatePicker, DatePickerProps} from "antd";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import moment from "moment";
 
-interface Props extends BaseFormItemPropsType<string>{
+interface Props extends FormItemPropsType<string>{
     showTime?: boolean;
 }
 

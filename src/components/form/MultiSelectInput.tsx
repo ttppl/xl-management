@@ -1,8 +1,8 @@
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {useMemo} from "react";
 import {Select} from "antd";
 
-function MultiSelectInput({value,onChange,...rest}:BaseFormItemPropsType<string>){
+function MultiSelectInput({value,onChange,...rest}:FormItemPropsType<string>){
     const val = useMemo(()=>{
         if(value){
             return value.split(',').filter(n=>n)

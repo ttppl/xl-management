@@ -7,7 +7,7 @@ import {getUserInfo, UserType} from "./request/userRequest";
 import IconLocal from "./components/IconLocal";
 import EventBus from "./utils/EventBus";
 import {getParasValue} from "./request/parameterRequest";
-import {loadCssResource} from "./utils/domUtils";
+import {loadStyleResource} from "./utils/domUtils";
 import useRouterCache from "./hooks/useRouterCache";
 import Global from "./Global";
 import styles from './App.module.scss'
@@ -234,7 +234,7 @@ function App() {
         if (user.userId) {
             //获取导航栏目录,获取图标资源
             getParasValue('management_icon_css_url', 'management_menu_config').then(para => {
-                loadCssResource(para['management_icon_css_url'])
+                loadStyleResource(para['management_icon_css_url'])
                 const menuConfig = para['management_menu_config']
                 if (menuConfig) {
                     setMenu(menuConfig)

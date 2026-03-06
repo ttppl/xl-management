@@ -19,9 +19,12 @@ export type ElementSelectorType = HTMLElement| React.MutableRefObject<HTMLElemen
 export type ClassType = Array<ClassType> | string | object |null|undefined
 
 /** formItem基本Props类型 */
-export type BaseFormItemPropsType<T=any,P=any> = {
+export type BaseFormItem<T=any,P=any> = {
     value?:T,
     onChange?:(v:T)=>void
+}
+
+export type FormItemPropsType<T=any,P=any> = BaseFormItem<T,P>&{
     onSelect?:(v?:P)=>void
 }
 

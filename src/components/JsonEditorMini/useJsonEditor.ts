@@ -1,7 +1,7 @@
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {getParsedJsonAsync, getStringifyJson} from "../../utils/common";
-import {isArray, isNil, isNull, isObject} from "lodash";
+import {isArray, isNil, isObject} from "lodash";
 
 export type JsonModelType = {
     type:'string'|'number'|'boolean'|'object'|'array'|'null'
@@ -48,7 +48,7 @@ const getJsonByModel = (model:JsonModelType):any=>{
 }
 
 
-interface UseJsonEditorPropsType extends BaseFormItemPropsType<string>{
+interface UseJsonEditorPropsType extends FormItemPropsType<string>{
     template?:string
 }
 

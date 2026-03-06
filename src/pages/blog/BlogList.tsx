@@ -5,7 +5,7 @@ import {baseBlogRequest, BlogType} from "../../request/blogRequest";
 import useTableConfig from "../../hooks/useTableConfig";
 import Global from "../../Global";
 import {useNavigate} from "react-router-dom";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {useEffect, useState} from "react";
 import {isNull} from "../../utils/check";
 import IconLocal from "../../components/IconLocal";
@@ -55,7 +55,7 @@ function BlogList({operations, header, ...props}: Partial<EditableTablePropsType
 
 export default BlogList
 
-export const BlogSelector = ({value, onChange,onSelect}: BaseFormItemPropsType<number|undefined,BlogType>) => {
+export const BlogSelector = ({value, onChange,onSelect}: FormItemPropsType<number|undefined,BlogType>) => {
     const [selected, setSelected] = useState<BlogType>()
     useEffect(() => {
         if (!selected && !isNull(value)) {

@@ -10,14 +10,15 @@ import {
     useState
 } from "react";
 // @ts-ignore
-import monacoLoader from 'monacoLoader'
+// import monacoLoader from 'monacoLoader'
 import {Spin} from "antd";
 import {isNil} from "lodash";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import Icon from '../Icon'
 import {getParaValueObj} from "../../request/parameterRequest";
+import {loadScriptResource} from "../../utils/domUtils";
 
-export interface CodeEditorProps extends BaseFormItemPropsType {
+export interface CodeEditorProps extends FormItemPropsType {
     height?: string
     readOnly?: boolean
     language?: 'typescript' | 'html'|'json'
@@ -46,10 +47,11 @@ function CodeEditor({value, onChange, height, readOnly, language}: CodeEditorPro
         async function init() {
             // @ts-ignore
             if (isNil(window.monaco?.editor)) {
+                await loadScriptResource('https://www.lzxll.com/api/file/lib/monacoEditorLoader.js')
                 const monacoEditorCDNUrl = await getParaValueObj<string[]>('monacoEditorCDNUrl')
                 await new Promise(resolve => {
-                    monacoLoader.config({paths: {'vs': monacoEditorCDNUrl?.[0]||'https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/monaco-editor/0.33.0-dev.20220228/min/vs'}});
-                    monacoLoader(["vs/editor/editor.main"], () => {
+                    window.require.config({paths: {'vs': monacoEditorCDNUrl?.[0]||'https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/monaco-editor/0.33.0-dev.20220228/min/vs'}});
+                    window.require(["vs/editor/editor.main"], () => {
                         resolve(true)
                     })
                 })

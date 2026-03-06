@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType, Nullable} from "../../../types/commonTypes";
+import {FormItemPropsType, Nullable} from "../../../types/commonTypes";
 import {Modal, Upload} from "antd";
 import * as React from "react";
 import {useMemo, useState} from "react";
@@ -12,7 +12,7 @@ interface FileUploaderPropsType{
     type?:'img'|'all'
 }
 
-function FileUploader ({value,onChange,data,maxCount=1,children,type,...rest}:BaseFormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
+function FileUploader ({value,onChange,data,maxCount=1,children,type,...rest}:FormItemPropsType<Nullable<string>>&UploadProps&FileUploaderPropsType){
 
     const fileList = useMemo<UploadFile[]>(()=> {
         return value?.split(',').filter(n=>n).map(id => getUploaderFileItemByFileString(id)) || []

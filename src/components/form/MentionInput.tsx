@@ -1,5 +1,5 @@
 import {Dropdown, Input, InputProps, SelectProps} from "antd";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import * as React from "react";
 import {useEffect, useMemo, useState} from "react";
 import {MenuItemType} from "antd/lib/menu/hooks/useItems";
@@ -14,7 +14,7 @@ function MentionInput({
                           onBlur,
                           style,
                           ...props
-                      }: Omit<InputProps, 'value' | 'onChange'> & Pick<SelectProps<string>, 'options' | 'optionLabelProp'> & BaseFormItemPropsType<string>) {
+                      }: Omit<InputProps, 'value' | 'onChange'> & Pick<SelectProps<string>, 'options' | 'optionLabelProp'> & FormItemPropsType<string>) {
 
     const menus = useMemo<MenuItemType[]>(() => {
         const opts = sortByMatch((options?.map(item => {

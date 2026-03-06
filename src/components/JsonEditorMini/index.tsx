@@ -1,5 +1,5 @@
 import useJsonEditor from "./useJsonEditor";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import MyJsonEditor from "./MyJsonEditor";
 import {Button, Col, Row, Tabs} from "antd";
 import {forwardRef, Ref, useEffect, useImperativeHandle, useRef, useState} from "react";
@@ -10,7 +10,7 @@ import {baseTemplateRequest} from "../../request/templateRequest";
 import styles from "./index.module.scss";
 import CodeEditor, {CodeEditorRefType} from "../codeEditor";
 
-export interface JsonEditorMiniPropsType extends BaseFormItemPropsType<string>{
+export interface JsonEditorMiniPropsType extends FormItemPropsType<string>{
     template?:string
     templateString?:string
 }

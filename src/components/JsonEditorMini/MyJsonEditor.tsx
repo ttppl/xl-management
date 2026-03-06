@@ -1,5 +1,5 @@
 import {JsonModelType} from "./useJsonEditor";
-import {BaseFormItemPropsType} from "../../types/commonTypes";
+import {FormItemPropsType} from "../../types/commonTypes";
 import {AutoComplete, Button, Col, Collapse, Dropdown, InputNumber, Row, Select, Switch} from "antd";
 import {deleteArrayItem, moveArrayItem, replaceArrayItem} from "../../utils/common";
 import {get, isArray, isNil, isUndefined} from "lodash";
@@ -16,7 +16,7 @@ const TypeOptions = [
     {label:'数组',value:'array'}
 ]
 
-interface MyJsonEditorPropsType extends BaseFormItemPropsType<JsonModelType>{
+interface MyJsonEditorPropsType extends FormItemPropsType<JsonModelType>{
     onDelete?:()=>void
     jsonSchema?:JSONSchema4
     mainSchema?:JSONSchema4

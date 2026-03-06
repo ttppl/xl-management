@@ -1,4 +1,4 @@
-import {BaseFormItemPropsType} from "../../../types/commonTypes";
+import {FormItemPropsType} from "../../../types/commonTypes";
 import {useMemo} from "react";
 import {deleteArrayItem, getParsedJsonAsync, getStringifyJson, replaceArrayItem} from "../../../utils/common";
 import {Button, Col, Row, Switch} from "antd";
@@ -20,7 +20,7 @@ interface StyleType {
     disabled?: ColumnBoolean
 }
 
-interface CssPropertyEditorPropsType extends BaseFormItemPropsType{
+interface CssPropertyEditorPropsType extends FormItemPropsType{
     type?:string[]
 }
 
