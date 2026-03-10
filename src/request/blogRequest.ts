@@ -9,6 +9,7 @@ export interface BlogType {
     img: string,
     plainText: string,
     mdText: string,
+    delta:string
     htmlText: string,
     type: string,
     tags: string,

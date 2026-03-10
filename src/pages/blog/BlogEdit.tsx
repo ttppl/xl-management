@@ -1,5 +1,4 @@
 import React, {useEffect, useRef} from 'react';
-import {Editor as TinyMCEEditor} from 'tinymce';
 import {Button, Col, Form, Input, Row} from "antd";
 import FormItem from "antd/es/form/FormItem";
 import {baseBlogRequest, BlogType} from "../../request/blogRequest";
@@ -12,7 +11,7 @@ import FileUploader from "../../components/form/FileUploader";
 import QuillEditor from "../../components/form/quillEditor";
 
 function BlogEdit() {
-    const editorRef = useRef<TinyMCEEditor>(null);
+    const editorRef = useRef<QuillEditor.QuillEditorRef>(null);
     const labelCol = {span: 6}
     const [form] = Form.useForm<BlogType>()
 
@@ -36,6 +35,8 @@ function BlogEdit() {
 
     const handleSubmit = () => {
         form.validateFields().then((blog) => {
+            blog.htmlText = editorRef.current?.getHtmlContent()||''
+            blog.delta = JSON.stringify(editorRef.current?.getDeltaContent()||'')
             if (blog.id) {
                 baseBlogRequest.modify(blog).then(res => {
                     if (res.success) {
@@ -111,8 +112,9 @@ function BlogEdit() {
                     </FormItem>
                 </Col>
             </Row>
-            <FormItem name={"htmlText"} noStyle={true}>
-                <QuillEditor height={'300px'}/>
+            <FormItem name={'htmlText'} noStyle={true}>
+                <QuillEditor height={'300px'} ref={editorRef}/>
+                {/*<RichTextEditor/>*/}
             </FormItem>
         </Form>
         <Row gutter={10} justify={"center"} style={{

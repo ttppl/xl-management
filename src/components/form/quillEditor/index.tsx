@@ -1,6 +1,7 @@
 import {forwardRef, Ref} from "react";
 import {Spin} from "antd";
 import useQuillEditor from "./hooks/useQuillEditor";
+import styles from './index.module.scss'
 
 function QuillEditor(props: QuillEditor.QuillEditorProps, ref: Ref<QuillEditor.QuillEditorRef>) {
 
@@ -8,6 +9,7 @@ function QuillEditor(props: QuillEditor.QuillEditorProps, ref: Ref<QuillEditor.Q
 
     return <Spin spinning={loadingScript} tip={loadingMessage}>
         <div
+            className={styles.quillEditor}
             style={{
                 width: 'auto',
                 height: props.height||'100%',

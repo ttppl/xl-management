@@ -1,10 +1,11 @@
 import Quill from "quill";
 import {MutableRefObject} from "react";
 import {getParsedJsonAsync} from "../../../../utils/common";
+import {showFailMessage} from "../../../../utils/message";
 
 export const toolbarOptions = [
     ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-    ['blockquote', 'code-block','link', 'image',],
+    ['blockquote', 'code-block','link', 'image'],
     [ 'formula'],
 
     [{ header: 1 }, { header: 2 }], // custom button values
@@ -64,6 +65,34 @@ export const getCustomToolBarHandler = (editor:MutableRefObject<Quill|undefined>
                     parentNode.style.backgroundColor = '#ffffff'
                 }
             }
+        },
+        image:()=>{
+            if(!editor.current){
+                showFailMessage('编辑器未初始化!')
+                return
+            }
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+
+            input.onchange = (e) => {
+                const file = (e.target as HTMLInputElement).files?.[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        if (typeof reader.result ==='string') {
+                            editor.current?.insertEmbed(editor.current?.getSelection(true).index||0,'image',reader.result)
+                        } else {
+                            showFailMessage('读取文件失败');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    showFailMessage('未选择文件')
+                }
+            };
+
+            input.click();
         }
     }
 }

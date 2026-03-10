@@ -3,8 +3,11 @@ import Quill from "quill";
 import {loadScriptResource, loadStyleResource} from "../../../../utils/domUtils";
 import {showFailMessage} from "../../../../utils/message";
 import {getCustomToolBarHandler, initIcon, toolbarOptions} from "../utils/toolbar";
+import hljs from 'highlight.js';
+import 'highlight.js/styles/atom-one-dark.css'
 
 function useQuillEditor({
+                            mode = 'html',
                             value,
                             onChange,
                             disabled,
@@ -14,10 +17,10 @@ function useQuillEditor({
     const [loadingMessage, setLoadingMessage] = useState('编辑器加载中');
     const containerRef = useRef<HTMLDivElement>(null)
     const quillInstance = useRef<Quill>()
-    const localValue = useRef(value||'')
+    const localValue = useRef<string|QuillEditor.QuillDelta|undefined>(value || '')
 
     const initToolBar = () => {
-        if(!window.Quill){
+        if (!window.Quill) {
             return {}
         }
         const Icons = initIcon();
@@ -29,12 +32,12 @@ function useQuillEditor({
             }
         }
         const toolBar = {
-            container : [...toolbarOptions, customTool?.map((c) => {
-                if(c.name&&c.icon){
+            container: [...toolbarOptions, customTool?.map((c) => {
+                if (c.name && c.icon) {
                     return c.name
                 }
             }).filter(Boolean)].filter(Boolean),
-            handlers : {
+            handlers: {
                 ...getCustomToolBarHandler(quillInstance),
                 ...customTool?.reduce((t, c) => {
                     t[c.name] = c.handler;
@@ -45,13 +48,14 @@ function useQuillEditor({
         if (quillInstance.current) {
             const toolbarInst: any = quillInstance.current?.getModule('toolbar');
             toolbarInst.container = toolBar.container
-            toolbarInst.handlers = toolBar.handlers
+            toolbarInst.handlers = toolBar.handlers// {...toolbarInst.handlers,...toolBar.handlers}
         }
         return toolBar
     };
 
     useEffect(() => {
         if (!window.Quill) {
+            // window.hljs = hljs;
             Promise.all([
                 loadScriptResource('https://www.lzxll.com/api/file/lib/quill.js'),
                 loadStyleResource('https://www.lzxll.com/api/file/lib/quill.snow.css')
@@ -74,15 +78,31 @@ function useQuillEditor({
                 quillInstance.current = new window.Quill(containerRef.current, {
                     theme: 'snow',
                     modules: {
+                        syntax: {
+                            hljs
+                        },
                         toolbar: initToolBar()
                     },
                     readOnly: disabled,
                 });
                 quillInstance.current.root.innerHTML = value || '';
                 quillInstance.current?.on('text-change', (delta, oldDelta, source) => {
-                    const htmlValue = quillInstance.current?.root.innerHTML || '';
-                    localValue.current = htmlValue;
-                    onChange?.(htmlValue);
+                    console.log(123)
+                    if(mode==='html'){
+                        const htmlValue = quillInstance.current?.root.innerHTML || '';
+                        localValue.current = htmlValue;
+                        onChange?.(htmlValue);
+                    }
+                    if(mode==='delta'){
+                        const delta = quillInstance.current?.getContents()
+                        localValue.current = delta;
+                        onChange?.(delta);
+                    }
+                    if(mode==='text'){
+                        const text = quillInstance.current?.getText()
+                        localValue.current = text;
+                        onChange?.(text);
+                    }
                 });
             }
         }
@@ -90,15 +110,23 @@ function useQuillEditor({
 
     useEffect(() => {
         if (quillInstance.current && value !== localValue.current) {
-            quillInstance.current.clipboard.dangerouslyPasteHTML(value||'','user')
-            // quillInstance.current.root.innerHTML = value || '';
+            if(mode==='html') {
+                // quillInstance.current.clipboard.dangerouslyPasteHTML(value||'','user')
+                quillInstance.current.root.innerHTML = value || '';
+            }
+            if(mode==='delta'){
+                quillInstance.current?.setContents(value);
+            }
+            if(mode==='text'){
+                quillInstance.current?.setContents(value);
+            }
             localValue.current = value || '';
         }
     }, [value]);
 
     useEffect(() => {
         initToolBar()
-    }, [loadingScript,customTool]);
+    }, [loadingScript, customTool]);
 
     useImperativeHandle<QuillEditor.QuillEditorRef, QuillEditor.QuillEditorRef>(ref, () => ({
         insertText: (text: string) => {
@@ -119,6 +147,15 @@ function useQuillEditor({
                 quillInstance.current?.focus();
             }
         },
+        getHtmlContent: () => quillInstance.current?.root.innerHTML,
+        setHtmlContent: (html) => {
+            if (quillInstance.current)
+                quillInstance.current.root.innerHTML = html
+        },
+        getTextContent: () => quillInstance.current?.getText(),
+        setTextContent: (text: string) => quillInstance.current?.setText(text),
+        getDeltaContent: () => quillInstance.current?.getContents(),
+        setDeltaContent: (delta: QuillEditor.QuillDelta) => quillInstance.current?.setContents(delta),
     }));
 
     return {
